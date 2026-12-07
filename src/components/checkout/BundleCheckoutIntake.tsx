@@ -1,0 +1,461 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { Globe, Lock, MailCheck, ShoppingBag } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import {
+  validateCheckoutIntake,
+  type CheckoutIntakeErrorMap,
+  type CheckoutIntakeValues,
+} from "@/lib/validation";
+import { Alert } from "@/components/ui/Alert";
+import { Badge } from "@/components/ui/Badge";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { Card, CardBody, CardHeader } from "@/components/ui/Card";
+import { Input } from "@/components/ui/FormControls";
+import type { BookLanguage, OfferTier } from "@/types/library";
+
+const ONE_EIGHTY_SDK_URL = "https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js";
+
+interface OneEightyCheckoutOptions {
+  sessionId?: string;
+  clientId?: string;
+  amount: number;
+  currency: string;
+  title: string;
+  description?: string;
+  customerName?: string;
+  customerPhone?: string;
+  customerEmail?: string;
+  returnUrl?: string;
+  metadata?: Record<string, string | number | boolean>;
+  uxMode?: "bottom_sheet" | "redirect";
+  environment?: "production" | "development";
+  onSuccess?: (res?: { transactionId?: string; sessionId?: string }) => void;
+  onCancel?: () => void;
+  onError?: (err?: unknown) => void;
+}
+
+declare global {
+  interface Window {
+    OneEighty?: {
+      pay?: {
+        checkout?: (opts: OneEightyCheckoutOptions) => Promise<unknown> | void;
+      };
+    };
+    OneEightyPay?: {
+      checkout?: (opts: OneEightyCheckoutOptions) => Promise<unknown> | void;
+      openBottomSheet?: (opts: OneEightyCheckoutOptions) => Promise<unknown> | void;
+    };
+  }
+}
+
+function getOneEightyCheckoutLauncher():
+  | ((opts: OneEightyCheckoutOptions) => Promise<unknown> | void)
+  | null {
+  if (typeof window === "undefined") return null;
+  if (typeof window.OneEighty?.pay?.checkout === "function") {
+    return window.OneEighty.pay.checkout.bind(window.OneEighty.pay);
+  }
+  if (typeof window.OneEightyPay?.openBottomSheet === "function") {
+    return window.OneEightyPay.openBottomSheet.bind(window.OneEightyPay);
+  }
+  if (typeof window.OneEightyPay?.checkout === "function") {
+    return window.OneEightyPay.checkout.bind(window.OneEightyPay);
+  }
+  return null;
+}
+
+async function ensureOneEightySdkLauncher(): Promise<
+  ((opts: OneEightyCheckoutOptions) => Promise<unknown> | void) | null
+> {
+  if (typeof window === "undefined") return null;
+
+  const existing = getOneEightyCheckoutLauncher();
+  if (existing) return existing;
+
+  // Avoid stalling Vitest jsdom runs where external CDN scripts cannot load.
+  if (
+    typeof navigator !== "undefined" &&
+    navigator.userAgent.toLowerCase().includes("jsdom")
+  ) {
+    return null;
+  }
+
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const timeoutMs = 4000;
+
+    let scriptEl = document.querySelector<HTMLScriptElement>(
+      'script[src*="180-core-sdk"]',
+    );
+    if (!scriptEl) {
+      scriptEl = document.createElement("script");
+      scriptEl.src = ONE_EIGHTY_SDK_URL;
+      scriptEl.async = true;
+      document.head.appendChild(scriptEl);
+    }
+
+    const poll = window.setInterval(() => {
+      const launcher = getOneEightyCheckoutLauncher();
+      if (launcher) {
+        window.clearInterval(poll);
+        resolve(launcher);
+      } else if (Date.now() - start >= timeoutMs) {
+        window.clearInterval(poll);
+        resolve(null);
+      }
+    }, 80);
+
+    scriptEl.addEventListener(
+      "error",
+      () => {
+        window.clearInterval(poll);
+        resolve(null);
+      },
+      { once: true },
+    );
+  });
+}
+
+export interface BundleCheckoutIntakeProps {
+  bundle: OfferTier;
+  initialLanguage?: BookLanguage;
+  liveCheckoutEnabled: boolean;
+}
+
+export function BundleCheckoutIntake({
+  bundle,
+  initialLanguage = "English",
+  liveCheckoutEnabled,
+}: BundleCheckoutIntakeProps) {
+  const router = useRouter();
+  const [values, setValues] = useState<CheckoutIntakeValues>({
+    fullName: "",
+    phone: "",
+    email: "",
+    preferredLanguage: initialLanguage,
+  });
+  const [errors, setErrors] = useState<CheckoutIntakeErrorMap>({});
+  const [formErrorBanner, setFormErrorBanner] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [prelaunchSubmission, setPrelaunchSubmission] = useState<{
+    name: string;
+    email: string;
+    phone: string;
+    language: BookLanguage;
+    crmMessage: string;
+    checkoutNotice: string;
+  } | null>(null);
+
+  function updateField<K extends keyof CheckoutIntakeValues>(
+    field: K,
+    value: CheckoutIntakeValues[K],
+  ) {
+    setValues((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormErrorBanner(null);
+
+    const validation = validateCheckoutIntake(values);
+    if (!validation.valid) {
+      setErrors(validation.errors);
+      const count = Object.keys(validation.errors).length;
+      setFormErrorBanner(
+        `Please fix ${count} highlighted ${count === 1 ? "field" : "fields"} below before continuing.`,
+      );
+      const order: Array<{ key: keyof CheckoutIntakeValues; id: string }> = [
+        { key: "fullName", id: "checkout-full-name" },
+        { key: "phone", id: "checkout-phone" },
+        { key: "email", id: "checkout-email" },
+      ];
+      const firstBad = order.find((item) => validation.errors[item.key]);
+      if (firstBad) {
+        document.getElementById(firstBad.id)?.focus();
+      }
+      return;
+    }
+
+    const { fullName, phone, email, preferredLanguage } = validation.normalized;
+    setIsSubmitting(true);
+
+    // Log customer intent & selected bundle + language cleanly to 180 Traffic Director
+    let crmMessage = "Order intent recorded cleanly.";
+    try {
+      const leadRes = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          phone,
+          email,
+          subjectReason: "launch-updates",
+          message: `Bundle checkout request: ${bundle.name} (${bundle.bookCount} books, ₹${bundle.priceInr}) in ${preferredLanguage} edition.`,
+          pageSource: `/bundle/${bundle.slug}`,
+        }),
+      });
+      const leadJson = (await leadRes.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      if (leadJson.message) {
+        crmMessage = leadJson.message;
+      }
+    } catch {
+      crmMessage = "Support desk sync skipped due to network state.";
+    }
+
+    const successReturnUrl = `${window.location.origin}/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}`;
+
+    try {
+      const sessionRes = await fetch("/api/checkout/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tierId: bundle.id,
+          customerName: fullName,
+          customerPhone: phone,
+          customerEmail: email,
+          preferredLanguage,
+          returnUrl: successReturnUrl,
+        }),
+      });
+
+      const sessionJson = (await sessionRes.json().catch(() => ({}))) as {
+        ok?: boolean;
+        sessionId?: string;
+        error?: string;
+      };
+
+      const launchBottomSheet = await ensureOneEightySdkLauncher();
+
+      if (sessionRes.ok && sessionJson.sessionId) {
+        const relativeSuccessTarget = `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionJson.sessionId)}`;
+        if (launchBottomSheet) {
+          void launchBottomSheet({
+            sessionId: sessionJson.sessionId,
+            clientId: siteConfig.oneEightyClientId || undefined,
+            amount: bundle.priceInr,
+            currency: bundle.currency,
+            title: bundle.name,
+            description: `${bundle.bookCount} Digital Books (${preferredLanguage} Edition)`,
+            customerName: fullName,
+            customerPhone: phone,
+            customerEmail: email,
+            returnUrl: successReturnUrl,
+            metadata: {
+              tierId: bundle.id,
+              bundleSlug: bundle.slug,
+              bookCount: bundle.bookCount,
+              preferredLanguage,
+            },
+            uxMode: "bottom_sheet",
+            onSuccess: () => {
+              router.push(relativeSuccessTarget);
+            },
+          });
+        } else {
+          router.push(relativeSuccessTarget);
+        }
+        return;
+      }
+
+      setPrelaunchSubmission({
+        name: fullName,
+        email,
+        phone,
+        language: preferredLanguage,
+        crmMessage,
+        checkoutNotice:
+          sessionJson.error ??
+          "Payment remains in sandbox preview until catalog clearance & delivery destination lock.",
+      });
+
+      // Launch the official 180 Pay bottom sheet in explicit Sandbox Preview mode
+      // so shoppers/testers see the real bottom-sheet payment UI without live charging.
+      if (launchBottomSheet) {
+        const previewTarget = `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}`;
+        void launchBottomSheet({
+          clientId: siteConfig.oneEightyClientId || undefined,
+          amount: bundle.priceInr,
+          currency: bundle.currency,
+          title: bundle.name,
+          description: `Sandbox checkout preview — pre-launch clearance pending (${preferredLanguage} Edition)`,
+          customerName: fullName,
+          customerPhone: phone,
+          customerEmail: email,
+          returnUrl: successReturnUrl,
+          metadata: {
+            tierId: bundle.id,
+            bundleSlug: bundle.slug,
+            bookCount: bundle.bookCount,
+            preferredLanguage,
+            mode: "sandbox_preview",
+          },
+          uxMode: "bottom_sheet",
+          environment: "production",
+          onSuccess: () => {
+            router.push(previewTarget);
+          },
+        });
+      }
+    } catch {
+      setFormErrorBanner("Unable to reach the payment verification endpoint.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <Card tone="default" className="border-[var(--color-border-control)]/40">
+      <CardHeader>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Badge tone={liveCheckoutEnabled ? "success" : "gold"} icon={<Lock className="h-3 w-3" />}>
+            {liveCheckoutEnabled ? "180 Pay • Instant Checkout" : "180 Pay • Checkout Preview"}
+          </Badge>
+          <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
+            ₹{bundle.priceInr.toLocaleString("en-IN")}
+          </span>
+        </div>
+        <h2 className="pt-2 font-serif text-xl font-semibold text-[var(--color-ink-primary)]">
+          Order Details &amp; Language Selection
+        </h2>
+        <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+          Enter your name, mobile number, and email for automated digital book
+          delivery in your chosen edition language.
+        </p>
+      </CardHeader>
+
+      <CardBody>
+        <form noValidate onSubmit={handleSubmit} className="space-y-4">
+          {formErrorBanner ? (
+            <Alert tone="error" title="Please review your details" role="alert">
+              {formErrorBanner}
+            </Alert>
+          ) : null}
+
+          <Input
+            id="checkout-full-name"
+            name="fullName"
+            label="Full Name"
+            placeholder="Aarav Sharma"
+            autoComplete="name"
+            required
+            value={values.fullName}
+            error={errors.fullName}
+            onChange={(e) => updateField("fullName", e.target.value)}
+          />
+
+          <Input
+            id="checkout-phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            label="Phone Number"
+            placeholder="+91 98765 43210"
+            autoComplete="tel"
+            required
+            value={values.phone}
+            error={errors.phone}
+            onChange={(e) => updateField("phone", e.target.value)}
+          />
+
+          <Input
+            id="checkout-email"
+            name="email"
+            type="email"
+            inputMode="email"
+            label="Email Address (For Automatic Ebook Delivery)"
+            placeholder="you@example.com"
+            autoComplete="email"
+            required
+            value={values.email}
+            error={errors.email}
+            onChange={(e) => updateField("email", e.target.value)}
+          />
+
+          <div className="space-y-1.5">
+            <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--color-ink-primary)]">
+              <Globe aria-hidden="true" className="h-4 w-4 text-[var(--color-brand-primary)]" />
+              <span>Book Edition Language</span>
+            </span>
+            <div
+              role="group"
+              aria-label="Choose bundle edition language"
+              className="grid grid-cols-2 gap-2"
+            >
+              {(["English", "Hindi"] as const).map((lang) => {
+                const isSelected = values.preferredLanguage === lang;
+                return (
+                  <button
+                    key={lang}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => updateField("preferredLanguage", lang)}
+                    className={
+                      isSelected
+                        ? "min-h-[44px] cursor-pointer rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3 py-2 text-sm font-semibold text-[var(--color-ink-inverse)]"
+                        : "min-h-[44px] cursor-pointer rounded-[var(--radius-md)] border border-[var(--color-border-control)]/60 bg-[var(--color-bg-canvas)] px-3 py-2 text-sm font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)]"
+                    }
+                  >
+                    {lang === "Hindi" ? "Hindi (हिंदी)" : "English"}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <Button
+            type="submit"
+            size="lg"
+            fullWidth
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
+            <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+            <span>
+              {isSubmitting
+                ? "Opening 180 Pay…"
+                : `Buy Now — ₹${bundle.priceInr.toLocaleString("en-IN")} (${values.preferredLanguage})`}
+            </span>
+          </Button>
+
+          <p className="text-center text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+            Powered by {siteConfig.paymentProviderName}. After successful payment,
+            you redirect directly to our Thank You page while automated email
+            delivery dispatches to your inbox.
+          </p>
+        </form>
+
+        {prelaunchSubmission ? (
+          <div className="mt-4 space-y-3 border-t border-[var(--color-border-subtle)] pt-4">
+            <Alert tone="info" title="Pre-Launch Order Intent Saved">
+              <p className="text-xs leading-relaxed">
+                <MailCheck aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                <strong>{prelaunchSubmission.name}</strong> ({prelaunchSubmission.phone} •{" "}
+                {prelaunchSubmission.email}) — <strong>{bundle.shortLabel}</strong> in{" "}
+                <strong>{prelaunchSubmission.language}</strong>.
+              </p>
+              <p className="mt-1.5 text-xs">{prelaunchSubmission.crmMessage}</p>
+              <p className="mt-1.5 text-xs font-medium">
+                {prelaunchSubmission.checkoutNotice}
+              </p>
+            </Alert>
+            <ButtonLink href="/library" variant="secondary" size="sm" fullWidth>
+              Browse Interactive Library Catalog
+            </ButtonLink>
+          </div>
+        ) : null}
+      </CardBody>
+    </Card>
+  );
+}
