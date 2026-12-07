@@ -76,21 +76,28 @@ export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
             <div className="min-w-0">
               <p className="truncate text-[11px] font-semibold text-[var(--color-ink-secondary)] sm:text-xs">
                 <span className="sm:hidden">
-                  All 33 Ebooks • EN &amp; हिंदी • PDF + EPUB
+                  All 33 Ebooks • EN/हिंदी • PDF+EPUB
                 </span>
                 <span className="hidden sm:inline">
                   All 33 Ebooks • English &amp; Hindi • PDF + EPUB
                 </span>
               </p>
-              <p className="font-serif text-lg font-bold leading-tight text-[var(--color-brand-primary)] sm:text-2xl">
-                ₹799
-              </p>
+              <div className="flex items-baseline gap-2">
+                <p className="font-serif text-lg font-bold leading-tight text-[var(--color-brand-primary)] sm:text-2xl">
+                  ₹{completeLibraryOffer.priceInr}
+                </p>
+                {completeLibraryOffer.originalPriceInr ? (
+                  <span className="text-xs font-semibold text-[var(--color-ink-secondary)] line-through sm:text-sm">
+                    ₹{completeLibraryOffer.originalPriceInr.toLocaleString("en-IN")}
+                  </span>
+                ) : null}
+              </div>
             </div>
 
             <button
               type="button"
               onClick={() => openCheckout(preferredLanguage)}
-              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:min-h-[46px] sm:gap-2 sm:px-5 sm:text-sm"
+              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:min-h-[46px] sm:gap-2 sm:px-5 sm:text-sm"
             >
               <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span className="sm:hidden">Buy Now — ₹799</span>
@@ -119,7 +126,12 @@ export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
             <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-                  180 Pay Checkout • ₹{completeLibraryOffer.priceInr}
+                  180 Pay Checkout • ₹{completeLibraryOffer.priceInr}{" "}
+                  {completeLibraryOffer.originalPriceInr ? (
+                    <span className="font-semibold text-[var(--color-ink-secondary)] line-through">
+                      ₹{completeLibraryOffer.originalPriceInr.toLocaleString("en-IN")}
+                    </span>
+                  ) : null}
                 </p>
                 <h2 className="truncate font-serif text-lg font-semibold text-[var(--color-ink-primary)]">
                   {completeLibraryOffer.name}
@@ -250,7 +262,12 @@ function StandaloneFallbackCheckoutDialog({
       <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-4 py-3 sm:px-5">
         <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-            180 Pay Checkout • ₹{completeLibraryOffer.priceInr}
+            180 Pay Checkout • ₹{completeLibraryOffer.priceInr}{" "}
+            {completeLibraryOffer.originalPriceInr ? (
+              <span className="font-semibold text-[var(--color-ink-secondary)] line-through">
+                ₹{completeLibraryOffer.originalPriceInr.toLocaleString("en-IN")}
+              </span>
+            ) : null}
           </p>
           <h2 className="truncate font-serif text-lg font-semibold text-[var(--color-ink-primary)]">
             {completeLibraryOffer.name}

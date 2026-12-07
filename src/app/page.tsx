@@ -46,13 +46,21 @@ export default function HomePage() {
             habits, sharper mindset, and lasting clarity with all 33 ebooks.
           </p>
 
-          <div className="w-full max-w-[540px]">
+          <div className="w-full max-w-[400px]">
             <HeroDeviceShowcase />
           </div>
 
-          <BuyAllCheckoutButton variant="gold" size="lg">
-            Buy All 33 Ebooks — ₹799
-          </BuyAllCheckoutButton>
+          <div className="flex flex-col items-center gap-2">
+            <BuyAllCheckoutButton variant="gold" size="lg">
+              Buy All 33 Ebooks — ₹799
+            </BuyAllCheckoutButton>
+            <p className="text-xs font-medium text-[#FDE2B8]">
+              Limited-time launch price: today{" "}
+              <strong className="font-bold text-white">₹799</strong> instead of{" "}
+              <span className="line-through">₹1,999</span> (English &amp; Hindi •
+              PDF + EPUB)
+            </p>
+          </div>
         </Container>
       </section>
 

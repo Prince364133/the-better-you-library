@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Breadcrumbs } from "@/components/navigation/Breadcrumbs";
@@ -40,6 +41,18 @@ export default function AboutPage() {
             calm themes people actually finish.
           </p>
         </header>
+
+        <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#140A0D] shadow-[var(--shadow-card)]">
+          <Image
+            src="/images/showcase/sunrise-reader-better-you.png"
+            alt="Calm morning reading session with A Better You edition, Dream Plan Achieve cup, and curated personal-growth books for ₹799"
+            width={1672}
+            height={941}
+            priority
+            sizes="(max-width: 768px) 100vw, 720px"
+            className="aspect-[1672/941] h-auto w-full object-cover"
+          />
+        </div>
 
         <section className="space-y-4">
           <h2 className="font-serif text-2xl font-semibold text-[var(--color-ink-primary)]">

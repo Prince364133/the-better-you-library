@@ -17,7 +17,8 @@ export function BookSpecimenCard({
   onInspect,
 }: BookSpecimenCardProps) {
   const HeadingTag = headingLevel;
-  const coverSrc = book.coverImageSrc ?? "/images/hero-library-showcase.png";
+  const coverSrc =
+    book.coverImageSrc ?? "/images/showcase/hero-better-you-library.png";
   const coverAlt =
     book.coverImageAlt ?? `${book.title} by ${book.author} ebook cover`;
 

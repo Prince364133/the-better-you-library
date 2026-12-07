@@ -1,33 +1,43 @@
 import Image from "next/image";
-import { BookOpen } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 /**
- * Alive dark-crimson framed Hero showcase inspired by editorial landing craft.
- * Uses crisp intrinsic image dimensions (460:282) for instant LCP and CLS = 0.
+ * Editorial dark-crimson Hero showcase featuring The Better You Library cover mosaic.
+ * Uses natural square intrinsic dimensions (1254x1254) for instant LCP and CLS = 0.
  */
 export function HeroDeviceShowcase() {
   return (
     <div
-      aria-label="Curated personal-growth books shelf showcase"
-      className="relative mx-auto w-full max-w-[540px] pb-3"
+      aria-label="The Better You Library 33+ ebooks offer showcase"
+      className="relative mx-auto w-full max-w-[330px] pb-3 sm:max-w-[400px]"
     >
-      <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/35 bg-[#1B1618]/85 p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] sm:p-2.5">
-        <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[#2B0609]">
+      <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/40 bg-[#1B1618]/90 p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.68)] sm:p-2.5">
+        <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[#140A0D]">
           <Image
-            src="/images/hero-library-showcase.png"
-            alt="Curated hardcover shelf featuring Mindset, Meditations, Four Thousand Weeks, As a Man Thinketh, The Master Key System, The Power of Concentration, and The Game of Life"
-            width={460}
-            height={282}
+            src="/images/showcase/hero-better-you-library.png"
+            alt="The Better You Library — 33+ Ebooks for Personal Growth and Success featuring The Psychology of Money, Think and Grow Rich, Atomic Habits-style discipline, Deep Work, and Mindset — Only ₹799 (Regular ₹1,999)"
+            width={1254}
+            height={1254}
             priority
-            className="aspect-[460/282] h-auto w-full object-cover"
+            sizes="(max-width: 640px) 330px, 400px"
+            className="aspect-square h-auto w-full object-cover"
           />
         </div>
       </div>
 
-      {/* Overlapping Floating Factual Anchor Pill */}
-      <div className="relative z-10 mx-auto -mt-4 flex w-fit items-center gap-2 rounded-full border border-[#FDE2B8]/65 bg-[#FAF6F5] px-4 py-1.5 text-xs font-bold text-[#1B1618] shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
-        <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-[var(--color-brand-primary)]" />
-        <span>All 33 Ebooks • Instant Digital Delivery</span>
+      {/* Overlapping Floating Price Anchor Pill */}
+      <div className="relative z-10 mx-auto -mt-4 flex w-fit items-center gap-2 rounded-full border border-[#FDE2B8]/70 bg-[#FAF6F5] px-4 py-1.5 text-xs font-bold text-[#1B1618] shadow-[0_10px_24px_rgba(0,0,0,0.38)]">
+        <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--color-brand-primary)]" />
+        <span>
+          Offer:{" "}
+          <span className="font-semibold text-[var(--color-ink-secondary)] line-through">
+            ₹1,999
+          </span>{" "}
+          <span className="font-extrabold text-[var(--color-brand-primary)]">
+            ₹799
+          </span>{" "}
+          (60% OFF) • All 33 Ebooks
+        </span>
       </div>
     </div>
   );

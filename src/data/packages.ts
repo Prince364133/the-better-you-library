@@ -18,12 +18,14 @@ export const completeLibraryOffer: OfferTier = {
   bookCount: 33,
   collectionScope: "all-33",
   priceInr: 799,
-  discountLabel: "ALL 33 EBOOKS",
+  originalPriceInr: 1999,
+  discountLabel: "60% OFF • REGULAR ₹1,999",
   currency: "INR",
   status: "provisional",
   recommended: true,
-  imageSrc: "/images/hero-library-showcase.png",
-  imageAlt: "Complete 33-Book Ebook Library showcase",
+  imageSrc: "/images/showcase/hero-better-you-library.png",
+  imageAlt:
+    "The Better You Library — All 33+ personal growth and mindset ebooks for ₹799 (regular ₹1,999)",
   languages: ["English", "Hindi"],
   totalPagesLabel:
     "All 33 curated ebooks — verified PDF & EPUB files unlocked after 180 Pay confirmation",

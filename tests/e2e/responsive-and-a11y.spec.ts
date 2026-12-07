@@ -45,7 +45,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
       await page.setViewportSize({ width, height });
 
       // Check core high-density pages at every single viewport width
-      for (const route of ["/", "/library", "/contact"]) {
+      for (const route of ["/", "/library", "/about", "/faq", "/contact"]) {
         await page.goto(route, { waitUntil: "networkidle" });
 
         const metrics = await page.evaluate(async () => {
@@ -106,6 +106,18 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
         if (route === "/library" && width === 1280) {
           await page.screenshot({
             path: path.join(SCREENSHOT_DIR, "library-1280.png"),
+            fullPage: false,
+          });
+        }
+        if (route === "/about" && width === 1280) {
+          await page.screenshot({
+            path: path.join(SCREENSHOT_DIR, "about-1280.png"),
+            fullPage: false,
+          });
+        }
+        if (route === "/faq" && width === 1280) {
+          await page.screenshot({
+            path: path.join(SCREENSHOT_DIR, "faq-1280.png"),
             fullPage: false,
           });
         }

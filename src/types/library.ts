@@ -80,6 +80,7 @@ export interface OfferTier {
   bookCount: number;
   collectionScope: "all-33";
   priceInr: number;
+  originalPriceInr?: number;
   discountLabel: string;
   currency: "INR";
   status: "provisional" | "confirmed";

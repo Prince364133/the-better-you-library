@@ -106,7 +106,7 @@ export function BookDetailSheet({ book, onClose }: BookDetailSheetProps) {
                 <div className="flex items-center justify-center sm:col-span-5">
                   <Image
                     src={
-                      book.coverImageSrc ?? "/images/hero-library-showcase.png"
+                      book.coverImageSrc ?? "/images/showcase/hero-better-you-library.png"
                     }
                     alt={
                       book.coverImageAlt ??
@@ -235,7 +235,7 @@ export function BookDetailSheet({ book, onClose }: BookDetailSheetProps) {
             </div>
 
             {/* Direct Buy Action -> Instantly Opens Order Details Checkout Form */}
-            <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] px-5 py-4 sm:px-6">
+            <div className="space-y-1.5 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] px-5 py-4 sm:px-6">
               <button
                 type="button"
                 onClick={handleBuyNowDirect}
@@ -246,6 +246,10 @@ export function BookDetailSheet({ book, onClose }: BookDetailSheetProps) {
                   Buy All 33 Ebooks — ₹799 ({selectedLanguage})
                 </span>
               </button>
+              <p className="text-center text-[11px] font-medium text-[var(--color-ink-secondary)]">
+                Limited offer: today ₹799 instead of{" "}
+                <span className="line-through">₹1,999</span> (60% OFF)
+              </p>
             </div>
           </div>
         ) : null}

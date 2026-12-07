@@ -47,23 +47,42 @@ export function ReadingPsychologySection() {
   return (
     <SectionWrapper surface="subtle">
       <Container className="space-y-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[64ch] space-y-2">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-4 lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              2027 Reading Mindset
+              2027 Reading Mindset • Regular{" "}
+              <span className="line-through">₹1,999</span> Now ₹799
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               One quiet reading habit can reshape your entire year
             </h2>
             <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
               Small daily mindset shifts beat fleeting inspiration—build your
-              personal 2027 reading library for less than the price of two paperbacks.
+              personal 2027 reading library for ₹799 instead of ₹1,999, less than
+              the price of two paperbacks.
             </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <BuyAllCheckoutButton size="md">
+                Start 2027 With All 33 Ebooks — ₹799
+              </BuyAllCheckoutButton>
+              <span className="text-xs font-semibold text-[var(--color-ink-secondary)]">
+                Save ₹1,200 off <span className="line-through">₹1,999</span>
+              </span>
+            </div>
           </div>
 
-          <BuyAllCheckoutButton size="md">
-            Start 2027 With All 33 Ebooks — ₹799
-          </BuyAllCheckoutButton>
+          <div className="mx-auto w-full max-w-[340px] lg:col-span-5 lg:max-w-[360px]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0F172A] shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/showcase/your-next-level-quote.png"
+                alt="Your Next Level Is Just One Book Away — Build Wealth, Master Habits, Command Success with 33+ Bestsellers at ₹799"
+                width={1024}
+                height={1024}
+                sizes="(max-width: 1024px) 340px, 360px"
+                className="aspect-square h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -108,22 +127,39 @@ export function IconicShowcaseSection() {
   return (
     <SectionWrapper surface="card">
       <Container className="space-y-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[60ch] space-y-2">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-3 lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Collection 01 • Included in ₹799 All-33 Pass
+              Collection 01 • Included in ₹799 All-33 Pass (Regular{" "}
+              <span className="line-through">₹1,999</span>)
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               The Iconic 15
             </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+            <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
               The ebooks that shaped modern personal development—tap any cover to
-              inspect details, switch English / Hindi, and buy all 33 at ₹799.
+              inspect details, switch English / Hindi, and unlock all 33 at ₹799
+              (60% off ₹1,999).
             </p>
+            <div className="pt-1">
+              <BuyAllCheckoutButton variant="secondary">
+                Buy All 33 Ebooks — ₹799
+              </BuyAllCheckoutButton>
+            </div>
           </div>
-          <BuyAllCheckoutButton variant="secondary">
-            Buy All 33 Ebooks — ₹799
-          </BuyAllCheckoutButton>
+
+          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[360px]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0B1733] shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/showcase/upgrade-your-mind-shelf.png"
+                alt="The Better You Library — Upgrade Your Mind, Change Your Life: 33+ Personal Development Ebooks for Lifetime Access at ₹799 instead of ₹1,999"
+                width={1214}
+                height={1295}
+                sizes="(max-width: 1024px) 330px, 360px"
+                className="aspect-[1214/1295] h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <HomeInteractiveBookStrip books={iconicBooks} variant="light" />
@@ -140,22 +176,38 @@ export function HiddenShelfShowcaseSection() {
   return (
     <SectionWrapper surface="forest">
       <Container className="space-y-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[62ch] space-y-2">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-3 lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-light)]">
-              Collection 02 • Included in ₹799 All-33 Pass
+              Collection 02 • Included in ₹799 All-33 Pass (Was{" "}
+              <span className="line-through">₹1,999</span>)
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
               The Hidden Shelf
             </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/90">
+            <p className="max-w-[60ch] text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/95">
               “Some books entertain you. Others change the questions you ask.”
               Timeless Stoic notebooks, crowd psychology, and deep mindset reads.
             </p>
+            <div className="pt-1">
+              <BuyAllCheckoutButton variant="gold">
+                Buy All 33 Ebooks — ₹799
+              </BuyAllCheckoutButton>
+            </div>
           </div>
-          <BuyAllCheckoutButton variant="gold">
-            Buy All 33 Ebooks — ₹799
-          </BuyAllCheckoutButton>
+
+          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[360px]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/35 bg-[#36090D] shadow-[0_20px_48px_rgba(0,0,0,0.4)]">
+              <Image
+                src="/images/showcase/millionaire-reading-shelf.png"
+                alt="Read the Books That Build Millionaires — 33+ Bestselling Ebooks with Lifetime Access in PDF and EPUB for Only ₹799"
+                width={1024}
+                height={1024}
+                sizes="(max-width: 1024px) 330px, 360px"
+                className="aspect-square h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <HomeInteractiveBookStrip books={hiddenBooks} variant="forest" />
@@ -172,22 +224,39 @@ export function ClassicWisdomShowcaseSection() {
   return (
     <SectionWrapper surface="subtle">
       <Container className="space-y-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[62ch] space-y-2">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-3 lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
               Collection 03 • Included in ₹799 All-33 Pass
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               Classic Mind &amp; Wealth Editions
             </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+            <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
               4 foundational classics on wealth creation, mental concentration,
-              and constructive clarity—all included with your ₹799 pass.
+              and constructive clarity—all included with your ₹799 pass (regular{" "}
+              <span className="line-through">₹1,999</span>).
             </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <BuyAllCheckoutButton>Buy All 33 Ebooks — ₹799</BuyAllCheckoutButton>
+              <ButtonLink href="/library" variant="secondary">
+                View Full Library Grid
+              </ButtonLink>
+            </div>
           </div>
-          <ButtonLink href="/library" variant="secondary">
-            View Full Library Grid
-          </ButtonLink>
+
+          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[360px]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0B1733] shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/showcase/premium-ebook-bundle.png"
+                alt="A Better You Starts Here — 33+ Premium Ebooks For Lifetime Access, Learn Grow Succeed, Special Offer ₹799 instead of ₹1,999"
+                width={1254}
+                height={1254}
+                sizes="(max-width: 1024px) 330px, 360px"
+                className="aspect-square h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <HomeInteractiveBookStrip books={classicBooks} variant="light" />
@@ -200,17 +269,34 @@ export function SixThemesSection() {
   return (
     <SectionWrapper surface="canvas">
       <Container className="space-y-8">
-        <div className="max-w-[64ch] space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-            Structured Curriculum
-          </p>
-          <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-            Six balanced pillars across 29 planned slots
-          </h2>
-          <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-            Instead of an overwhelming archive, every shortlisted slot serves one
-            of six everyday domains—choose any pillar to filter matching titles.
-          </p>
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-3 lg:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+              Structured Curriculum
+            </p>
+            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+              Six balanced pillars across 29 planned slots
+            </h2>
+            <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              Instead of an overwhelming archive, every shortlisted slot serves one
+              of six everyday domains—mindset, productivity, finance,
+              relationships, career, and calm wellbeing. Choose any pillar to
+              filter matching titles.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#FAF6F5] shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/showcase/invest-in-yourself-wide.png"
+                alt="Invest in Yourself — Because a Better You Builds a Better Life: Build a Stronger Mindset, Boost Productivity, Improve Your Finances, Strengthen Relationships, Live Healthier & Happier for Just ₹799"
+                width={1536}
+                height={1024}
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="aspect-[1536/1024] h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <CurriculumMatrixVisual />
@@ -244,13 +330,32 @@ export function DeliveryWorkflowSection() {
   return (
     <SectionWrapper surface="card">
       <Container className="space-y-10">
-        <div className="max-w-[60ch] space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-            How Digital Delivery Works
-          </p>
-          <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-            Three quiet steps from shelf to e-reader
-          </h2>
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-3 lg:col-span-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+              How Digital Delivery Works
+            </p>
+            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+              Three quiet steps from shelf to e-reader
+            </h2>
+            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              Every ebook ships in clean DRM-free PDF and EPUB formats so you can
+              read seamlessly across your phone, tablet, laptop, or Kindle.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/showcase/reader-ipad-devices.png"
+                alt="Reader enjoying ebooks on iPad and mobile — Read on Mobile, Tablet, Laptop & Kindle, Instant Lifetime Download, PDF + EPUB Formats, Offline Reading Enabled"
+                width={1344}
+                height={756}
+                sizes="(max-width: 1024px) 100vw, 660px"
+                className="aspect-[1344/756] h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -325,13 +430,33 @@ export function ComparisonSection() {
   return (
     <SectionWrapper surface="subtle">
       <Container className="space-y-8">
-        <div className="max-w-[64ch] space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-            Why Curated Over Bloat
-          </p>
-          <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-            Focused editorial library vs. uncurated mega-bundles
-          </h2>
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-3 lg:col-span-7">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+              Why Curated Over Bloat
+            </p>
+            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+              Focused editorial library vs. uncurated mega-bundles
+            </h2>
+            <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              Instead of 1,000+ mismatched scans you will never open, get one
+              organized shelf of 33 high-impact ebooks in English &amp; Hindi at ₹799
+              (regular price <span className="line-through">₹1,999</span>).
+            </p>
+          </div>
+
+          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[350px]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0F172A] shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/showcase/ultimate-growth-bundle-fan.png"
+                alt="Ultimate Self-Growth Library — All 33+ Bestselling Ebooks with Lifetime Access for ₹799"
+                width={1024}
+                height={1024}
+                sizes="(max-width: 1024px) 330px, 350px"
+                className="aspect-square h-auto w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <div
@@ -426,29 +551,44 @@ export function FaqAndFinalCtaSections() {
       </SectionWrapper>
 
       <SectionWrapper surface="forest">
-        <Container className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-[56ch] space-y-3">
+        <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-4 lg:col-span-6">
             <Badge tone="gold">
               <Globe className="h-3 w-3" />
-              <span>English &amp; Hindi • PDF + EPUB</span>
+              <span>English &amp; Hindi • PDF + EPUB • Was ₹1,999 → ₹799</span>
             </Badge>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
               Ready to inspect every title and format specification?
             </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/90">
-              Browse all 29 shortlist slots + public-domain candidates transparently,
-              evaluate device compatibility, or connect about independent author
-              licensing.
+            <p className="text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/95">
+              Unlock all 33 curated ebooks today at{" "}
+              <strong className="font-bold text-white">₹799</strong> instead of{" "}
+              <span className="line-through text-[#FDE2B8]">₹1,999</span> —
+              evaluate device compatibility, or explore every title inside the
+              full catalog.
             </p>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <BuyAllCheckoutButton variant="gold" size="lg">
+                Buy All 33 Ebooks — ₹799
+              </BuyAllCheckoutButton>
+              <ButtonLink href="/library" variant="secondary" size="lg">
+                Browse Full Catalog
+              </ButtonLink>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <BuyAllCheckoutButton variant="gold" size="lg">
-              Buy All 33 Ebooks — ₹799
-            </BuyAllCheckoutButton>
-            <ButtonLink href="/library" variant="secondary" size="lg">
-              Browse Full Catalog
-            </ButtonLink>
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/35 bg-[#1B1618] shadow-[0_20px_48px_rgba(0,0,0,0.4)]">
+              <Image
+                src="/images/showcase/your-next-chapter-signpost.png"
+                alt="Your Next Chapter Starts With You — Success, Good Health, Happiness, Financial Freedom, Self Confidence with 33+ Premium Ebooks"
+                width={1672}
+                height={941}
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="aspect-[1672/941] h-auto w-full object-cover"
+              />
+            </div>
           </div>
         </Container>
       </SectionWrapper>

@@ -508,9 +508,16 @@ export function BundleCheckoutIntake({
               ? "180 Pay • Instant Checkout"
               : "180 Pay • Checkout Preview"}
           </Badge>
-          <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
-            ₹{bundle.priceInr.toLocaleString("en-IN")}
-          </span>
+          <div className="flex items-baseline gap-2">
+            {bundle.originalPriceInr ? (
+              <span className="text-sm font-semibold tabular-nums text-[var(--color-ink-secondary)] line-through">
+                ₹{bundle.originalPriceInr.toLocaleString("en-IN")}
+              </span>
+            ) : null}
+            <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
+              ₹{bundle.priceInr.toLocaleString("en-IN")}
+            </span>
+          </div>
         </div>
         <h2 className="pt-2 font-serif text-xl font-semibold text-[var(--color-ink-primary)]">
           Order Details
