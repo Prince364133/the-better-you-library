@@ -42,8 +42,8 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
           aria-hidden="true"
           className="h-[2px] w-1.5 rounded-full bg-[var(--color-accent-gold)]"
         />
-        <span className="font-sans text-[9px] font-bold uppercase tracking-[0.26em] text-[var(--color-brand-primary)] sm:text-[10px]">
-          Library
+        <span className="font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[var(--color-brand-primary)] sm:text-[10px]">
+          Ebook Library
         </span>
       </span>
     </span>

@@ -20,81 +20,6 @@ function pickBooksByIds(ids: readonly string[]) {
     .filter((book): book is NonNullable<typeof book> => Boolean(book));
 }
 
-export function TrustFactsStrip() {
-  const pillars = [
-    {
-      eyebrow: "Structured Curation",
-      title: "3 Curated Bundles",
-      detail: "15 Top Self-Help (₹499), 14 Deep Psychology (₹999), or All 29 (₹1,499).",
-    },
-    {
-      eyebrow: "Device Freedom",
-      title: "PDF + EPUB Formats",
-      detail: "Clean layouts for Mobile, Kindle, Apple Books, Kobo, and PC.",
-    },
-    {
-      eyebrow: "Bilingual Editions",
-      title: "English & Hindi Toggle",
-      detail: "Select English or Hindi edition preferences inside every book & bundle.",
-    },
-    {
-      eyebrow: "Instant Automation",
-      title: "Email Delivery Ready",
-      detail: "Direct checkout to Thank You confirmation & inbox fulfillment.",
-    },
-  ] as const;
-
-  return (
-    <SectionWrapper
-      surface="subtle"
-      spacing="compact"
-      className="overflow-hidden border-y border-[var(--color-border-subtle)]"
-    >
-      <div className="mx-auto w-full max-w-[1440px] overflow-hidden">
-        <div className="marquee-track">
-          <div className="flex shrink-0 gap-4 pr-4">
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="w-[250px] shrink-0 space-y-1 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 shadow-[var(--shadow-card)] sm:w-[290px]"
-              >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-                  {pillar.eyebrow}
-                </p>
-                <p className="font-serif text-base font-semibold text-[var(--color-ink-primary)] sm:text-lg">
-                  {pillar.title}
-                </p>
-                <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
-                  {pillar.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div aria-hidden="true" className="flex shrink-0 gap-4 pr-4">
-            {pillars.map((pillar) => (
-              <div
-                key={`${pillar.title}-dup`}
-                className="w-[250px] shrink-0 space-y-1 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 shadow-[var(--shadow-card)] sm:w-[290px]"
-              >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-                  {pillar.eyebrow}
-                </p>
-                <p className="font-serif text-base font-semibold text-[var(--color-ink-primary)] sm:text-lg">
-                  {pillar.title}
-                </p>
-                <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
-                  {pillar.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </SectionWrapper>
-  );
-}
-
 export function BundlesShowcaseSection() {
   return (
     <SectionWrapper surface="canvas" className="overflow-hidden">
@@ -102,14 +27,14 @@ export function BundlesShowcaseSection() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[64ch] space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Three Complete Editions • Up to 55% OFF
+              Three Complete Ebook Editions • Up to 55% OFF
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              Choose a 15-Book, 14-Book, or Complete 29-Book Bundle
+              Choose a 15-Ebook, 14-Ebook, or Complete 29-Ebook Bundle
             </h2>
           </div>
           <ButtonLink href="/bundle" variant="secondary">
-            Compare All 3 Bundles
+            Compare All 3 Ebook Bundles
           </ButtonLink>
         </div>
 

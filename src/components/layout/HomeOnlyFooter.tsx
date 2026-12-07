@@ -14,3 +14,4 @@ export function HomeOnlyFooter({ children }: { children: ReactNode }) {
   }
   return <>{children}</>;
 }
+

@@ -26,10 +26,9 @@ describe("LibraryExplorer 2-up visual grid and chained Book -> Bundle bottom-she
     const user = userEvent.setup();
     render(<LibraryExplorer />);
 
-    const viewButtons = screen.getAllByRole("button", {
-      name: /Details/i,
-    });
-    await user.click(viewButtons[0]);
+    await user.click(
+      screen.getByRole("button", { name: /Atomic Habits/i }),
+    );
 
     const detailDialog = screen.getByRole("dialog", { name: /Atomic Habits details/i });
     expect(detailDialog).toHaveAttribute("open");

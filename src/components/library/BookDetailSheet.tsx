@@ -147,7 +147,7 @@ export function BookDetailSheet({
                   <div className="rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-3.5">
                     <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
                       <Globe aria-hidden="true" className="h-3.5 w-3.5" />
-                      <span>Select Book Language</span>
+                      <span>Select Ebook Language</span>
                     </div>
                     <div
                       role="group"
@@ -178,7 +178,7 @@ export function BookDetailSheet({
                       <strong className="text-[var(--color-ink-primary)]">
                         {selectedLanguage} Edition
                       </strong>{" "}
-                      (PDF + EPUB formats).
+                      (PDF + EPUB ebook formats).
                     </p>
                   </div>
 
@@ -209,7 +209,7 @@ export function BookDetailSheet({
 
               <div className="space-y-3">
                 <h3 className="font-serif text-lg font-semibold text-[var(--color-ink-primary)]">
-                  What This Book Covers
+                  What This Ebook Covers
                 </h3>
                 <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
                   {book.editorialSummary}
@@ -302,7 +302,7 @@ export function BookDetailSheet({
               </button>
             </div>
 
-            <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-5 sm:p-6">
+            <div className="flex-1 space-y-3.5 overflow-y-auto overscroll-contain p-4 sm:p-6">
               {offerTiers.map((tier) => {
                 const includesBook =
                   bundleSheetBook.collection === "pd-candidate"
@@ -315,38 +315,44 @@ export function BookDetailSheet({
                     key={tier.id}
                     href={`/bundle/${tier.slug}?lang=${encodeURIComponent(selectedLanguage)}`}
                     onClick={() => setBundleSheetBook(null)}
-                    className="flex w-full cursor-pointer items-center gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-3.5 text-left shadow-[var(--shadow-card)] transition-[border-color,box-shadow,transform] duration-150 hover:border-[var(--color-brand-primary)] hover:shadow-[var(--shadow-card-hover)]"
+                    className="group flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 text-left shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] hover:shadow-[var(--shadow-card-hover)] sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <Image
-                      src={tier.imageSrc}
-                      alt={tier.name}
-                      width={120}
-                      height={90}
-                      className="h-16 w-20 shrink-0 rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] object-cover"
-                    />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <Badge tone="brand">{tier.discountLabel}</Badge>
-                        <Badge tone={tier.recommended ? "gold" : "neutral"}>
-                          {tier.bookCount} Books
-                        </Badge>
-                        {includesBook ? (
-                          <Badge tone="neutral">Includes Book</Badge>
-                        ) : null}
+                    <div className="flex items-start gap-3.5 sm:items-center">
+                      <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]">
+                        <Image
+                          src={tier.imageSrc}
+                          alt={tier.name}
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
                       </div>
-                      <p className="font-serif text-base font-semibold text-[var(--color-ink-primary)]">
-                        {tier.name}
-                      </p>
-                      <p className="line-clamp-1 text-xs text-[var(--color-ink-secondary)]">
-                        {tier.tagline}
-                      </p>
+
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <Badge tone="brand">{tier.discountLabel}</Badge>
+                          <Badge tone={tier.recommended ? "gold" : "neutral"}>
+                            {tier.bookCount} Ebooks
+                          </Badge>
+                          {includesBook ? (
+                            <Badge tone="neutral">Includes Ebook</Badge>
+                          ) : null}
+                        </div>
+                        <p className="font-serif text-base font-semibold leading-snug text-[var(--color-ink-primary)] sm:text-lg">
+                          {tier.name}
+                        </p>
+                        <p className="line-clamp-2 text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+                          {tier.tagline}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="font-serif text-lg font-bold tabular-nums text-[var(--color-brand-primary)]">
+
+                    <div className="flex items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-3 sm:shrink-0 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                      <span className="font-serif text-xl font-bold tabular-nums text-[var(--color-brand-primary)]">
                         ₹{tier.priceInr.toLocaleString("en-IN")}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-brand-primary)]">
-                        Open
+                      <span className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3.5 py-2 text-xs font-semibold text-white transition-colors group-hover:bg-[var(--color-brand-primary-hover)]">
+                        <span>Buy {tier.shortTitle}</span>
                         <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                       </span>
                     </div>

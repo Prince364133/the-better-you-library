@@ -74,6 +74,7 @@ export interface OfferTier {
   id: "iconic-15" | "hidden-shelf" | "complete-29";
   slug: "iconic-15-pack" | "hidden-shelf-pack" | "complete-29-library";
   name: string;
+  shortTitle: string;
   shortLabel: string;
   tagline: string;
   bookCount: number;

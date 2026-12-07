@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
-  BookOpen,
   Globe,
   MailCheck,
   ShoppingBag,
@@ -99,7 +98,7 @@ export function BundleDetailClient({
                   {bundle.discountLabel}
                 </span>
                 <span className="inline-flex items-center rounded-full border border-[#FDE2B8]/35 bg-black/30 px-3 py-1 text-xs font-semibold text-[#FAF6F5]">
-                  {books.length} Books
+                  {books.length} Ebooks
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE2B8]/35 bg-black/30 px-3 py-1 text-xs font-semibold text-[#FDE2B8]">
                   <Globe aria-hidden="true" className="h-3.5 w-3.5" />
@@ -125,17 +124,17 @@ export function BundleDetailClient({
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FAF6F5]/85">
                     <MailCheck aria-hidden="true" className="h-3.5 w-3.5 text-[#FDE2B8]" />
-                    Instant email delivery • Mobile, Kindle &amp; PC ready
+                    Instant email ebook delivery • Mobile, Kindle &amp; PC
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => openCheckoutDrawer()}
-                  className="hidden min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[#FDE2B8] px-5 py-2.5 text-sm font-bold text-[#2C0508] shadow-md transition-colors hover:bg-[#FAF6F5] sm:inline-flex"
+                  className="hidden min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-[#FDE2B8] px-5 py-2.5 text-sm font-bold text-[#2C0508] shadow-md transition-colors hover:bg-[#FAF6F5] sm:inline-flex"
                 >
                   <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span>Buy {bundle.name}</span>
+                  <span>Buy {bundle.shortTitle}</span>
                 </button>
               </div>
             </div>
@@ -152,10 +151,10 @@ export function BundleDetailClient({
               id="bundle-books-row-heading"
               className="font-serif text-xl font-semibold text-[var(--color-ink-primary)] sm:text-2xl"
             >
-              Included Books ({books.length})
+              Included Ebooks ({books.length})
             </h2>
             <p className="text-xs font-medium text-[var(--color-ink-secondary)] sm:text-sm">
-              Scroll sideways • Tap Details on any book
+              Scroll sideways • Tap any ebook cover
             </p>
           </div>
 
@@ -169,19 +168,19 @@ export function BundleDetailClient({
                 key={book.id}
                 type="button"
                 onClick={() => setActiveBook(book)}
-                className="group flex w-[45%] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-2.5 text-left shadow-[var(--shadow-card)] transition-[border-color,transform] duration-150 hover:border-[var(--color-brand-primary)] sm:w-[23.5%] sm:p-3.5"
+                className="group flex w-[45%] shrink-0 snap-start cursor-pointer flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-2.5 text-left shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:border-[var(--color-brand-primary)]/45 hover:shadow-[var(--shadow-card-hover)] sm:w-[23.5%] sm:p-3.5"
               >
-                <div className="space-y-2.5">
-                  <div className="flex h-[180px] w-full items-center justify-center sm:h-[235px]">
+                <div className="w-full space-y-2.5">
+                  <div className="flex h-[185px] w-full items-center justify-center sm:h-[245px]">
                     <Image
                       src={book.coverImageSrc ?? bundle.imageSrc}
                       alt={
                         book.coverImageAlt ??
-                        `${book.title} by ${book.author} book cover`
+                        `${book.title} by ${book.author} ebook cover`
                       }
                       width={260}
                       height={390}
-                      className="h-full w-full rounded-[var(--radius-sm)] object-contain drop-shadow-[0_8px_16px_rgba(27,22,24,0.22)] transition-transform duration-200 [@media(hover:hover)]:group-hover:scale-[1.02]"
+                      className="h-full w-full rounded-[var(--radius-sm)] object-contain drop-shadow-[0_8px_16px_rgba(27,22,24,0.22)] transition-transform duration-200 [@media(hover:hover)]:group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="space-y-0.5">
@@ -193,11 +192,6 @@ export function BundleDetailClient({
                     </p>
                   </div>
                 </div>
-
-                <span className="mt-3 inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-brand-primary)]/35 bg-[var(--color-surface-brand-tint)]/80 px-2.5 py-1.5 text-[11px] font-semibold text-[var(--color-brand-primary)] transition-colors group-hover:bg-[var(--color-brand-primary)] group-hover:text-[var(--color-ink-inverse)] sm:min-h-[40px] sm:text-xs">
-                  <BookOpen aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                  <span>Details</span>
-                </span>
               </button>
             ))}
           </div>
@@ -218,7 +212,7 @@ export function BundleDetailClient({
                 {bundle.discountLabel}
               </span>
               <span className="truncate text-xs font-medium text-[var(--color-ink-secondary)]">
-                {books.length} Books • EN / हिंदी
+                {books.length} Ebooks • EN / हिंदी
               </span>
             </div>
             <p className="font-serif text-xl font-bold leading-tight text-[var(--color-brand-primary)] sm:text-2xl">

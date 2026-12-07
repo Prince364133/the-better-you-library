@@ -158,31 +158,7 @@
   animation: sheet-backdrop-in 0.22s ease-out forwards;
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 26s linear infinite;
-}
-
-.marquee-track-slow {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-}
-
-.marquee-track:hover,
-.marquee-track:focus-within {
-  animation-play-state: paused;
-}
+/* Animations and sheets cleanly scoped below */
 
 /* ==========================================================================
    Motion & Forced Colors Accessibility

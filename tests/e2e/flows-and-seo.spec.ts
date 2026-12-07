@@ -25,8 +25,8 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     ).toHaveCount(0);
     await expect(page.locator("footer")).toHaveCount(0);
 
-    // Click first book card -> smooth BookDetailSheet opens
-    await page.getByRole("button", { name: /Details/i }).first().click();
+    // Click first ebook card -> smooth BookDetailSheet opens
+    await page.locator("main article button").first().click();
     const detailDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
     await expect(detailDialog).toBeVisible();
 
@@ -62,7 +62,7 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await page.goto("/bundle", { waitUntil: "networkidle" });
 
     await expect(
-      page.getByRole("heading", { level: 1, name: "Choose Your Library Bundle" }),
+      page.getByRole("heading", { level: 1, name: "Choose Your Ebook Bundle" }),
     ).toBeVisible();
     await expect(page.getByText("35% OFF").first()).toBeVisible();
     await expect(page.getByText("40% OFF").first()).toBeVisible();
@@ -71,7 +71,7 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await expect(page.locator("footer")).toHaveCount(0);
 
     await page
-      .getByRole("link", { name: /Buy Complete 29-Book Library/i })
+      .getByRole("link", { name: /Buy Complete 29/i })
       .first()
       .click();
 

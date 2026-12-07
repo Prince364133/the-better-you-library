@@ -41,7 +41,7 @@ function BundleCardBody({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             <Badge tone={bundle.recommended ? "brand" : "neutral"}>
-              {bundle.bookCount} Books
+              {bundle.bookCount} Ebooks
             </Badge>
             <Badge tone="gold" icon={<Globe className="h-3 w-3" />}>
               {isHome ? "EN + हिंदी" : "English & Hindi"}
@@ -70,9 +70,9 @@ function BundleCardBody({
       <div className="mt-5 border-t border-[var(--color-border-subtle)] pt-4">
         <Link
           href={`/bundle/${bundle.slug}`}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-4 py-2.5 text-center text-sm font-semibold leading-snug text-[var(--color-ink-inverse)] transition-[background-color] duration-150 hover:bg-[var(--color-brand-primary-hover)]"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--color-ink-inverse)] transition-[background-color] duration-150 hover:bg-[var(--color-brand-primary-hover)]"
         >
-          <span>Buy {bundle.name}</span>
+          <span>Buy {bundle.shortTitle}</span>
           <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
         </Link>
       </div>

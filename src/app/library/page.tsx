@@ -39,7 +39,7 @@ export default function LibraryPage() {
 
         <header className="max-w-[66ch]">
           <h1 className="font-serif text-[length:var(--text-h1)] font-semibold leading-[var(--leading-heading)]">
-            Explore Our Book Library
+            Explore Our Ebook Library
           </h1>
         </header>
 

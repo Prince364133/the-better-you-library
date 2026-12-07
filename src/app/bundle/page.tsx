@@ -36,26 +36,27 @@ export default function BundlePage() {
 
           <div className="max-w-[66ch] space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#FDE2B8]/35 bg-[#8F1D22]/60 px-3.5 py-1 text-xs font-semibold text-[#FDE2B8]">
-              Three Complete Editions • Up to 55% OFF
+              Three Ebook Editions • Up to 55% OFF
             </span>
 
             <h1 className="font-serif text-[length:var(--text-h1)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
-              Choose Your Library Bundle
+              Choose Your Ebook Bundle
             </h1>
 
             <p className="text-sm leading-relaxed text-[#FAF6F5]/90 sm:text-base">
-              Pick 15 Iconic Self-Help classics, 14 Deep Psychology picks, or the
-              complete 29-book archive in bilingual English &amp; Hindi editions.
+              Pick 15 Iconic Self-Help ebooks, 14 Deep Psychology ebooks, or the
+              complete 29-ebook archive in bilingual English &amp; Hindi PDF +
+              EPUB editions.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1 text-xs font-medium text-[#FDE2B8]">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE2B8]/25 bg-black/25 px-3 py-1">
                 <Globe aria-hidden="true" className="h-3.5 w-3.5" />
-                English &amp; Hindi Editions
+                English &amp; Hindi Ebooks
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE2B8]/25 bg-black/25 px-3 py-1">
                 <MailCheck aria-hidden="true" className="h-3.5 w-3.5" />
-                Instant Email Delivery
+                Instant Ebook Email Delivery
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE2B8]/25 bg-black/25 px-3 py-1">
                 <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
