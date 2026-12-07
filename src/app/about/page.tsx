@@ -42,7 +42,7 @@ export default function AboutPage() {
           </p>
         </header>
 
-        <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#140A0D] shadow-[var(--shadow-card)]">
+        <div className="-mx-4 overflow-hidden bg-[#140A0D] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
           <Image
             src="/images/showcase/sunrise-reader-better-you.png"
             alt="Calm morning reading session with A Better You edition, Dream Plan Achieve cup, and curated personal-growth books for ₹799"

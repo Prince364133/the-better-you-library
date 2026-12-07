@@ -67,7 +67,7 @@ export default function LibraryPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[#0F172A]">
+            <div className="-mx-4 -mb-4 overflow-hidden bg-[#0F172A] sm:mx-0 sm:mb-0 sm:rounded-[var(--radius-lg)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/whats-inside-collection.png"
                 alt="What's Inside — Explore the 33+ Ebooks Collection organized across Finance & Wealth, Habits & Productivity, Mindset & Power in PDF & EPUB"

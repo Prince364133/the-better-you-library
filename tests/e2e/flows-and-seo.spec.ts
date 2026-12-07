@@ -140,6 +140,7 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     await expect(
       page.getByText(/Thank You • Payment Verified/i),
     ).toBeVisible();
+    expect(await page.content()).toContain("1171585855738015");
     const downloadLink = page.getByRole("link", {
       name: /Download All 33 Ebooks \(Open Google Drive\)/i,
     });

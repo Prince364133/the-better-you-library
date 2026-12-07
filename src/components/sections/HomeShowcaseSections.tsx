@@ -1,5 +1,15 @@
 import Image from "next/image";
-import { CheckCircle2, Globe, Laptop, XCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Compass,
+  Flame,
+  Globe,
+  Laptop,
+  Quote,
+  Sparkles,
+  TrendingUp,
+  XCircle,
+} from "lucide-react";
 import { libraryCatalog } from "@/data/books";
 import { faqEntries } from "@/data/faqs";
 import { supportedReadingDevices } from "@/data/packages";
@@ -13,108 +23,115 @@ import { CurriculumMatrixVisual } from "@/components/visuals/CurriculumMatrixVis
 import { HomeInteractiveBookStrip } from "./HomeInteractiveBookStrip";
 
 export function ReadingPsychologySection() {
-  const cards = [
+  const quotes = [
     {
-      imageSrc: "/images/motivation/one-percent-better.jpg",
-      imageAlt: "1 percent better every single day compounding habits manifesto",
-      tag: "Daily Compounding",
+      icon: TrendingUp,
       title: "1% Better Every Day in 2027",
-      copy: "Twenty focused minutes of reading each morning compounds over 365 days into lasting habit and career momentum.",
+      quote: "“1% better every day compounds all year.”",
+      cardClass: "border-[#D99B00] bg-[#FFE57F] text-[#140A0D]",
+      tagClass: "text-[#5C3D00]",
     },
     {
-      imageSrc: "/images/motivation/effort-over-luck.jpg",
-      imageAlt: "Success is not luck, it is hard effort sprinter mindset",
-      tag: "Deliberate Discipline",
+      icon: Flame,
+      title: "Hard Effort Over Luck",
+      quote: "“Success is quiet daily effort, not luck.”",
+      cardClass: "border-[#059669] bg-[#A7F3D0] text-[#052E24]",
+      tagClass: "text-[#064E3B]",
+    },
+    {
+      icon: Sparkles,
       title: "Replace Scrolling With Systems",
-      copy: "Move from passive social feeds to battle-tested focus, negotiation, and self-command frameworks.",
+      quote: "“Trade endless scrolling for focused systems.”",
+      cardClass: "border-[#E11D48] bg-[#FECDD3] text-[#4C0519]",
+      tagClass: "text-[#881337]",
     },
     {
-      imageSrc: "/images/motivation/growth-habits-pillars.jpg",
-      imageAlt: "Six sticky notes reading Growth Mindset, Goal Setting, Positive Thinking, Personal Development, Good Habits, and Self Discipline",
-      tag: "Structured 6 Pillars",
-      title: "Mindset, Money & Calm Combined",
-      copy: "Cover all 6 life domains cleanly—no random 1,000-file clutter, only 33 deliberate reads.",
+      icon: Compass,
+      title: "Six Pillars Combined",
+      quote: "“Mindset, habits & money rise together.”",
+      cardClass: "border-[#0284C7] bg-[#BAE6FD] text-[#082F49]",
+      tagClass: "text-[#0C4A6E]",
     },
     {
-      imageSrc: "/images/motivation/enjoy-the-climb.jpg",
-      imageAlt: "Success is not just about reaching the top, but about enjoying the climb",
-      tag: "Built to Finish",
-      title: "Enjoy Every Page Offline",
-      copy: "Own all 33 ebooks once in English & Hindi (PDF + EPUB) and read calmly on phone, Kindle, or tablet.",
+      icon: Quote,
+      title: "Enjoy Every Page",
+      quote: "“Love every focused chapter of the climb.”",
+      cardClass: "border-[#9333EA] bg-[#E9D5FF] text-[#3B0764]",
+      tagClass: "text-[#581C87]",
+    },
+    {
+      icon: TrendingUp,
+      title: "Read 20 Minutes Daily",
+      quote: "“Twenty quiet minutes rewires your 2027 habits.”",
+      cardClass: "border-[#EA580C] bg-[#FED7AA] text-[#431407]",
+      tagClass: "text-[#7C2D12]",
     },
   ] as const;
 
   return (
-    <SectionWrapper surface="subtle">
-      <Container className="space-y-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-4 lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              2027 Reading Mindset • Regular{" "}
-              <span className="line-through">₹1,999</span> Now ₹799
-            </p>
-            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              One quiet reading habit can reshape your entire year
-            </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-              Small daily mindset shifts beat fleeting inspiration—build your
-              personal 2027 reading library for ₹799 instead of ₹1,999, less than
-              the price of two paperbacks.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <BuyAllCheckoutButton size="md">
-                Start 2027 With All 33 Ebooks — ₹799
-              </BuyAllCheckoutButton>
-              <span className="text-xs font-semibold text-[var(--color-ink-secondary)]">
-                Save ₹1,200 off <span className="line-through">₹1,999</span>
-              </span>
-            </div>
-          </div>
-
-          <div className="mx-auto w-full max-w-[340px] lg:col-span-5 lg:max-w-[360px]">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0F172A] shadow-[var(--shadow-card)]">
-              <Image
-                src="/images/showcase/your-next-level-quote.png"
-                alt="Your Next Level Is Just One Book Away — Build Wealth, Master Habits, Command Success with 33+ Bestsellers at ₹799"
-                width={1024}
-                height={1024}
-                sizes="(max-width: 1024px) 340px, 360px"
-                className="aspect-square h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card) => (
-            <div
-              key={card.title}
-              className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] shadow-[var(--shadow-card)]"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-bg-subtle)]">
-                <Image
-                  src={card.imageSrc}
-                  alt={card.imageAlt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex-1 space-y-1.5 p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-                  {card.tag}
-                </p>
-                <h3 className="font-serif text-base font-semibold leading-snug text-[var(--color-ink-primary)] sm:text-lg">
-                  {card.title}
-                </h3>
-                <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
-                  {card.copy}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+    <SectionWrapper surface="subtle" spacing="compact">
+      <Container className="mb-5 space-y-2 text-center">
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+          2027 Reading Mindset • Regular{" "}
+          <span className="line-through">₹1,999</span> Now ₹799
+        </p>
+        <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+          One quiet reading habit can reshape your entire year
+        </h2>
       </Container>
+
+      <div
+        aria-label="Motivational reading quotes"
+        className="w-full overflow-hidden py-1"
+      >
+        <div className="animate-quote-marquee">
+          {/* Primary track */}
+          <div className="flex shrink-0 gap-3 pr-3">
+            {quotes.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`w-[235px] shrink-0 rounded-[var(--radius-lg)] border-2 px-3.5 py-2.5 shadow-[var(--shadow-card)] sm:w-[260px] ${item.cardClass}`}
+                >
+                  <div className={`flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider ${item.tagClass}`}>
+                    <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    <h3 className="font-sans text-[10px] font-extrabold uppercase tracking-wider">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="mt-1 font-serif text-sm font-bold leading-snug">
+                    {item.quote}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Seamless duplicate loop track (hidden from assistive tech) */}
+          <div aria-hidden="true" className="flex shrink-0 gap-3 pr-3">
+            {quotes.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={`clone-${item.title}`}
+                  className={`w-[235px] shrink-0 rounded-[var(--radius-lg)] border-2 px-3.5 py-2.5 shadow-[var(--shadow-card)] sm:w-[260px] ${item.cardClass}`}
+                >
+                  <div className={`flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider ${item.tagClass}`}>
+                    <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    <span className="font-sans text-[10px] font-extrabold uppercase tracking-wider">
+                      {item.title}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-serif text-sm font-bold leading-snug">
+                    {item.quote}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </SectionWrapper>
   );
 }
@@ -127,8 +144,8 @@ export function IconicShowcaseSection() {
   return (
     <SectionWrapper surface="card">
       <Container className="space-y-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-3 lg:col-span-7">
+        <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
+          <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
               Collection 01 • Included in ₹799 All-33 Pass (Regular{" "}
               <span className="line-through">₹1,999</span>)
@@ -148,14 +165,14 @@ export function IconicShowcaseSection() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[360px]">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0B1733] shadow-[var(--shadow-card)]">
+          <div className="md:col-span-5">
+            <div className="-mx-4 overflow-hidden bg-[#0B1733] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/upgrade-your-mind-shelf.png"
                 alt="The Better You Library — Upgrade Your Mind, Change Your Life: 33+ Personal Development Ebooks for Lifetime Access at ₹799 instead of ₹1,999"
                 width={1214}
                 height={1295}
-                sizes="(max-width: 1024px) 330px, 360px"
+                sizes="(max-width: 1024px) 100vw, 480px"
                 className="aspect-[1214/1295] h-auto w-full object-cover"
               />
             </div>
@@ -176,8 +193,8 @@ export function HiddenShelfShowcaseSection() {
   return (
     <SectionWrapper surface="forest">
       <Container className="space-y-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-3 lg:col-span-7">
+        <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
+          <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-light)]">
               Collection 02 • Included in ₹799 All-33 Pass (Was{" "}
               <span className="line-through">₹1,999</span>)
@@ -196,14 +213,14 @@ export function HiddenShelfShowcaseSection() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[360px]">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/35 bg-[#36090D] shadow-[0_20px_48px_rgba(0,0,0,0.4)]">
+          <div className="md:col-span-5">
+            <div className="-mx-4 overflow-hidden bg-[#36090D] shadow-[0_20px_48px_rgba(0,0,0,0.4)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[#FDE2B8]/35">
               <Image
                 src="/images/showcase/millionaire-reading-shelf.png"
                 alt="Read the Books That Build Millionaires — 33+ Bestselling Ebooks with Lifetime Access in PDF and EPUB for Only ₹799"
                 width={1024}
                 height={1024}
-                sizes="(max-width: 1024px) 330px, 360px"
+                sizes="(max-width: 1024px) 100vw, 480px"
                 className="aspect-square h-auto w-full object-cover"
               />
             </div>
@@ -224,8 +241,8 @@ export function ClassicWisdomShowcaseSection() {
   return (
     <SectionWrapper surface="subtle">
       <Container className="space-y-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-3 lg:col-span-7">
+        <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
+          <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
               Collection 03 • Included in ₹799 All-33 Pass
             </p>
@@ -245,14 +262,14 @@ export function ClassicWisdomShowcaseSection() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[360px]">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0B1733] shadow-[var(--shadow-card)]">
+          <div className="md:col-span-5">
+            <div className="-mx-4 overflow-hidden bg-[#0B1733] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/premium-ebook-bundle.png"
                 alt="A Better You Starts Here — 33+ Premium Ebooks For Lifetime Access, Learn Grow Succeed, Special Offer ₹799 instead of ₹1,999"
                 width={1254}
                 height={1254}
-                sizes="(max-width: 1024px) 330px, 360px"
+                sizes="(max-width: 1024px) 100vw, 480px"
                 className="aspect-square h-auto w-full object-cover"
               />
             </div>
@@ -286,7 +303,7 @@ export function SixThemesSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#FAF6F5] shadow-[var(--shadow-card)]">
+            <div className="-mx-4 overflow-hidden bg-[#FAF6F5] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/invest-in-yourself-wide.png"
                 alt="Invest in Yourself — Because a Better You Builds a Better Life: Build a Stronger Mindset, Boost Productivity, Improve Your Finances, Strengthen Relationships, Live Healthier & Happier for Just ₹799"
@@ -345,7 +362,7 @@ export function DeliveryWorkflowSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-card)]">
+            <div className="-mx-4 overflow-hidden bg-[var(--color-bg-subtle)] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/reader-ipad-devices.png"
                 alt="Reader enjoying ebooks on iPad and mobile — Read on Mobile, Tablet, Laptop & Kindle, Instant Lifetime Download, PDF + EPUB Formats, Offline Reading Enabled"
@@ -430,8 +447,8 @@ export function ComparisonSection() {
   return (
     <SectionWrapper surface="subtle">
       <Container className="space-y-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-3 lg:col-span-7">
+        <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
+          <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
               Why Curated Over Bloat
             </p>
@@ -445,14 +462,14 @@ export function ComparisonSection() {
             </p>
           </div>
 
-          <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:max-w-[350px]">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0F172A] shadow-[var(--shadow-card)]">
+          <div className="md:col-span-5">
+            <div className="-mx-4 overflow-hidden bg-[#0F172A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/ultimate-growth-bundle-fan.png"
                 alt="Ultimate Self-Growth Library — All 33+ Bestselling Ebooks with Lifetime Access for ₹799"
                 width={1024}
                 height={1024}
-                sizes="(max-width: 1024px) 330px, 350px"
+                sizes="(max-width: 1024px) 100vw, 480px"
                 className="aspect-square h-auto w-full object-cover"
               />
             </div>
@@ -579,7 +596,7 @@ export function FaqAndFinalCtaSections() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/35 bg-[#1B1618] shadow-[0_20px_48px_rgba(0,0,0,0.4)]">
+            <div className="-mx-4 overflow-hidden bg-[#1B1618] shadow-[0_20px_48px_rgba(0,0,0,0.4)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[#FDE2B8]/35">
               <Image
                 src="/images/showcase/your-next-chapter-signpost.png"
                 alt="Your Next Chapter Starts With You — Success, Good Health, Happiness, Financial Freedom, Self Confidence with 33+ Premium Ebooks"

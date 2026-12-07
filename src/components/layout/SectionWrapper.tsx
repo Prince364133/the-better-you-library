@@ -37,7 +37,12 @@ export function SectionWrapper({
     <section
       id={id}
       aria-labelledby={ariaLabelledBy}
-      className={cn(surfaceStyles[surface], spacingStyles[spacing], className)}
+      className={cn(
+        "overflow-x-clip",
+        surfaceStyles[surface],
+        spacingStyles[spacing],
+        className,
+      )}
     >
       {children}
     </section>

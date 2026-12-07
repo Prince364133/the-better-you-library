@@ -160,6 +160,27 @@
 
 /* Animations and sheets cleanly scoped below */
 
+@keyframes quote-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-quote-marquee {
+  display: flex;
+  width: max-content;
+  animation: quote-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-quote-marquee:hover,
+.animate-quote-marquee:focus-within {
+  animation-play-state: paused;
+}
+
 body:has([data-sticky-buy-bar]) {
   padding-bottom: 5rem;
 }
@@ -169,6 +190,12 @@ body:has([data-sticky-buy-bar]) {
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-quote-marquee {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ExternalLink, Lock, ShieldAlert } from "lucide-react";
+import { completeLibraryOffer } from "@/data/packages";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -27,6 +29,7 @@ export function DeliveryVerificationClient() {
   const sessionId = (searchParams.get("session_id") ?? "").trim();
   const rawLang = (searchParams.get("lang") ?? "").trim();
   const chosenLanguage = rawLang === "Hindi" ? "Hindi" : "English";
+  const purchaseTrackedRef = useRef(false);
 
   const [state, setState] = useState<{
     loading: boolean;
@@ -90,6 +93,25 @@ export function DeliveryVerificationClient() {
     };
   }, [sessionId]);
 
+  useEffect(() => {
+    if (
+      state.data?.verified &&
+      state.data.deliveryUrl &&
+      !purchaseTrackedRef.current
+    ) {
+      purchaseTrackedRef.current = true;
+      trackMetaEvent("Purchase", {
+        content_name: completeLibraryOffer.name,
+        content_ids: [completeLibraryOffer.id],
+        content_type: "product",
+        value: completeLibraryOffer.priceInr,
+        currency: completeLibraryOffer.currency,
+        num_items: state.data.approvedCount ?? completeLibraryOffer.bookCount,
+        language: chosenLanguage,
+      });
+    }
+  }, [state.data, chosenLanguage]);
+
   if (state.loading) {
     return (
       <Card>
@@ -129,6 +151,12 @@ export function DeliveryVerificationClient() {
             href={state.data.deliveryUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackMetaEvent("ViewContent", {
+                content_name: "Google Drive Ebook Library Download",
+                content_category: chosenLanguage,
+              })
+            }
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-6 py-3 text-base font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:w-auto"
           >
             <ExternalLink aria-hidden="true" className="h-4 w-4" />

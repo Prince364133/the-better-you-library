@@ -6,6 +6,7 @@ import { BookOpen, Globe, Layers, ShoppingBag, X } from "lucide-react";
 import { getCategoryById } from "@/data/categories";
 import { completeLibraryOffer } from "@/data/packages";
 import { siteConfig } from "@/config/site";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { BundleCheckoutIntake } from "@/components/checkout/BundleCheckoutIntake";
 import { useDirectCheckoutOptional } from "@/components/checkout/DirectCheckoutProvider";
 import { RightsBadge } from "./RightsBadge";
@@ -36,6 +37,13 @@ export function BookDetailSheet({ book, onClose }: BookDetailSheetProps) {
 
     if (book && !dialog.open) {
       dialog.showModal();
+      trackMetaEvent("ViewContent", {
+        content_name: book.title,
+        content_ids: [book.id],
+        content_type: "product",
+        value: completeLibraryOffer.priceInr,
+        currency: completeLibraryOffer.currency,
+      });
     } else if (!book && dialog.open) {
       dialog.close();
     }

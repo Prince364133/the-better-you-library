@@ -4,6 +4,7 @@ import { useEffect, useId, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Globe, Lock, MailCheck, ShoppingBag } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import {
   validateCheckoutIntake,
   type CheckoutIntakeErrorMap,
@@ -202,6 +203,57 @@ export function BundleCheckoutIntake({
     const { fullName, phone, email, preferredLanguage } = validation.normalized;
     const successReturnUrl = `${window.location.origin}/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
 
+    trackMetaEvent("Lead", {
+      content_name: bundle.name,
+      content_category: preferredLanguage,
+      value: bundle.priceInr,
+      currency: bundle.currency,
+    });
+
+    function openPaySheet(
+      launcher: NonNullable<ReturnType<typeof getOneEightyCheckoutLauncher>>,
+      sessionId?: string,
+    ) {
+      trackMetaEvent("AddPaymentInfo", {
+        content_name: bundle.name,
+        content_ids: [bundle.id],
+        content_type: "product",
+        value: bundle.priceInr,
+        currency: bundle.currency,
+      });
+      onBeforeLaunchPayment?.();
+      const fallbackTarget = sessionId
+        ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionId)}`
+        : `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
+      void launcher({
+        ...(sessionId ? { sessionId } : {}),
+        clientId: siteConfig.oneEightyClientId || undefined,
+        amount: bundle.priceInr,
+        currency: bundle.currency,
+        title: bundle.name,
+        description: `${bundle.bookCount} Digital Books (${preferredLanguage} Edition)`,
+        customerName: fullName,
+        customerPhone: phone,
+        customerEmail: email,
+        returnUrl: successReturnUrl,
+        metadata: {
+          tierId: bundle.id,
+          bundleSlug: bundle.slug,
+          bookCount: bundle.bookCount,
+          preferredLanguage,
+        },
+        uxMode: "bottom_sheet",
+        ...(sessionId ? {} : { environment: "production" as const }),
+        onSuccess: (res) => {
+          const verifiedSessionId = res?.sessionId ?? sessionId ?? "";
+          const target = verifiedSessionId
+            ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
+            : fallbackTarget;
+          router.push(target);
+        },
+      });
+    }
+
     // Fire CRM lead sync non-blocking with keepalive so checkout never waits on CRM latency.
     const leadPromise = fetch("/api/leads", {
       method: "POST",
@@ -227,34 +279,7 @@ export function BundleCheckoutIntake({
     // Instant zero-delay launch when SDK is preloaded and live server sessions are disabled.
     const preloadedLauncher = getOneEightyCheckoutLauncher();
     if (!liveCheckoutEnabled && preloadedLauncher) {
-      onBeforeLaunchPayment?.();
-      const previewTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
-      void preloadedLauncher({
-        clientId: siteConfig.oneEightyClientId || undefined,
-        amount: bundle.priceInr,
-        currency: bundle.currency,
-        title: bundle.name,
-        description: `Complete 33-Ebook Library (${preferredLanguage} Edition)`,
-        customerName: fullName,
-        customerPhone: phone,
-        customerEmail: email,
-        returnUrl: successReturnUrl,
-        metadata: {
-          tierId: bundle.id,
-          bundleSlug: bundle.slug,
-          bookCount: bundle.bookCount,
-          preferredLanguage,
-        },
-        uxMode: "bottom_sheet",
-        environment: "production",
-        onSuccess: (res) => {
-          const verifiedSessionId = res?.sessionId ?? "";
-          const target = verifiedSessionId
-            ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
-            : previewTarget;
-          router.push(target);
-        },
-      });
+      openPaySheet(preloadedLauncher);
       return;
     }
 
@@ -286,34 +311,7 @@ export function BundleCheckoutIntake({
       if (sessionRes.ok && sessionJson.sessionId) {
         const relativeSuccessTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionJson.sessionId)}`;
         if (launchBottomSheet) {
-          onBeforeLaunchPayment?.();
-          void launchBottomSheet({
-            sessionId: sessionJson.sessionId,
-            clientId: siteConfig.oneEightyClientId || undefined,
-            amount: bundle.priceInr,
-            currency: bundle.currency,
-            title: bundle.name,
-            description: `${bundle.bookCount} Digital Books (${preferredLanguage} Edition)`,
-            customerName: fullName,
-            customerPhone: phone,
-            customerEmail: email,
-            returnUrl: successReturnUrl,
-            metadata: {
-              tierId: bundle.id,
-              bundleSlug: bundle.slug,
-              bookCount: bundle.bookCount,
-              preferredLanguage,
-            },
-            uxMode: "bottom_sheet",
-            onSuccess: (res) => {
-              const verifiedSessionId =
-                res?.sessionId ?? sessionJson.sessionId ?? "";
-              const target = verifiedSessionId
-                ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
-                : relativeSuccessTarget;
-              router.push(target);
-            },
-          });
+          openPaySheet(launchBottomSheet, sessionJson.sessionId);
         } else {
           router.push(relativeSuccessTarget);
         }
@@ -321,34 +319,7 @@ export function BundleCheckoutIntake({
       }
 
       if (launchBottomSheet) {
-        onBeforeLaunchPayment?.();
-        const previewTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
-        void launchBottomSheet({
-          clientId: siteConfig.oneEightyClientId || undefined,
-          amount: bundle.priceInr,
-          currency: bundle.currency,
-          title: bundle.name,
-          description: `Complete 33-Ebook Library (${preferredLanguage} Edition)`,
-          customerName: fullName,
-          customerPhone: phone,
-          customerEmail: email,
-          returnUrl: successReturnUrl,
-          metadata: {
-            tierId: bundle.id,
-            bundleSlug: bundle.slug,
-            bookCount: bundle.bookCount,
-            preferredLanguage,
-          },
-          uxMode: "bottom_sheet",
-          environment: "production",
-          onSuccess: (res) => {
-            const verifiedSessionId = res?.sessionId ?? "";
-            const target = verifiedSessionId
-              ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
-              : previewTarget;
-            router.push(target);
-          },
-        });
+        openPaySheet(launchBottomSheet);
         return;
       }
 

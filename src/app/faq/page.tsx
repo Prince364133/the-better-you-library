@@ -74,14 +74,14 @@ export default function FaqPage() {
             </div>
           </div>
 
-          <aside className="mx-auto w-full max-w-[320px] space-y-4 lg:sticky lg:top-24 lg:col-span-4 lg:max-w-full">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#0E1A2B] shadow-[var(--shadow-card)]">
+          <aside className="w-full space-y-4 lg:sticky lg:top-24 lg:col-span-4">
+            <div className="-mx-4 overflow-hidden bg-[#0E1A2B] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/stop-scrolling-mobile-story.png"
                 alt="Stop Scrolling, Start Growing — The Ultimate 33+ Ebook Collection for Only ₹799, Read on Phone, Tablet, Laptop & Kindle in Instant PDF and EPUB formats"
                 width={756}
                 height={1344}
-                sizes="(max-width: 1024px) 320px, 360px"
+                sizes="(max-width: 1024px) 100vw, 360px"
                 className="aspect-[756/1344] h-auto w-full object-cover"
               />
             </div>

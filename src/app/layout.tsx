@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
 import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { META_PIXEL_ID } from "@/lib/meta-pixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationSchema } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -98,6 +100,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js"
           strategy="afterInteractive"
         />
+        <MetaPixel />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height={1}
+            width={1}
+            alt=""
+            style={{ display: "none" }}
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+          />
+        </noscript>
       </body>
     </html>
   );

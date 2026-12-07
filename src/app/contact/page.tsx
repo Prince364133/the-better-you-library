@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/layout/Container";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
@@ -44,6 +45,17 @@ export default function ContactPage() {
 
         <div className="grid items-start gap-8 lg:grid-cols-12">
           <div className="min-w-0 space-y-6 lg:col-span-5">
+            <div className="-mx-4 overflow-hidden bg-[#0F172A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+              <Image
+                src="/images/showcase/your-next-level-quote.png"
+                alt="Your Next Level Is Just One Book Away — Build Wealth, Master Habits, Command Success with 33+ Bestsellers at ₹799"
+                width={1024}
+                height={1024}
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="aspect-square h-auto w-full object-cover"
+              />
+            </div>
+
             <Card>
               <CardHeader>
                 <Badge tone="gold">How Inquiries Work</Badge>

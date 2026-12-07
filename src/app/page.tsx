@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/layout/Container";
-import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvider";
 import { HeroDeviceShowcase } from "@/components/visuals/HeroDeviceShowcase";
 import {
   ClassicWisdomShowcaseSection,
@@ -29,37 +28,27 @@ export default function HomePage() {
     <>
       <JsonLd data={buildWebSiteSchema()} />
 
-      {/* 1. Alive Editorial Burgundy-Crimson Hero */}
-      <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#7A1820_0%,#4B0D13_58%,#2B0609_100%)] pt-6 pb-12 text-[var(--color-ink-inverse)] sm:pt-8 sm:pb-14">
+      {/* 1. Responsive Editorial Burgundy-Crimson Hero */}
+      <section className="relative overflow-x-clip bg-[radial-gradient(ellipse_at_top,#7A1820_0%,#4B0D13_58%,#2B0609_100%)] pt-6 text-[var(--color-ink-inverse)] md:py-10 lg:py-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(circle_at_center,rgba(253,226,184,0.16)_0%,transparent_70%)]"
         />
-        <Container className="relative flex flex-col items-center gap-4 text-center sm:gap-5">
-          <h1 className="max-w-[20ch] font-serif text-[length:var(--text-display)] font-semibold leading-[var(--leading-display)] tracking-tight text-white">
-            A better life begins with{" "}
-            <span className="italic text-[#FDE2B8]">a better read.</span>
-          </h1>
+        <Container className="relative grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-12">
+          <div className="flex flex-col items-center space-y-3 text-center md:col-span-6 md:items-start md:space-y-4 md:text-left">
+            <h1 className="max-w-[18ch] font-serif text-[length:var(--text-display)] font-semibold leading-[var(--leading-display)] tracking-tight text-white">
+              A better life begins with{" "}
+              <span className="italic text-[#FDE2B8]">a better read.</span>
+            </h1>
 
-          <p className="max-w-[46ch] text-sm font-medium leading-relaxed text-[#FDE2B8]/95 sm:text-base">
-            Start your 2027 year with focused ebook reading — build better
-            habits, sharper mindset, and lasting clarity with all 33 ebooks.
-          </p>
-
-          <div className="w-full max-w-[400px]">
-            <HeroDeviceShowcase />
+            <p className="max-w-[44ch] text-sm font-medium leading-relaxed text-[#FDE2B8]/95 sm:text-base">
+              Start your 2027 year with focused ebook reading — build better
+              habits, sharper mindset, and lasting clarity with all 33 ebooks.
+            </p>
           </div>
 
-          <div className="flex flex-col items-center gap-2">
-            <BuyAllCheckoutButton variant="gold" size="lg">
-              Buy All 33 Ebooks — ₹799
-            </BuyAllCheckoutButton>
-            <p className="text-xs font-medium text-[#FDE2B8]">
-              Limited-time launch price: today{" "}
-              <strong className="font-bold text-white">₹799</strong> instead of{" "}
-              <span className="line-through">₹1,999</span> (English &amp; Hindi •
-              PDF + EPUB)
-            </p>
+          <div className="md:col-span-6">
+            <HeroDeviceShowcase />
           </div>
         </Container>
       </section>

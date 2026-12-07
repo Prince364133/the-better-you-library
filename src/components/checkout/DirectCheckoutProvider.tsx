@@ -13,6 +13,7 @@ import { ShoppingBag, X } from "lucide-react";
 import { completeLibraryOffer } from "@/data/packages";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { BundleCheckoutIntake } from "@/components/checkout/BundleCheckoutIntake";
 import type { BookLanguage } from "@/types/library";
 
@@ -57,6 +58,15 @@ export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
     }
     setSessionCounter((n) => n + 1);
     setIsOpen(true);
+    trackMetaEvent("InitiateCheckout", {
+      content_name: completeLibraryOffer.name,
+      content_ids: [completeLibraryOffer.id],
+      content_type: "product",
+      value: completeLibraryOffer.priceInr,
+      currency: completeLibraryOffer.currency,
+      num_items: completeLibraryOffer.bookCount,
+      language: language ?? preferredLanguage,
+    });
   }
 
   const showUniversalBar = !pathname.startsWith("/checkout");
