@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
 import { filterBooks, getCollectionCounts, libraryCatalog } from "@/data/books";
@@ -96,6 +98,16 @@ describe("catalog, categories, packages, and siteConfig integrity", () => {
     for (const book of libraryCatalog) {
       expect(book.supportedLanguages).toEqual(["English", "Hindi"]);
       expect(book.editorialTag.toLowerCase()).not.toContain("banned");
+      expect(book.coverImageSrc?.startsWith("/images/covers/")).toBe(true);
+      expect(book.coverImageAlt).toContain(book.title);
+      const diskPath = path.join(
+        process.cwd(),
+        "public",
+        (book.coverImageSrc ?? "").replace(/^\//, ""),
+      );
+      expect(fs.existsSync(diskPath), `Missing cover file: ${diskPath}`).toBe(
+        true,
+      );
     }
 
     expect(plannedCompanionAssets.length).toBeGreaterThanOrEqual(5);

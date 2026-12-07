@@ -1,70 +1,107 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Interactive user flows, technical SEO, Web Vitals & security boundaries", () => {
-  test("verifies Library Explorer tabs, search, disclosures & reset in live Chromium", async ({
+  test("verifies Library 2-up mobile cover grid, smooth BookDetailSheet & 3-Bundle selector sheet", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 375, height: 844 });
     await page.goto("/library", { waitUntil: "networkidle" });
 
-    await expect(page.getByText(/Showing\s+33\s+of 33 titles/i)).toBeVisible();
+    await expect(page.locator("main article")).toHaveCount(33);
 
-    const iconicTab = page.getByRole("tab", { name: /The Iconic 15/i });
-    await iconicTab.click();
-    await expect(iconicTab).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByText(/Showing\s+15\s+of 33 titles/i)).toBeVisible();
+    // Ensure 2-column grid layout on mobile without horizontal overflow
+    const twoColCheck = await page.evaluate(() => {
+      const cards = Array.from(document.querySelectorAll("article"));
+      if (cards.length < 2) return false;
+      const firstRect = cards[0].getBoundingClientRect();
+      const secondRect = cards[1].getBoundingClientRect();
+      return Math.abs(firstRect.top - secondRect.top) < 12;
+    });
+    expect(twoColCheck).toBe(true);
 
-    const searchInput = page.getByLabel(/Search titles, authors, or takeaways/i);
-    await page.getByRole("tab", { name: /All Catalog Records/i }).click();
-    await searchInput.fill("Marcus Aurelius");
-    await expect(page.getByRole("heading", { name: "Meditations" })).toBeVisible();
+    // Click first book card -> smooth BookDetailSheet opens
+    await page.getByRole("button", { name: /View Details/i }).first().click();
+    const detailDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
+    await expect(detailDialog).toBeVisible();
 
-    // Expand edition disclosure safely inside browser
-    const detailsTrigger = page
-      .locator("summary", { hasText: "5 Key Themes & Edition Details" })
-      .first();
-    await detailsTrigger.click();
-    await expect(page.getByText(/Edition: George Long/i)).toBeVisible();
+    // Switch to Hindi & click Buy Now -> opens 3-Bundle selector bottom sheet
+    await detailDialog.getByRole("button", { name: /Hindi/i }).click();
+    await detailDialog
+      .getByRole("button", { name: /Buy Now — Choose Bundle \(Hindi\)/i })
+      .click();
+
+    const bundlePicker = page.getByRole("dialog", {
+      name: /Choose a library bundle to buy/i,
+    });
+    await expect(bundlePicker).toBeVisible();
+    await bundlePicker
+      .getByRole("link", { name: /Complete 29-Book Library/i })
+      .click();
+
+    await expect(page).toHaveURL(/\/bundle\/complete-29-library\?lang=Hindi/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Complete 29-Book Library/i }),
+    ).toBeVisible();
 
     // Ensure zero download URLs leak anywhere in Library DOM
+    await page.goto("/library", { waitUntil: "networkidle" });
     const html = await page.content();
     expect(html).not.toContain("drive.google.com");
   });
 
-  test("verifies 3-bundle catalog, BookDetailSheet English/Hindi toggle, intake form & /checkout/success lock", async ({
+  test("verifies /bundle -> /bundle/[slug] banner, horizontal scroll row, fixed Buy Now bar -> checkout sheet -> 180 Pay sheet & /checkout/success lock", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/bundle", { waitUntil: "networkidle" });
 
-    await expect(page.getByText("₹499").first()).toBeVisible();
-    await expect(page.getByText("₹999").first()).toBeVisible();
-    await expect(page.getByText("₹1,499").first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Choose Your Library Bundle" }),
+    ).toBeVisible();
+    await expect(page.getByText("35% OFF").first()).toBeVisible();
+    await expect(page.getByText("40% OFF").first()).toBeVisible();
+    await expect(page.getByText("55% OFF").first()).toBeVisible();
 
     await page
       .getByRole("link", { name: /Inspect 29 Books & Buy \(₹1,499\)/i })
       .click();
-    await page.waitForLoadState("networkidle");
+
+    await expect(page).toHaveURL(/\/bundle\/complete-29-library/);
     await expect(
-      page.getByRole("heading", { name: /Exact 29 Books Inside This Bundle/i }),
+      page.getByRole("heading", { level: 1, name: /Complete 29-Book Library/i }),
     ).toBeVisible();
 
-    // Open Book Detail Bottom Sheet on first book & switch language to Hindi
-    await page
-      .getByRole("button", { name: /View Details & Select Language/i })
-      .first()
-      .click();
-    const sheetDialog = page.getByRole("dialog");
+    // Horizontal Scrollable Book Row + BookDetailSheet -> Checkout Bottom Sheet
+    const scrollRegion = page.getByRole("region", {
+      name: /Scrollable row of 29 books/i,
+    });
+    await expect(scrollRegion).toBeVisible();
+
+    // Verify fixed sticky bottom Buy Now bar is visible at viewport bottom
+    const stickyBar = page.getByRole("region", {
+      name: /Quick bundle purchase bar/i,
+    });
+    await expect(stickyBar).toBeVisible();
+    await expect(stickyBar.getByRole("button", { name: /Buy Now/i })).toBeVisible();
+
+    // Tap a book inside the horizontal row -> opens BookDetailSheet
+    await scrollRegion.getByRole("button").first().click();
+    const sheetDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
     await expect(sheetDialog).toBeVisible();
     await sheetDialog.getByRole("button", { name: /Hindi/i }).click();
     await expect(
       sheetDialog.getByText("Hindi Edition", { exact: true }),
     ).toBeVisible();
-    await sheetDialog
-      .getByRole("button", { name: "Close book details" })
-      .click();
 
-    // Test Checkout Intake validation & mocked CRM safe submission
+    // Click Buy Bundle inside BookDetailSheet -> opens Checkout Intake Bottom Sheet
+    await sheetDialog.getByRole("button", { name: /Buy Bundle \(Hindi\)/i }).click();
+
+    const checkoutDialog = page.getByRole("dialog", {
+      name: /Enter details for 180 Pay checkout/i,
+    });
+    await expect(checkoutDialog).toBeVisible();
+
+    // Test Checkout Intake validation & mocked CRM safe submission -> opens 180 Pay Bottom Sheet
     await page.route("**/api/leads", async (route) => {
       await route.fulfill({
         status: 201,
@@ -77,14 +114,12 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
       });
     });
 
-    await page.getByLabel(/Full Name/i).fill("Priya Nair");
-    await page.getByLabel(/Phone Number/i).fill("+91 98765 43210");
-    await page.getByLabel(/Email Address/i).fill("priya@example.com");
-    await page.getByRole("button", { name: /Hindi \(हिंदी\)/i }).click();
-    await page
-      .getByRole("button", { name: /Buy Now — ₹1,499 \(Hindi\)/i })
+    await checkoutDialog.getByLabel(/Full Name/i).fill("Priya Nair");
+    await checkoutDialog.getByLabel(/Phone Number/i).fill("+91 98765 43210");
+    await checkoutDialog.getByLabel(/Email Address/i).fill("priya@example.com");
+    await checkoutDialog
+      .getByRole("button", { name: /Pay ₹1,499 with 180 Pay/i })
       .click();
-    await expect(page.getByText(/Pre-Launch Order Intent Saved/i)).toBeVisible();
 
     const payModal = page.locator("#__180_core_modal_root__");
     await expect(payModal).toBeVisible({ timeout: 10_000 });
@@ -150,7 +185,15 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
   test("verifies rendered technical SEO tags, JSON-LD, sitemap.xml, robots.txt, OG image & 404 recovery", async ({
     page,
   }) => {
-    for (const route of ["/", "/library", "/bundle", "/about", "/faq", "/contact"]) {
+    for (const route of [
+      "/",
+      "/library",
+      "/bundle",
+      "/bundle/iconic-15-pack",
+      "/about",
+      "/faq",
+      "/contact",
+    ]) {
       await page.goto(route, { waitUntil: "networkidle" });
 
       const seo = await page.evaluate(() => {

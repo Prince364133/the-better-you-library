@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import AboutPage from "@/app/about/page";
 import BundlePage from "@/app/bundle/page";
 import CheckoutSuccessPage from "@/app/checkout/success/page";
@@ -10,12 +10,23 @@ import FaqPage from "@/app/faq/page";
 import HomePage from "@/app/page";
 import TermsPage from "@/app/terms/page";
 import { BundleCheckoutIntake } from "@/components/checkout/BundleCheckoutIntake";
-import { offerTiers } from "@/data/packages";
+import { BundleDetailClient } from "@/components/bundle/BundleDetailClient";
+import { libraryCatalog } from "@/data/books";
+import { getBooksForBundle, offerTiers } from "@/data/packages";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ push: vi.fn() }),
 }));
+
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
+    this.setAttribute("open", "");
+  });
+  HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
+    this.removeAttribute("open");
+  });
+});
 
 describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout intake", () => {
   it("renders HomePage with single h1, 3 INR bundles, and both curated collections", () => {
@@ -33,10 +44,14 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
 
-  it("renders BundlePage with all 3 clickable packages and zero Drive URLs", () => {
+  it("renders BundlePage with all 3 discount packages linking to /bundle/[slug] and zero Drive URLs", async () => {
+    const user = userEvent.setup();
     const { container } = render(<BundlePage />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByText("35% OFF")).toBeInTheDocument();
+    expect(screen.getByText("40% OFF")).toBeInTheDocument();
+    expect(screen.getByText("55% OFF")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Inspect 15 Books & Buy \(₹499\)/i }),
     ).toHaveAttribute("href", "/bundle/iconic-15-pack");
@@ -47,6 +62,27 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
       screen.getByRole("link", { name: /Inspect 29 Books & Buy \(₹1,499\)/i }),
     ).toHaveAttribute("href", "/bundle/complete-29-library");
     expect(container.innerHTML).not.toContain("drive.google.com");
+
+    const bundle = offerTiers[2];
+    const books = getBooksForBundle(bundle, libraryCatalog);
+    render(<BundleDetailClient bundle={bundle} books={books} />);
+
+    expect(
+      screen.getByRole("region", { name: /Scrollable row of 29 books/i }),
+    ).toBeInTheDocument();
+
+    const buyBar = screen.getByRole("region", {
+      name: /Quick bundle purchase bar/i,
+    });
+    const buyBtn = buyBar.querySelector("button");
+    expect(buyBtn).toBeInTheDocument();
+    if (buyBtn) {
+      await user.click(buyBtn);
+    }
+
+    expect(
+      screen.getByRole("dialog", { name: /Enter details for 180 Pay checkout/i }),
+    ).toHaveAttribute("open");
   });
 
   it("validates Name, Phone, Email & Language on BundleCheckoutIntake without faking payment", async () => {

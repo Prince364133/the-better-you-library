@@ -12,92 +12,57 @@ beforeAll(() => {
   });
 });
 
-describe("LibraryExplorer interactive filtering, WAI-ARIA tabs, language sheet & recovery", () => {
-  it("renders all 33 records initially and supports WAI-ARIA tab selection + keyboard arrows", async () => {
+describe("LibraryExplorer 2-up visual grid and chained Book -> Bundle bottom-sheet flow", () => {
+  it("renders all 33 book cards in a 2-column mobile grid with covers", () => {
+    const { container } = render(<LibraryExplorer />);
+
+    const grid = container.querySelector(".grid-cols-2");
+    expect(grid).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(33);
+    expect(screen.getByAltText(/Atomic Habits by James Clear/i)).toBeInTheDocument();
+  });
+
+  it("opens BookDetailSheet on click, switches language, opens 3-Bundle selector with discount links to /bundle/[slug]", async () => {
     const user = userEvent.setup();
     render(<LibraryExplorer />);
 
-    expect(screen.getByText(/Showing/i).textContent).toContain("33");
-
-    const iconicTab = screen.getByRole("tab", { name: /The Iconic 15/i });
-    const hiddenTab = screen.getByRole("tab", { name: /The Hidden Shelf/i });
-
-    await user.click(iconicTab);
-    expect(iconicTab).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByText(/Showing/i).textContent).toContain("15");
-
-    iconicTab.focus();
-    await user.keyboard("{ArrowRight}");
-    expect(hiddenTab).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByText(/Showing/i).textContent).toContain("14");
-  });
-
-  it("opens BookDetailSheet on click with English / Hindi toggle and bundle link sync", async () => {
-    const user = userEvent.setup();
-    render(<LibraryExplorer initialCollectionParam="hidden-shelf" />);
-
-    const detailButtons = screen.getAllByRole("button", {
-      name: /View Details & Select Language/i,
+    const viewButtons = screen.getAllByRole("button", {
+      name: /View Details/i,
     });
-    await user.click(detailButtons[0]);
+    await user.click(viewButtons[0]);
 
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveAttribute("open");
+    const detailDialog = screen.getByRole("dialog", { name: /Atomic Habits details/i });
+    expect(detailDialog).toHaveAttribute("open");
 
-    const hindiButton = within(dialog).getByRole("button", {
+    const hindiButton = within(detailDialog).getByRole("button", {
       name: /Hindi/i,
     });
     await user.click(hindiButton);
-
     expect(hindiButton).toHaveAttribute("aria-pressed", "true");
-    expect(
-      within(dialog).getByText("Hindi Edition", { exact: true }),
-    ).toBeInTheDocument();
-
-    const bundleLink = within(dialog).getByRole("link", {
-      name: /14-Book Bundle \(₹999\) — Hindi/i,
-    });
-    expect(bundleLink).toHaveAttribute("href", "/bundle/hidden-shelf-pack?lang=Hindi");
 
     await user.click(
-      within(dialog).getByRole("button", { name: "Close book details" }),
-    );
-    expect(HTMLDialogElement.prototype.close).toHaveBeenCalled();
-  });
-
-  it("filters by search query and resets cleanly from empty results", async () => {
-    const user = userEvent.setup();
-    render(<LibraryExplorer />);
-
-    const searchInput = screen.getByLabelText(
-      /Search titles, authors, or takeaways/i,
-    );
-
-    await user.type(searchInput, "Marcus Aurelius");
-    expect(screen.getByRole("heading", { name: "Meditations" })).toBeInTheDocument();
-
-    await user.clear(searchInput);
-    await user.type(searchInput, "zzzz-nonexistent-title");
-
-    expect(
-      screen.getByRole("heading", {
-        name: /No titles match your current filters/i,
+      within(detailDialog).getByRole("button", {
+        name: /Buy Now — Choose Bundle \(Hindi\)/i,
       }),
-    ).toBeInTheDocument();
+    );
 
-    await user.click(screen.getByRole("button", { name: "Reset All Filters" }));
-    expect(screen.getByText(/Showing/i).textContent).toContain("33");
-  }, 15_000);
+    const pickerDialog = pagePicker();
+    expect(pickerDialog).toHaveAttribute("open");
+    expect(within(pickerDialog).getByText("₹499")).toBeInTheDocument();
+    expect(within(pickerDialog).getByText("₹999")).toBeInTheDocument();
+    expect(within(pickerDialog).getByText("₹1,499")).toBeInTheDocument();
+    expect(within(pickerDialog).getByText("35% OFF")).toBeInTheDocument();
+    expect(within(pickerDialog).getByText("55% OFF")).toBeInTheDocument();
 
-  it("shows honest 0-title empty state when filtering by Cleared & Approved", async () => {
-    const user = userEvent.setup();
-    render(<LibraryExplorer />);
-
-    const select = screen.getByLabelText("Rights clearance filter");
-    await user.selectOptions(select, "approved-only");
-
-    expect(
-      screen.getByText(/Zero catalog titles have final dual-jurisdiction/i),
-    ).toBeInTheDocument();
+    const iconicLink = within(pickerDialog).getByRole("link", {
+      name: /The Iconic 15 \(Top Self-Help\)/i,
+    });
+    expect(iconicLink).toHaveAttribute("href", "/bundle/iconic-15-pack?lang=Hindi");
   });
 });
+
+function pagePicker() {
+  return screen.getByRole("dialog", {
+    name: /Choose a library bundle to buy/i,
+  });
+}

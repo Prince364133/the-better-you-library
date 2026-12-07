@@ -1,14 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, Globe, Laptop, XCircle } from "lucide-react";
+import { CheckCircle2, Globe, Laptop, XCircle } from "lucide-react";
 import { libraryCatalog } from "@/data/books";
 import { faqEntries } from "@/data/faqs";
-import { offerTiers, supportedReadingDevices } from "@/data/packages";
+import { supportedReadingDevices } from "@/data/packages";
 import { Container } from "@/components/layout/Container";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
+import { BundlesShowcaseGrid } from "@/components/bundle/BundlesShowcaseGrid";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Accordion } from "@/components/ui/Accordion";
 import { CurriculumMatrixVisual } from "@/components/visuals/CurriculumMatrixVisual";
 import { HomeInteractiveBookStrip } from "./HomeInteractiveBookStrip";
@@ -47,126 +45,75 @@ export function TrustFactsStrip() {
   ] as const;
 
   return (
-    <SectionWrapper surface="subtle" spacing="compact" className="border-y border-[var(--color-border-subtle)]">
-      <Container>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((pillar) => (
-            <div key={pillar.title} className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-                {pillar.eyebrow}
-              </p>
-              <p className="font-serif text-lg font-semibold text-[var(--color-ink-primary)]">
-                {pillar.title}
-              </p>
-              <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-                {pillar.detail}
-              </p>
-            </div>
-          ))}
+    <SectionWrapper
+      surface="subtle"
+      spacing="compact"
+      className="overflow-hidden border-y border-[var(--color-border-subtle)]"
+    >
+      <div className="mx-auto w-full max-w-[1440px] overflow-hidden">
+        <div className="marquee-track">
+          <div className="flex shrink-0 gap-4 pr-4">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="w-[250px] shrink-0 space-y-1 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 shadow-[var(--shadow-card)] sm:w-[290px]"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+                  {pillar.eyebrow}
+                </p>
+                <p className="font-serif text-base font-semibold text-[var(--color-ink-primary)] sm:text-lg">
+                  {pillar.title}
+                </p>
+                <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div aria-hidden="true" className="flex shrink-0 gap-4 pr-4">
+            {pillars.map((pillar) => (
+              <div
+                key={`${pillar.title}-dup`}
+                className="w-[250px] shrink-0 space-y-1 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 shadow-[var(--shadow-card)] sm:w-[290px]"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+                  {pillar.eyebrow}
+                </p>
+                <p className="font-serif text-base font-semibold text-[var(--color-ink-primary)] sm:text-lg">
+                  {pillar.title}
+                </p>
+                <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </Container>
+      </div>
     </SectionWrapper>
   );
 }
 
 export function BundlesShowcaseSection() {
   return (
-    <SectionWrapper surface="canvas">
+    <SectionWrapper surface="canvas" className="overflow-hidden">
       <Container className="space-y-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[64ch] space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Three Complete Editions • English &amp; Hindi
+              Three Complete Editions • Up to 55% OFF
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               Choose a 15-Book, 14-Book, or Complete 29-Book Bundle
             </h2>
-            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-              Click any bundle card to open its full roster of books, page
-              specifications, English/Hindi selector, and streamlined checkout.
-            </p>
           </div>
           <ButtonLink href="/bundle" variant="secondary">
             Compare All 3 Bundles
           </ButtonLink>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {offerTiers.map((bundle) => (
-            <Card
-              key={bundle.id}
-              interactive
-              tone={bundle.recommended ? "subtle" : "default"}
-              className="flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <Link
-                  href={`/bundle/${bundle.slug}`}
-                  className="block overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]"
-                >
-                  <Image
-                    src={bundle.imageSrc}
-                    alt={bundle.imageAlt}
-                    width={1200}
-                    height={900}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </Link>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge tone={bundle.recommended ? "brand" : "neutral"}>
-                      {bundle.bookCount} Books
-                    </Badge>
-                    <Badge tone="gold" icon={<Globe className="h-3 w-3" />}>
-                      EN + हिंदी
-                    </Badge>
-                  </div>
-                  <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
-                    ₹{bundle.priceInr.toLocaleString("en-IN")}
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-semibold leading-snug text-[var(--color-ink-primary)]">
-                  <Link
-                    href={`/bundle/${bundle.slug}`}
-                    className="hover:text-[var(--color-brand-primary)] hover:underline underline-offset-4"
-                  >
-                    {bundle.name}
-                  </Link>
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-                  {bundle.tagline}
-                </p>
-
-                <ul className="space-y-1 text-xs text-[var(--color-ink-primary)]">
-                  {bundle.inclusions.slice(0, 3).map((inc) => (
-                    <li key={inc} className="flex items-start gap-2">
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-brand-primary)]"
-                      />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-5 border-t border-[var(--color-border-subtle)] pt-4">
-                <Link
-                  href={`/bundle/${bundle.slug}`}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--color-ink-inverse)] hover:bg-[var(--color-brand-primary-hover)]"
-                >
-                  <span>
-                    Open {bundle.bookCount}-Book Bundle (₹
-                    {bundle.priceInr.toLocaleString("en-IN")})
-                  </span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </Link>
-              </div>
-            </Card>
-          ))}
-        </div>
+        <BundlesShowcaseGrid isHome />
       </Container>
     </SectionWrapper>
   );

@@ -56,6 +56,8 @@ export interface BookRecord {
   supportedLanguages: readonly BookLanguage[];
   pagesVerified: number | null;
   pageCountLabel: string;
+  coverImageSrc?: string;
+  coverImageAlt?: string;
 }
 
 export interface CategoryRecord {
@@ -77,6 +79,7 @@ export interface OfferTier {
   bookCount: number;
   collectionScope: "iconic-15" | "hidden-shelf" | "shortlist-29";
   priceInr: number;
+  discountLabel: string;
   currency: "INR";
   status: "provisional" | "confirmed";
   imageSrc: string;

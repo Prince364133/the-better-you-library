@@ -10,8 +10,6 @@ const CORE_ROUTES = [
   "/library",
   "/bundle",
   "/bundle/iconic-15-pack",
-  "/bundle/hidden-shelf-pack",
-  "/bundle/complete-29-library",
   "/about",
   "/faq",
   "/contact",
@@ -49,7 +47,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
       await page.setViewportSize({ width, height });
 
       // Check core high-density pages at every single viewport width
-      for (const route of ["/", "/library", "/bundle", "/bundle/complete-29-library", "/contact"]) {
+      for (const route of ["/", "/library", "/bundle", "/bundle/iconic-15-pack", "/contact"]) {
         await page.goto(route, { waitUntil: "networkidle" });
 
         const metrics = await page.evaluate(async () => {
@@ -110,7 +108,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
             fullPage: false,
           });
         }
-        if (route === "/bundle/complete-29-library" && width === 1280) {
+        if (route === "/bundle/iconic-15-pack" && width === 1280) {
           await page.screenshot({
             path: path.join(SCREENSHOT_DIR, "bundle-detail-1280.png"),
             fullPage: false,

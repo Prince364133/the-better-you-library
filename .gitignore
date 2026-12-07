@@ -19,6 +19,7 @@
 # Local environment & secrets (NEVER commit real secrets)
 .env
 .env*.local
+/New folder/
 
 # Debug & OS files
 npm-debug.log*

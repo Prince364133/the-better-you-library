@@ -7,7 +7,12 @@ import type {
 
 type RawBookRecord = Omit<
   BookRecord,
-  "editorialTag" | "supportedLanguages" | "pagesVerified" | "pageCountLabel"
+  | "editorialTag"
+  | "supportedLanguages"
+  | "pagesVerified"
+  | "pageCountLabel"
+  | "coverImageSrc"
+  | "coverImageAlt"
 >;
 
 /**
@@ -1124,6 +1129,59 @@ const rawLibraryCatalog: readonly RawBookRecord[] = [
 
 const BILINGUAL_EDITIONS: readonly BookLanguage[] = ["English", "Hindi"];
 
+const BOOK_COVER_BY_SLUG: Record<string, string> = {
+  "atomic-habits": "/images/covers/iconic-15/01-atomic-habits.jpg",
+  "the-48-laws-of-power": "/images/covers/iconic-15/02-the-48-laws-of-power.jpg",
+  "rich-dad-poor-dad": "/images/covers/iconic-15/03-rich-dad-poor-dad.jpg",
+  "the-psychology-of-money":
+    "/images/covers/iconic-15/04-the-psychology-of-money.jpg",
+  "how-to-win-friends-and-influence-people":
+    "/images/covers/iconic-15/05-how-to-win-friends-and-influence-people.jpg",
+  "think-and-grow-rich": "/images/covers/iconic-15/06-think-and-grow-rich.jpg",
+  "the-7-habits-of-highly-effective-people":
+    "/images/covers/iconic-15/07-the-7-habits-of-highly-effective-people.webp",
+  "the-power-of-now": "/images/covers/iconic-15/08-the-power-of-now.jpg",
+  "the-subtle-art-of-not-giving-a-fck":
+    "/images/covers/iconic-15/09-the-subtle-art-of-not-giving-a-fck.png",
+  "deep-work": "/images/covers/iconic-15/10-deep-work.jpg",
+  mindset: "/images/covers/iconic-15/11-mindset.png",
+  "mans-search-for-meaning":
+    "/images/covers/iconic-15/12-mans-search-for-meaning.jpg",
+  "the-power-of-habit": "/images/covers/iconic-15/13-the-power-of-habit.png",
+  "the-four-agreements":
+    "/images/covers/iconic-15/14-the-four-agreements.jpg",
+  "cant-hurt-me": "/images/covers/iconic-15/15-cant-hurt-me.jpg",
+  "the-crowd": "/images/covers/hidden-shelf/16-the-crowd.jpg",
+  "the-denial-of-death":
+    "/images/covers/hidden-shelf/17-the-denial-of-death.jpg",
+  "the-elephant-in-the-brain":
+    "/images/covers/hidden-shelf/18-the-elephant-in-the-brain.jpg",
+  "the-scout-mindset": "/images/covers/hidden-shelf/19-the-scout-mindset.jpg",
+  "mistakes-were-made-but-not-by-me":
+    "/images/covers/hidden-shelf/20-mistakes-were-made-but-not-by-me.jpg",
+  "the-righteous-mind": "/images/covers/hidden-shelf/21-the-righteous-mind.jpg",
+  "four-thousand-weeks":
+    "/images/covers/hidden-shelf/22-four-thousand-weeks.jpg",
+  "the-art-of-money-getting":
+    "/images/covers/hidden-shelf/23-the-art-of-money-getting.jpg",
+  "as-a-man-thinketh": "/images/covers/hidden-shelf/24-as-a-man-thinketh.jpg",
+  "how-to-live-on-24-hours-a-day":
+    "/images/covers/hidden-shelf/25-how-to-live-on-24-hours-a-day.webp",
+  "self-help": "/images/covers/hidden-shelf/26-self-help.webp",
+  meditations: "/images/covers/hidden-shelf/27-meditations.jpg",
+  "the-enchiridion": "/images/covers/hidden-shelf/28-the-enchiridion.jpg",
+  "the-practice-of-the-presence-of-god":
+    "/images/covers/hidden-shelf/29-the-practice-of-the-presence-of-god.webp",
+  "the-science-of-getting-rich":
+    "/images/covers/pd-classics/30-the-science-of-getting-rich.webp",
+  "the-master-key-system":
+    "/images/covers/pd-classics/31-the-master-key-system.webp",
+  "the-game-of-life-and-how-to-play-it":
+    "/images/covers/pd-classics/32-the-game-of-life-and-how-to-play-it.jpg",
+  "the-power-of-concentration":
+    "/images/covers/pd-classics/33-the-power-of-concentration.jpg",
+};
+
 function resolveEditorialTag(collection: CollectionId): string {
   if (collection === "hidden-shelf") {
     return "Hidden Shelf • Deep Psychology";
@@ -1142,6 +1200,9 @@ export const libraryCatalog: readonly BookRecord[] = rawLibraryCatalog.map(
     pagesVerified: null,
     pageCountLabel:
       "English & Hindi editions — exact page count finalized once verified file uploads",
+    coverImageSrc:
+      BOOK_COVER_BY_SLUG[book.slug] ?? `/images/covers/${book.slug}.jpg`,
+    coverImageAlt: `${book.title} by ${book.author} book cover`,
   }),
 );
 

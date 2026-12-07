@@ -20,9 +20,9 @@ export interface SectionWrapperProps {
 }
 
 const spacingStyles = {
-  compact: "py-10 sm:py-14",
-  default: "py-14 sm:py-20",
-  spacious: "py-16 sm:py-24 lg:py-28",
+  compact: "py-8 sm:py-12",
+  default: "py-10 sm:py-16",
+  spacious: "pt-5 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20",
 };
 
 export function SectionWrapper({
