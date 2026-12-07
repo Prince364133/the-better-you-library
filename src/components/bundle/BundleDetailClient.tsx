@@ -168,10 +168,10 @@ export function BundleDetailClient({
                 key={book.id}
                 type="button"
                 onClick={() => setActiveBook(book)}
-                className="group flex w-[45%] shrink-0 snap-start cursor-pointer flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-2.5 text-left shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:border-[var(--color-brand-primary)]/45 hover:shadow-[var(--shadow-card-hover)] sm:w-[23.5%] sm:p-3.5"
+                className="group flex w-[45%] shrink-0 snap-start cursor-pointer flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-2.5 text-left shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:border-[var(--color-brand-primary)]/45 hover:shadow-[var(--shadow-card-hover)] sm:w-[31%] lg:w-[calc(16.666%-10px)] sm:p-3"
               >
-                <div className="w-full space-y-2.5">
-                  <div className="flex h-[185px] w-full items-center justify-center sm:h-[245px]">
+                <div className="w-full space-y-2">
+                  <div className="flex h-[175px] w-full items-center justify-center sm:h-[205px]">
                     <Image
                       src={book.coverImageSrc ?? bundle.imageSrc}
                       alt={
@@ -257,7 +257,7 @@ export function BundleDetailClient({
       >
         {checkoutOpen ? (
           <div className="flex max-h-[92dvh] flex-col sm:max-h-[88dvh]">
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-5 py-3.5 sm:px-6">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] px-4 py-3 sm:px-5">
               <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
                   180 Pay Checkout • ₹{bundle.priceInr.toLocaleString("en-IN")}
@@ -277,7 +277,7 @@ export function BundleDetailClient({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
               <BundleCheckoutIntake
                 key={`${bundle.id}-${checkoutLanguage}`}
                 bundle={bundle}

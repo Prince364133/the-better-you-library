@@ -11,8 +11,22 @@ import { Accordion } from "@/components/ui/Accordion";
 import { CurriculumMatrixVisual } from "@/components/visuals/CurriculumMatrixVisual";
 import { HomeInteractiveBookStrip } from "./HomeInteractiveBookStrip";
 
-const ICONIC_SHOWCASE_IDS = ["iconic-01", "iconic-04", "iconic-07", "iconic-13"];
-const HIDDEN_SHOWCASE_IDS = ["hidden-16", "hidden-17", "hidden-24", "hidden-26"];
+const ICONIC_SHOWCASE_IDS = [
+  "iconic-01",
+  "iconic-02",
+  "iconic-03",
+  "iconic-04",
+  "iconic-07",
+  "iconic-13",
+];
+const HIDDEN_SHOWCASE_IDS = [
+  "hidden-16",
+  "hidden-17",
+  "hidden-22",
+  "hidden-24",
+  "hidden-26",
+  "hidden-27",
+];
 
 function pickBooksByIds(ids: readonly string[]) {
   return ids
@@ -27,14 +41,14 @@ export function BundlesShowcaseSection() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[64ch] space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Three Complete Ebook Editions • Up to 55% OFF
+              Four Complete Ebook Editions • Up to 55% OFF
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              Choose a 15-Ebook, 14-Ebook, or Complete 29-Ebook Bundle
+              Choose a 4, 14, 15, or Complete 29-Ebook Bundle
             </h2>
           </div>
           <ButtonLink href="/bundle" variant="secondary">
-            Compare All 3 Ebook Bundles
+            Compare All 4 Ebook Bundles
           </ButtonLink>
         </div>
 

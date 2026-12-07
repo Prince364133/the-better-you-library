@@ -86,14 +86,15 @@ describe("catalog, categories, packages, and siteConfig integrity", () => {
   });
 
   it("keeps INR bundle pricing, book counts, languages, companion assets, FAQs, and owner guards intact", () => {
-    expect(offerTiers.map((t) => t.priceInr)).toEqual([499, 999, 1499]);
-    expect(offerTiers.map((t) => t.bookCount)).toEqual([15, 14, 29]);
+    expect(offerTiers.map((t) => t.priceInr)).toEqual([499, 999, 1499, 199]);
+    expect(offerTiers.map((t) => t.bookCount)).toEqual([15, 14, 29, 4]);
     expect(offerTiers.every((t) => t.currency === "INR")).toBe(true);
     expect(offerTiers.every((t) => t.status === "provisional")).toBe(true);
 
     expect(getBooksForBundle(offerTiers[0], libraryCatalog)).toHaveLength(15);
     expect(getBooksForBundle(offerTiers[1], libraryCatalog)).toHaveLength(14);
     expect(getBooksForBundle(offerTiers[2], libraryCatalog)).toHaveLength(29);
+    expect(getBooksForBundle(offerTiers[3], libraryCatalog)).toHaveLength(4);
 
     for (const book of libraryCatalog) {
       expect(book.supportedLanguages).toEqual(["English", "Hindi"]);

@@ -187,7 +187,7 @@ export function DeliveryVerificationClient() {
       </Alert>
 
       <div className="flex flex-wrap gap-3">
-        <ButtonLink href="/bundle">Browse 3 Bundles (₹499 – ₹1,499)</ButtonLink>
+        <ButtonLink href="/bundle">Browse 4 Bundles (₹199 – ₹1,499)</ButtonLink>
         <ButtonLink href="/library" variant="secondary">
           Explore Full Library
         </ButtonLink>

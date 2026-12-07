@@ -45,7 +45,7 @@ export default function HomePage() {
           </div>
 
           <ButtonLink href="/bundle" variant="gold" size="lg">
-            Explore 3 Ebook Bundles (₹499 – ₹1,499)
+            Explore 4 Ebook Bundles (₹199 – ₹1,499)
           </ButtonLink>
         </Container>
       </section>

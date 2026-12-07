@@ -20,9 +20,9 @@ function BundleCardBody({
     <Card
       interactive
       tone={bundle.recommended ? "subtle" : "default"}
-      className="flex h-full flex-col justify-between p-4 sm:p-6"
+      className="flex h-full flex-col justify-between p-4"
     >
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <div className="relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]">
           <Link href={`/bundle/${bundle.slug}`} className="block">
             <Image
@@ -33,7 +33,7 @@ function BundleCardBody({
               className="aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
             />
           </Link>
-          <span className="absolute top-2.5 right-2.5 rounded-full bg-[var(--color-brand-primary)] px-3 py-1 font-mono text-[11px] font-extrabold tracking-wide text-white shadow-md">
+          <span className="absolute top-2 right-2 rounded-full bg-[var(--color-brand-primary)] px-2.5 py-0.5 font-mono text-[11px] font-extrabold tracking-wide text-white shadow-md">
             {bundle.discountLabel}
           </span>
         </div>
@@ -44,16 +44,16 @@ function BundleCardBody({
               {bundle.bookCount} Ebooks
             </Badge>
             <Badge tone="gold" icon={<Globe className="h-3 w-3" />}>
-              {isHome ? "EN + हिंदी" : "English & Hindi"}
+              {isHome ? "EN + हिंदी" : "EN & हिंदी"}
             </Badge>
           </div>
-          <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
+          <span className="font-serif text-xl font-bold tabular-nums text-[var(--color-brand-primary)] xl:text-2xl">
             ₹{bundle.priceInr.toLocaleString("en-IN")}
           </span>
         </div>
 
-        <div className="space-y-1.5">
-          <h3 className="font-serif text-lg font-semibold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
+        <div className="space-y-1">
+          <h3 className="font-serif text-base font-semibold leading-snug text-[var(--color-ink-primary)] xl:text-lg">
             <Link
               href={`/bundle/${bundle.slug}`}
               className="underline-offset-4 hover:text-[var(--color-brand-primary)] hover:underline"
@@ -61,16 +61,16 @@ function BundleCardBody({
               {bundle.name}
             </Link>
           </h3>
-          <p className="line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+          <p className="line-clamp-2 text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
             {bundle.tagline}
           </p>
         </div>
       </div>
 
-      <div className="mt-5 border-t border-[var(--color-border-subtle)] pt-4">
+      <div className="mt-4 border-t border-[var(--color-border-subtle)] pt-3.5">
         <Link
           href={`/bundle/${bundle.slug}`}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--color-ink-inverse)] transition-[background-color] duration-150 hover:bg-[var(--color-brand-primary-hover)]"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3 py-2 text-center text-sm font-semibold text-[var(--color-ink-inverse)] transition-[background-color] duration-150 hover:bg-[var(--color-brand-primary-hover)]"
         >
           <span>Buy {bundle.shortTitle}</span>
           <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -81,9 +81,8 @@ function BundleCardBody({
 }
 
 /**
- * Renders the 3 INR bundle packages:
- * - On Home (`isHome=true`): user-controllable + auto-scrolling horizontal row with Prev/Next controls and swipe support.
- * - On `/bundle` (`isHome=false`): lively 3-column grid linking straight to `/bundle/[slug]`.
+ * Renders all 4 INR bundle packages in 1 row on desktop (both Home & `/bundle`),
+ * while preserving swipe + controllable arrow auto-scrolling on mobile & tablet.
  */
 export function BundlesShowcaseGrid({
   isHome = false,
@@ -105,7 +104,7 @@ export function BundlesShowcaseGrid({
 
     const firstCard = el.firstElementChild as HTMLElement | null;
     const stepPx = firstCard
-      ? firstCard.offsetWidth + 20
+      ? firstCard.offsetWidth + 16
       : Math.max(280, Math.round(el.clientWidth * 0.72));
 
     const maxScroll = el.scrollWidth - el.clientWidth;
@@ -145,7 +144,7 @@ export function BundlesShowcaseGrid({
         el.scrollTo({ left: 0, behavior: "smooth" });
       } else {
         const firstCard = el.firstElementChild as HTMLElement | null;
-        const stepPx = firstCard ? firstCard.offsetWidth + 20 : 320;
+        const stepPx = firstCard ? firstCard.offsetWidth + 16 : 300;
         el.scrollBy({ left: stepPx, behavior: "smooth" });
       }
     }, 3400);
@@ -164,9 +163,9 @@ export function BundlesShowcaseGrid({
         onTouchStart={() => pauseAutoScroll(7000)}
         onFocusCapture={() => pauseAutoScroll(8000)}
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3 lg:hidden">
           <p className="text-xs font-medium text-[var(--color-ink-secondary)]">
-            Auto-scrolling editions • Swipe or use arrows to browse
+            Swipe or use arrows to browse bundles
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -191,14 +190,14 @@ export function BundlesShowcaseGrid({
         <div
           ref={scrollerRef}
           role="region"
-          aria-label="Featured 3 library bundles carousel"
+          aria-label="Featured 4 ebook bundles showcase"
           onWheel={() => pauseAutoScroll(6000)}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:thin]"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:thin] lg:overflow-visible lg:pb-0"
         >
           {offerTiers.map((bundle) => (
             <div
               key={bundle.id}
-              className="w-[84%] shrink-0 snap-start sm:w-[54%] lg:w-[39%]"
+              className="w-[84%] shrink-0 snap-start sm:w-[48%] lg:w-[calc(25%-12px)]"
             >
               <BundleCardBody bundle={bundle} isHome />
             </div>
@@ -209,7 +208,7 @@ export function BundlesShowcaseGrid({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {offerTiers.map((bundle) => (
         <BundleCardBody key={bundle.id} bundle={bundle} />
       ))}

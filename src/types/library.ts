@@ -71,14 +71,22 @@ export interface CategoryRecord {
 }
 
 export interface OfferTier {
-  id: "iconic-15" | "hidden-shelf" | "complete-29";
-  slug: "iconic-15-pack" | "hidden-shelf-pack" | "complete-29-library";
+  id: "iconic-15" | "hidden-shelf" | "complete-29" | "timeless-4";
+  slug:
+    | "iconic-15-pack"
+    | "hidden-shelf-pack"
+    | "complete-29-library"
+    | "timeless-classics-pack";
   name: string;
   shortTitle: string;
   shortLabel: string;
   tagline: string;
   bookCount: number;
-  collectionScope: "iconic-15" | "hidden-shelf" | "shortlist-29";
+  collectionScope:
+    | "iconic-15"
+    | "hidden-shelf"
+    | "shortlist-29"
+    | "pd-candidate";
   priceInr: number;
   discountLabel: string;
   currency: "INR";

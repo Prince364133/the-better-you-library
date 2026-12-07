@@ -95,6 +95,9 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
     expect(urls.some((u) => u.endsWith("/bundle/complete-29-library"))).toBe(
       true,
     );
+    expect(urls.some((u) => u.endsWith("/bundle/timeless-classics-pack"))).toBe(
+      true,
+    );
     expect(urls.some((u) => u.includes("/checkout"))).toBe(false);
     expect(urls.some((u) => u.includes("/api"))).toBe(false);
 

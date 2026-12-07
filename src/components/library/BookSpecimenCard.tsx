@@ -22,8 +22,8 @@ export function BookSpecimenCard({
     book.coverImageAlt ?? `${book.title} by ${book.author} ebook cover`;
 
   const cardInner = (
-    <div className="min-w-0 w-full space-y-2.5 sm:space-y-3">
-      <div className="flex h-[200px] w-full items-center justify-center sm:h-[270px]">
+    <div className="min-w-0 w-full space-y-2">
+      <div className="flex h-[180px] w-full items-center justify-center sm:h-[205px]">
         <Image
           src={coverSrc}
           alt={coverAlt}
@@ -45,7 +45,7 @@ export function BookSpecimenCard({
   );
 
   return (
-    <article className="group flex h-full min-w-0 flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-3 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 ease-out sm:p-4 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--color-brand-primary)]/45 [@media(hover:hover)]:hover:shadow-[var(--shadow-card-hover)]">
+    <article className="group flex h-full min-w-0 flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-2.5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 ease-out sm:p-3 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--color-brand-primary)]/45 [@media(hover:hover)]:hover:shadow-[var(--shadow-card-hover)]">
       {onInspect ? (
         <button
           type="button"

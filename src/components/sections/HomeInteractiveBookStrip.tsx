@@ -21,7 +21,7 @@ export function HomeInteractiveBookStrip({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {books.map((book) => {
           const coverSrc =
             book.coverImageSrc ?? "/images/bundles/iconic-15-real.jpg";
@@ -39,8 +39,8 @@ export function HomeInteractiveBookStrip({
                   : "group flex min-w-0 cursor-pointer flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-3 text-left shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-150 sm:p-4 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--color-brand-primary)]/45 [@media(hover:hover)]:hover:shadow-[var(--shadow-card-hover)]"
               }
             >
-              <div className="min-w-0 w-full space-y-2.5 sm:space-y-3">
-                <div className="flex h-[200px] w-full items-center justify-center sm:h-[270px]">
+              <div className="min-w-0 w-full space-y-2">
+                <div className="flex h-[180px] w-full items-center justify-center sm:h-[205px]">
                   <Image
                     src={coverSrc}
                     alt={coverAlt}

@@ -98,6 +98,35 @@ export const offerTiers: readonly OfferTier[] = [
       "Automated email delivery + verified checkout confirmation",
     ],
   },
+  {
+    id: "timeless-4",
+    slug: "timeless-classics-pack",
+    name: "Timeless Classics (Wealth & Focus)",
+    shortTitle: "Timeless 4",
+    shortLabel: "4 Classic Mind & Wealth Ebooks",
+    tagline:
+      "The 4 classic public-domain mindset, wealth creation, and concentration ebooks in English & Hindi.",
+    bookCount: 4,
+    collectionScope: "pd-candidate",
+    priceInr: 199,
+    discountLabel: "30% OFF",
+    currency: "INR",
+    status: "provisional",
+    imageSrc: "/images/bundles/classics-4-real.jpg",
+    imageAlt:
+      "Stack of four timeless classic philosophy and mindset books resting on a warm wooden bedside table",
+    languages: ["English", "Hindi"],
+    totalPagesLabel:
+      "4 classic ebooks — verified PDF/EPUB page totals publish once clean editions lock",
+    summary:
+      "Focused starter edition uniting the remaining 4 classic public-domain books on concentration, habit wealth, and mental clarity.",
+    inclusions: [
+      "All 4 classic foundational mindset & concentration titles",
+      "English and Hindi edition preference selection",
+      "Clean DRM-free PDF & EPUB formats for mobile, Kindle, tablet, and PC",
+      "Automated email delivery ready",
+    ],
+  },
 ] as const;
 
 export function getBundleBySlug(slug: string): OfferTier | undefined {
@@ -113,6 +142,9 @@ export function getBooksForBundle(
   }
   if (bundle.collectionScope === "hidden-shelf") {
     return books.filter((book) => book.collection === "hidden-shelf");
+  }
+  if (bundle.collectionScope === "pd-candidate") {
+    return books.filter((book) => book.collection === "pd-candidate");
   }
   return books.filter((book) => book.collection !== "pd-candidate");
 }

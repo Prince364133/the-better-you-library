@@ -67,6 +67,7 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await expect(page.getByText("35% OFF").first()).toBeVisible();
     await expect(page.getByText("40% OFF").first()).toBeVisible();
     await expect(page.getByText("55% OFF").first()).toBeVisible();
+    await expect(page.getByText("30% OFF").first()).toBeVisible();
 
     await expect(page.locator("footer")).toHaveCount(0);
 
@@ -205,6 +206,7 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
       "/library",
       "/bundle",
       "/bundle/iconic-15-pack",
+      "/bundle/timeless-classics-pack",
       "/about",
       "/faq",
       "/contact",

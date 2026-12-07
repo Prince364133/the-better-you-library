@@ -50,8 +50,10 @@ describe("LibraryExplorer 2-up visual grid and chained Book -> Bundle bottom-she
     expect(within(pickerDialog).getByText("₹499")).toBeInTheDocument();
     expect(within(pickerDialog).getByText("₹999")).toBeInTheDocument();
     expect(within(pickerDialog).getByText("₹1,499")).toBeInTheDocument();
+    expect(within(pickerDialog).getByText("₹199")).toBeInTheDocument();
     expect(within(pickerDialog).getByText("35% OFF")).toBeInTheDocument();
     expect(within(pickerDialog).getByText("55% OFF")).toBeInTheDocument();
+    expect(within(pickerDialog).getByText("30% OFF")).toBeInTheDocument();
 
     const iconicLink = within(pickerDialog).getByRole("link", {
       name: /The Iconic 15 \(Top Self-Help\)/i,

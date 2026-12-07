@@ -38,13 +38,14 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
 
     expect(screen.getByRole("heading", { name: "The Iconic 15" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The Hidden Shelf" })).toBeInTheDocument();
+    expect(screen.getAllByText(/₹199/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/₹499/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/₹999/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/₹1,499/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
 
-  it("renders BundlePage with all 3 discount packages linking to /bundle/[slug] and zero Drive URLs", async () => {
+  it("renders BundlePage with all 4 discount packages linking to /bundle/[slug] and zero Drive URLs", async () => {
     const user = userEvent.setup();
     const { container } = render(<BundlePage />);
 
@@ -52,6 +53,7 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     expect(screen.getByText("35% OFF")).toBeInTheDocument();
     expect(screen.getByText("40% OFF")).toBeInTheDocument();
     expect(screen.getByText("55% OFF")).toBeInTheDocument();
+    expect(screen.getByText("30% OFF")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Buy Iconic 15/i }),
     ).toHaveAttribute("href", "/bundle/iconic-15-pack");
@@ -63,6 +65,9 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     expect(
       screen.getByRole("link", { name: /Buy Complete 29/i }),
     ).toHaveAttribute("href", "/bundle/complete-29-library");
+    expect(
+      screen.getByRole("link", { name: /Buy Timeless 4/i }),
+    ).toHaveAttribute("href", "/bundle/timeless-classics-pack");
     expect(container.innerHTML).not.toContain("drive.google.com");
 
     const bundle = offerTiers[2];

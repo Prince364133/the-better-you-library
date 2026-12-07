@@ -306,7 +306,7 @@ export function BookDetailSheet({
               {offerTiers.map((tier) => {
                 const includesBook =
                   bundleSheetBook.collection === "pd-candidate"
-                    ? tier.id === "complete-29"
+                    ? tier.collectionScope === "pd-candidate"
                     : tier.collectionScope === "shortlist-29" ||
                       tier.collectionScope === bundleSheetBook.collection;
 

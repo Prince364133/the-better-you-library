@@ -329,146 +329,154 @@ export function BundleCheckoutIntake({
     }
   }
 
-  return (
-    <Card
-      tone="default"
-      className={
-        compact
-          ? "border-0 bg-transparent p-0 shadow-none"
-          : "border-[var(--color-border-control)]/40"
-      }
-    >
-      {!compact ? (
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Badge tone={liveCheckoutEnabled ? "success" : "gold"} icon={<Lock className="h-3 w-3" />}>
-              {liveCheckoutEnabled ? "180 Pay • Instant Checkout" : "180 Pay • Checkout Preview"}
-            </Badge>
-            <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
-              ₹{bundle.priceInr.toLocaleString("en-IN")}
-            </span>
-          </div>
-          <h2 className="pt-2 font-serif text-xl font-semibold text-[var(--color-ink-primary)]">
-            Order Details
-          </h2>
-        </CardHeader>
-      ) : null}
-
-      <CardBody className={compact ? "space-y-3" : undefined}>
-        <form noValidate onSubmit={handleSubmit} className={compact ? "space-y-3.5" : "space-y-4"}>
-          {formErrorBanner ? (
-            <Alert tone="error" title="Please review your details" role="alert">
-              {formErrorBanner}
-            </Alert>
-          ) : null}
-
-          <Input
-            id={`${fieldIdPrefix}-full-name`}
-            name="fullName"
-            label="Full Name"
-            placeholder="Your full name"
-            autoComplete="name"
-            required
-            value={values.fullName}
-            error={errors.fullName}
-            onChange={(e) => updateField("fullName", e.target.value)}
-          />
-
-          <Input
-            id={`${fieldIdPrefix}-phone`}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            label="Phone Number"
-            placeholder="+91 98765 43210"
-            autoComplete="tel"
-            required
-            value={values.phone}
-            error={errors.phone}
-            onChange={(e) => updateField("phone", e.target.value)}
-          />
-
-          <Input
-            id={`${fieldIdPrefix}-email`}
-            name="email"
-            type="email"
-            inputMode="email"
-            label="Email Address"
-            placeholder="you@example.com"
-            autoComplete="email"
-            required
-            value={values.email}
-            error={errors.email}
-            onChange={(e) => updateField("email", e.target.value)}
-          />
-
-          <div
-            role="group"
-            aria-label="Choose bundle edition language"
-            className="grid grid-cols-2 gap-2 pt-0.5"
-          >
-            {(["English", "Hindi"] as const).map((lang) => {
-              const isSelected = values.preferredLanguage === lang;
-              return (
-                <button
-                  key={lang}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => updateField("preferredLanguage", lang)}
-                  className={
-                    isSelected
-                      ? "inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-inverse)] sm:text-sm"
-                      : "inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border-control)]/60 bg-[var(--color-bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)] sm:text-sm"
-                  }
-                >
-                  <Globe aria-hidden="true" className="h-3.5 w-3.5" />
-                  <span>{lang === "Hindi" ? "Hindi (हिंदी)" : "English"}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            disabled={isSubmitting}
-            aria-busy={isSubmitting}
-          >
-            <ShoppingBag aria-hidden="true" className="h-4 w-4" />
-            <span>
-              {isSubmitting
-                ? "Opening 180 Pay…"
-                : submitLabel ??
-                  `Buy Now — ₹${bundle.priceInr.toLocaleString("en-IN")} (${values.preferredLanguage})`}
-            </span>
-          </Button>
-
-          <p className="text-center text-xs font-medium text-[var(--color-ink-secondary)]">
-            You will receive your ebooks on your email.
-          </p>
-        </form>
-
-        {prelaunchSubmission ? (
-          <div className="mt-4 space-y-3 border-t border-[var(--color-border-subtle)] pt-4">
-            <Alert tone="info" title="Pre-Launch Order Intent Saved">
-              <p className="text-xs leading-relaxed">
-                <MailCheck aria-hidden="true" className="mr-1 inline h-4 w-4" />
-                <strong>{prelaunchSubmission.name}</strong> ({prelaunchSubmission.phone} •{" "}
-                {prelaunchSubmission.email}) — <strong>{bundle.shortLabel}</strong> in{" "}
-                <strong>{prelaunchSubmission.language}</strong>.
-              </p>
-              <p className="mt-1.5 text-xs">{prelaunchSubmission.crmMessage}</p>
-              <p className="mt-1.5 text-xs font-medium">
-                {prelaunchSubmission.checkoutNotice}
-              </p>
-            </Alert>
-            <ButtonLink href="/library" variant="secondary" size="sm" fullWidth>
-              Browse Interactive Library Catalog
-            </ButtonLink>
-          </div>
+  const formContent = (
+    <div className={compact ? "w-full space-y-3" : undefined}>
+      <form
+        noValidate
+        onSubmit={handleSubmit}
+        className={compact ? "w-full space-y-3.5" : "space-y-4"}
+      >
+        {formErrorBanner ? (
+          <Alert tone="error" title="Please review your details" role="alert">
+            {formErrorBanner}
+          </Alert>
         ) : null}
-      </CardBody>
+
+        <Input
+          id={`${fieldIdPrefix}-full-name`}
+          name="fullName"
+          label="Full Name"
+          placeholder="Your full name"
+          autoComplete="name"
+          required
+          value={values.fullName}
+          error={errors.fullName}
+          onChange={(e) => updateField("fullName", e.target.value)}
+        />
+
+        <Input
+          id={`${fieldIdPrefix}-phone`}
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          label="Phone Number"
+          placeholder="+91 98765 43210"
+          autoComplete="tel"
+          required
+          value={values.phone}
+          error={errors.phone}
+          onChange={(e) => updateField("phone", e.target.value)}
+        />
+
+        <Input
+          id={`${fieldIdPrefix}-email`}
+          name="email"
+          type="email"
+          inputMode="email"
+          label="Email Address"
+          placeholder="you@example.com"
+          autoComplete="email"
+          required
+          value={values.email}
+          error={errors.email}
+          onChange={(e) => updateField("email", e.target.value)}
+        />
+
+        <div
+          role="group"
+          aria-label="Choose bundle edition language"
+          className="grid grid-cols-2 gap-2 pt-0.5"
+        >
+          {(["English", "Hindi"] as const).map((lang) => {
+            const isSelected = values.preferredLanguage === lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => updateField("preferredLanguage", lang)}
+                className={
+                  isSelected
+                    ? "inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink-inverse)] sm:text-sm"
+                    : "inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border-control)]/60 bg-[var(--color-bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)] sm:text-sm"
+                }
+              >
+                <Globe aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>{lang === "Hindi" ? "Hindi (हिंदी)" : "English"}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Button
+          type="submit"
+          size="lg"
+          fullWidth
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
+        >
+          <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+          <span>
+            {isSubmitting
+              ? "Opening 180 Pay…"
+              : submitLabel ??
+                `Buy Now — ₹${bundle.priceInr.toLocaleString("en-IN")} (${values.preferredLanguage})`}
+          </span>
+        </Button>
+
+        <p className="text-center text-xs font-medium text-[var(--color-ink-secondary)]">
+          You will receive your ebooks on your email.
+        </p>
+      </form>
+
+      {prelaunchSubmission ? (
+        <div className="mt-4 space-y-3 border-t border-[var(--color-border-subtle)] pt-4">
+          <Alert tone="info" title="Pre-Launch Order Intent Saved">
+            <p className="text-xs leading-relaxed">
+              <MailCheck aria-hidden="true" className="mr-1 inline h-4 w-4" />
+              <strong>{prelaunchSubmission.name}</strong> ({prelaunchSubmission.phone} •{" "}
+              {prelaunchSubmission.email}) — <strong>{bundle.shortLabel}</strong> in{" "}
+              <strong>{prelaunchSubmission.language}</strong>.
+            </p>
+            <p className="mt-1.5 text-xs">{prelaunchSubmission.crmMessage}</p>
+            <p className="mt-1.5 text-xs font-medium">
+              {prelaunchSubmission.checkoutNotice}
+            </p>
+          </Alert>
+          <ButtonLink href="/library" variant="secondary" size="sm" fullWidth>
+            Browse Interactive Library Catalog
+          </ButtonLink>
+        </div>
+      ) : null}
+    </div>
+  );
+
+  if (compact) {
+    return formContent;
+  }
+
+  return (
+    <Card tone="default" className="border-[var(--color-border-control)]/40">
+      <CardHeader>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Badge
+            tone={liveCheckoutEnabled ? "success" : "gold"}
+            icon={<Lock className="h-3 w-3" />}
+          >
+            {liveCheckoutEnabled
+              ? "180 Pay • Instant Checkout"
+              : "180 Pay • Checkout Preview"}
+          </Badge>
+          <span className="font-serif text-2xl font-bold tabular-nums text-[var(--color-brand-primary)]">
+            ₹{bundle.priceInr.toLocaleString("en-IN")}
+          </span>
+        </div>
+        <h2 className="pt-2 font-serif text-xl font-semibold text-[var(--color-ink-primary)]">
+          Order Details
+        </h2>
+      </CardHeader>
+
+      <CardBody>{formContent}</CardBody>
     </Card>
   );
 }

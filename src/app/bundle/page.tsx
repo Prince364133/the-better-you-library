@@ -36,7 +36,7 @@ export default function BundlePage() {
 
           <div className="max-w-[66ch] space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#FDE2B8]/35 bg-[#8F1D22]/60 px-3.5 py-1 text-xs font-semibold text-[#FDE2B8]">
-              Three Ebook Editions • Up to 55% OFF
+              Four Ebook Editions • Up to 55% OFF
             </span>
 
             <h1 className="font-serif text-[length:var(--text-h1)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
@@ -44,9 +44,9 @@ export default function BundlePage() {
             </h1>
 
             <p className="text-sm leading-relaxed text-[#FAF6F5]/90 sm:text-base">
-              Pick 15 Iconic Self-Help ebooks, 14 Deep Psychology ebooks, or the
-              complete 29-ebook archive in bilingual English &amp; Hindi PDF +
-              EPUB editions.
+              Pick 15 Iconic Self-Help ebooks, 14 Deep Psychology ebooks, 4
+              Timeless Classics, or the 29-ebook archive in bilingual English &amp;
+              Hindi PDF + EPUB editions.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1 text-xs font-medium text-[#FDE2B8]">
