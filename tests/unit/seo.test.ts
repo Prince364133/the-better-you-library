@@ -46,7 +46,7 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
     const org = buildOrganizationSchema();
     expect(org.contactPoint).toBeUndefined();
 
-    const provisionalTier = offerTiers[1];
+    const provisionalTier = offerTiers[0];
     expect(
       buildConditionalProductOfferSchema(libraryCatalog, provisionalTier, {
         checkoutFlagEnabled: true,
@@ -89,15 +89,7 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
 
     const urls = sitemap().map((entry) => entry.url);
     expect(urls.some((u) => u.endsWith("/library"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/bundle"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/bundle/iconic-15-pack"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/bundle/hidden-shelf-pack"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/bundle/complete-29-library"))).toBe(
-      true,
-    );
-    expect(urls.some((u) => u.endsWith("/bundle/timeless-classics-pack"))).toBe(
-      true,
-    );
+    expect(urls.some((u) => u.includes("/bundle"))).toBe(false);
     expect(urls.some((u) => u.includes("/checkout"))).toBe(false);
     expect(urls.some((u) => u.includes("/api"))).toBe(false);
 

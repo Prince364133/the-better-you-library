@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           id: "data-collected",
           heading: "1. Minimal Information Collection",
           paragraphs: [
-            "Browsing our catalog pages (/library, /bundle, /about, /faq) does not require an account or third-party ad tracking scripts in this build.",
+            "Browsing our catalog pages (/library, /about, /faq) does not require an account or third-party ad tracking scripts in this build.",
             "When you submit a contact or launch-update inquiry, we collect only the name, email address, optional phone number, inquiry category, and message you enter.",
           ],
         },

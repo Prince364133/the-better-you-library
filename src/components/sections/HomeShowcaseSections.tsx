@@ -4,62 +4,17 @@ import { faqEntries } from "@/data/faqs";
 import { supportedReadingDevices } from "@/data/packages";
 import { Container } from "@/components/layout/Container";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { BundlesShowcaseGrid } from "@/components/bundle/BundlesShowcaseGrid";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
+import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvider";
 import { CurriculumMatrixVisual } from "@/components/visuals/CurriculumMatrixVisual";
 import { HomeInteractiveBookStrip } from "./HomeInteractiveBookStrip";
 
-const ICONIC_SHOWCASE_IDS = [
-  "iconic-01",
-  "iconic-02",
-  "iconic-03",
-  "iconic-04",
-  "iconic-07",
-  "iconic-13",
-];
-const HIDDEN_SHOWCASE_IDS = [
-  "hidden-16",
-  "hidden-17",
-  "hidden-22",
-  "hidden-24",
-  "hidden-26",
-  "hidden-27",
-];
-
-function pickBooksByIds(ids: readonly string[]) {
-  return ids
-    .map((id) => libraryCatalog.find((book) => book.id === id))
-    .filter((book): book is NonNullable<typeof book> => Boolean(book));
-}
-
-export function BundlesShowcaseSection() {
-  return (
-    <SectionWrapper surface="canvas" className="overflow-hidden">
-      <Container className="space-y-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[64ch] space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Four Complete Ebook Editions • Up to 55% OFF
-            </p>
-            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              Choose a 4, 14, 15, or Complete 29-Ebook Bundle
-            </h2>
-          </div>
-          <ButtonLink href="/bundle" variant="secondary">
-            Compare All 4 Ebook Bundles
-          </ButtonLink>
-        </div>
-
-        <BundlesShowcaseGrid isHome />
-      </Container>
-    </SectionWrapper>
-  );
-}
-
 export function IconicShowcaseSection() {
-  const showcaseBooks = pickBooksByIds(ICONIC_SHOWCASE_IDS);
+  const iconicBooks = libraryCatalog.filter(
+    (book) => book.collection === "iconic-15",
+  );
 
   return (
     <SectionWrapper surface="card">
@@ -67,29 +22,31 @@ export function IconicShowcaseSection() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[60ch] space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Collection 01 • Top Self-Help (₹499 Bundle)
+              Collection 01 • Included in ₹799 All-33 Pass
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               The Iconic 15
             </h2>
             <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-              The books that shaped modern personal development—click any card
-              to inspect takeaways, page notes, and switch English / Hindi.
+              The ebooks that shaped modern personal development—tap any cover to
+              inspect details, switch English / Hindi, and buy all 33 at ₹799.
             </p>
           </div>
-          <ButtonLink href="/bundle/iconic-15-pack" variant="secondary">
-            Explore 15-Book Bundle (₹499)
-          </ButtonLink>
+          <BuyAllCheckoutButton variant="secondary">
+            Buy All 33 Ebooks — ₹799
+          </BuyAllCheckoutButton>
         </div>
 
-        <HomeInteractiveBookStrip books={showcaseBooks} variant="light" />
+        <HomeInteractiveBookStrip books={iconicBooks} variant="light" />
       </Container>
     </SectionWrapper>
   );
 }
 
 export function HiddenShelfShowcaseSection() {
-  const showcaseBooks = pickBooksByIds(HIDDEN_SHOWCASE_IDS);
+  const hiddenBooks = libraryCatalog.filter(
+    (book) => book.collection === "hidden-shelf",
+  );
 
   return (
     <SectionWrapper surface="forest">
@@ -97,23 +54,54 @@ export function HiddenShelfShowcaseSection() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[62ch] space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-light)]">
-              Collection 02 • Hidden Shelf Deep Psychology (₹999 Bundle)
+              Collection 02 • Included in ₹799 All-33 Pass
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
               The Hidden Shelf
             </h2>
             <p className="text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/90">
               “Some books entertain you. Others change the questions you ask.”
-              Timeless Stoic notebooks, crowd psychology, and deeper psychological
-              reads curated alongside modern classics.
+              Timeless Stoic notebooks, crowd psychology, and deep mindset reads.
             </p>
           </div>
-          <ButtonLink href="/bundle/hidden-shelf-pack" variant="gold">
-            Explore 14-Book Bundle (₹999)
+          <BuyAllCheckoutButton variant="gold">
+            Buy All 33 Ebooks — ₹799
+          </BuyAllCheckoutButton>
+        </div>
+
+        <HomeInteractiveBookStrip books={hiddenBooks} variant="forest" />
+      </Container>
+    </SectionWrapper>
+  );
+}
+
+export function ClassicWisdomShowcaseSection() {
+  const classicBooks = libraryCatalog.filter(
+    (book) => book.collection === "pd-candidate",
+  );
+
+  return (
+    <SectionWrapper surface="subtle">
+      <Container className="space-y-8">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[62ch] space-y-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+              Collection 03 • Included in ₹799 All-33 Pass
+            </p>
+            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+              Classic Mind &amp; Wealth Editions
+            </h2>
+            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              4 foundational classics on wealth creation, mental concentration,
+              and constructive clarity—all included with your ₹799 pass.
+            </p>
+          </div>
+          <ButtonLink href="/library" variant="secondary">
+            View Full Library Grid
           </ButtonLink>
         </div>
 
-        <HomeInteractiveBookStrip books={showcaseBooks} variant="forest" />
+        <HomeInteractiveBookStrip books={classicBooks} variant="light" />
       </Container>
     </SectionWrapper>
   );
@@ -234,9 +222,9 @@ export function ComparisonSection() {
       betterYou: "Reflowable EPUB + clean PDF organized for Kindle, Apple Books, and Kobo.",
     },
     {
-      criterion: "Language & Bundle Flexibility",
-      megabundle: "Single messy dump with no language options or structured packages.",
-      betterYou: "15-book, 14-book & 29-book INR bundles with English & Hindi selection.",
+      criterion: "Single All-Access Pass",
+      megabundle: "Confusing tiers and bloated random dumps with inconsistent formats.",
+      betterYou: "Single ₹799 pass unlocking all 33 ebooks with English & Hindi options.",
     },
     {
       criterion: "Rights & Verification",
@@ -366,11 +354,11 @@ export function FaqAndFinalCtaSections() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/library" variant="gold" size="lg">
+            <BuyAllCheckoutButton variant="gold" size="lg">
+              Buy All 33 Ebooks — ₹799
+            </BuyAllCheckoutButton>
+            <ButtonLink href="/library" variant="secondary" size="lg">
               Browse Full Catalog
-            </ButtonLink>
-            <ButtonLink href="/bundle" variant="secondary" size="lg">
-              Offer &amp; Formats
             </ButtonLink>
           </div>
         </Container>

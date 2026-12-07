@@ -38,7 +38,7 @@ export function NavLinks({
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "relative inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium transition-[background-color,color] duration-150",
+                "relative inline-flex min-h-[40px] items-center rounded-[var(--radius-md)] px-2 py-1.5 text-xs font-medium transition-[background-color,color] duration-150 sm:min-h-[44px] sm:px-3 sm:py-2 sm:text-sm",
                 orientation === "vertical" && "w-full justify-between text-base",
                 isActive
                   ? "bg-[var(--color-surface-brand-tint)] font-semibold text-[var(--color-brand-primary)] underline decoration-[var(--color-brand-primary)] decoration-2 underline-offset-4"

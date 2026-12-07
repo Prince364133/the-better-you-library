@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "./Container";
 import { BrandLogo } from "./BrandLogo";
 import { NavLinks } from "../navigation/NavLinks";
+import { BuyAllCheckoutButton } from "../checkout/DirectCheckoutProvider";
 
 export function Header() {
   return (
@@ -14,9 +15,15 @@ export function Header() {
           <BrandLogo compact />
         </Link>
 
-        <nav aria-label="Primary" className="shrink-0">
-          <NavLinks orientation="horizontal" />
-        </nav>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <nav aria-label="Primary" className="shrink-0">
+            <NavLinks orientation="horizontal" />
+          </nav>
+          <BuyAllCheckoutButton size="sm">
+            <span className="sm:hidden">Buy ₹799</span>
+            <span className="hidden sm:inline">Buy All 33 — ₹799</span>
+          </BuyAllCheckoutButton>
+        </div>
       </Container>
     </header>
   );

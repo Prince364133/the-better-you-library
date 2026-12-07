@@ -7,6 +7,7 @@ import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
+import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationSchema } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -83,14 +84,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="flex min-h-[100dvh] flex-col bg-[var(--color-bg-canvas)] text-[var(--color-ink-primary)] antialiased">
         <JsonLd data={buildOrganizationSchema()} />
-        <SkipToContent />
-        <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <HomeOnlyFooter>
-          <Footer />
-        </HomeOnlyFooter>
+        <DirectCheckoutProvider>
+          <SkipToContent />
+          <Header />
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
+          <HomeOnlyFooter>
+            <Footer />
+          </HomeOnlyFooter>
+        </DirectCheckoutProvider>
         <Script
           src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js"
           strategy="afterInteractive"

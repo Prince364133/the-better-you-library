@@ -12,11 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1.0 },
     { path: "/library", changeFrequency: "weekly", priority: 0.9 },
-    { path: "/bundle", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/bundle/iconic-15-pack", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/bundle/hidden-shelf-pack", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/bundle/complete-29-library", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/bundle/timeless-classics-pack", changeFrequency: "weekly", priority: 0.85 },
     { path: "/about", changeFrequency: "monthly", priority: 0.7 },
     { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.6 },

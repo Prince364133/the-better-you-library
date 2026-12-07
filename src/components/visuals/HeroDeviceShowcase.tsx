@@ -27,7 +27,7 @@ export function HeroDeviceShowcase() {
       {/* Overlapping Floating Factual Anchor Pill */}
       <div className="relative z-10 mx-auto -mt-4 flex w-fit items-center gap-2 rounded-full border border-[#FDE2B8]/65 bg-[#FAF6F5] px-4 py-1.5 text-xs font-bold text-[#1B1618] shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
         <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-[var(--color-brand-primary)]" />
-        <span>29 Curated Ebooks • Instant Email Delivery</span>
+        <span>All 33 Ebooks • Instant Digital Delivery</span>
       </div>
     </div>
   );

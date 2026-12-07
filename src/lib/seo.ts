@@ -166,7 +166,7 @@ export function buildConditionalProductOfferSchema(
     },
     offers: {
       "@type": "Offer",
-      url: `${siteConfig.siteUrl}/bundle/${tier.slug}`,
+      url: `${siteConfig.siteUrl}/library`,
       priceCurrency: tier.currency,
       price: String(tier.priceInr),
       availability: "https://schema.org/InStock",

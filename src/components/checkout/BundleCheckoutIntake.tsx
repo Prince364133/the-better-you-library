@@ -207,8 +207,8 @@ export function BundleCheckoutIntake({
           phone,
           email,
           subjectReason: "launch-updates",
-          message: `Bundle checkout request: ${bundle.name} (${bundle.bookCount} books, ₹${bundle.priceInr}) in ${preferredLanguage} edition.`,
-          pageSource: `/bundle/${bundle.slug}`,
+          message: `Complete library checkout request: ${bundle.name} (${bundle.bookCount} ebooks, ₹${bundle.priceInr}) in ${preferredLanguage} edition.`,
+          pageSource: "/library",
         }),
       });
       const leadJson = (await leadRes.json().catch(() => ({}))) as {
@@ -297,7 +297,7 @@ export function BundleCheckoutIntake({
       // so shoppers/testers see the real bottom-sheet payment UI without live charging.
       if (launchBottomSheet) {
         onBeforeLaunchPayment?.();
-        const previewTarget = `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}&payment=preview_confirmed`;
+        const previewTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
         void launchBottomSheet({
           clientId: siteConfig.oneEightyClientId || undefined,
           amount: bundle.priceInr,

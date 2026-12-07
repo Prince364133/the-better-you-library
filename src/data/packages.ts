@@ -1,152 +1,53 @@
 import type { BookRecord, CompanionAsset, OfferTier } from "@/types/library";
 
 /**
- * Three structured INR bundle packages configured per owner product roadmap:
- * 1. Iconic 15 Top Self-Help Bundle (15 books) — ₹499
- * 2. Hidden Shelf Deep Psychology & Philosophy Bundle (14 books) — ₹999
- * 3. Complete 29-Book Library Bundle (15 + 14 = 29 books) — ₹1,499
+ * Single All-Access Ebook Library Offer:
+ * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹799.
  *
- * Pre-launch safety note: marked `provisional` until cleared editions &
- * live 180 Pay + automated email webhook checks are active.
+ * Pre-launch rights compliance note: status remains `provisional` until
+ * dual-jurisdiction clearance locks `books.ts` statuses to `approved`.
  */
-export const offerTiers: readonly OfferTier[] = [
-  {
-    id: "iconic-15",
-    slug: "iconic-15-pack",
-    name: "The Iconic 15 (Top Self-Help)",
-    shortTitle: "Iconic 15",
-    shortLabel: "15 Top Self-Help Ebooks",
-    tagline:
-      "15 foundational self-help, habits, focus, and wealth mindset ebooks in English & Hindi.",
-    bookCount: 15,
-    collectionScope: "iconic-15",
-    priceInr: 499,
-    discountLabel: "35% OFF",
-    currency: "INR",
-    status: "provisional",
-    imageSrc: "/images/bundles/iconic-15-real.jpg",
-    imageAlt:
-      "Stack of modern self-help and strategic mindset books on a sunlit studio desk",
-    languages: ["English", "Hindi"],
-    totalPagesLabel:
-      "15 complete books — verified PDF/EPUB page totals publish once clean editions lock",
-    summary:
-      "Core modern and classic self-help collection covering habit design, focus, money psychology, and discipline.",
-    inclusions: [
-      "All 15 Top Self-Help collection titles (pending cleared release scope)",
-      "English and Hindi edition preference selector at checkout",
-      "Clean DRM-free PDF & EPUB formats for mobile, Kindle, tablet, and PC",
-      "Cross-device transfer & setup instructions",
-    ],
-  },
-  {
-    id: "hidden-shelf",
-    slug: "hidden-shelf-pack",
-    name: "The Hidden Shelf (Deep Psychology)",
-    shortTitle: "Hidden Shelf",
-    shortLabel: "14 Hidden Shelf Ebooks",
-    tagline:
-      "14 overlooked psychology, human-nature, and Stoic philosophy ebooks in English & Hindi.",
-    bookCount: 14,
-    collectionScope: "hidden-shelf",
-    priceInr: 999,
-    discountLabel: "40% OFF",
-    currency: "INR",
-    status: "provisional",
-    imageSrc: "/images/bundles/hidden-shelf-real.jpg",
-    imageAlt:
-      "Stack of classic leather-bound philosophy and psychology books resting by warm window light",
-    languages: ["English", "Hindi"],
-    totalPagesLabel:
-      "14 complete psychology & philosophy titles — exact edition page counts finalize upon upload",
-    summary:
-      "Deeper psychological and philosophical exploration for readers looking past mainstream bestseller lists.",
-    inclusions: [
-      "All 14 Hidden Shelf • Deep Psychology & Classic Philosophy titles",
-      "English and Hindi language selector for your preferred edition",
-      "Reflowable EPUB + crisp PDF formatted for eye-comfort reading",
-      "Original 5-theme study overview per book",
-    ],
-  },
-  {
-    id: "complete-29",
-    slug: "complete-29-library",
-    name: "Complete 29-Book Library",
-    shortTitle: "Complete 29",
-    shortLabel: "All 29 Ebooks Combined",
-    tagline:
-      "All 29 self-help & deep psychology ebooks (15 Iconic + 14 Hidden Shelf) in English & Hindi.",
-    bookCount: 29,
-    collectionScope: "shortlist-29",
-    priceInr: 1499,
-    discountLabel: "55% OFF",
-    currency: "INR",
-    status: "provisional",
-    recommended: true,
-    imageSrc: "/images/bundles/complete-29-real.jpg",
-    imageAlt:
-      "Curved multi-tier library bookshelf lined with hundreds of curated hardcover and classic volumes",
-    languages: ["English", "Hindi"],
-    totalPagesLabel:
-      "All 29 shortlisted books across 6 pillars — verified page counts finalize on release",
-    summary:
-      "The complete dual-shelf reading room uniting mainstream habit mastery with deeper psychological and Stoic insight.",
-    inclusions: [
-      "All 15 Top Self-Help + All 14 Hidden Shelf Psychology books (29 titles total)",
-      "English and Hindi edition preference selection",
-      "Clean DRM-free PDF & EPUB formats for mobile, Kindle, tablet, and PC",
-      "Automated email delivery + verified checkout confirmation",
-    ],
-  },
-  {
-    id: "timeless-4",
-    slug: "timeless-classics-pack",
-    name: "Timeless Classics (Wealth & Focus)",
-    shortTitle: "Timeless 4",
-    shortLabel: "4 Classic Mind & Wealth Ebooks",
-    tagline:
-      "The 4 classic public-domain mindset, wealth creation, and concentration ebooks in English & Hindi.",
-    bookCount: 4,
-    collectionScope: "pd-candidate",
-    priceInr: 199,
-    discountLabel: "30% OFF",
-    currency: "INR",
-    status: "provisional",
-    imageSrc: "/images/bundles/classics-4-real.jpg",
-    imageAlt:
-      "Stack of four timeless classic philosophy and mindset books resting on a warm wooden bedside table",
-    languages: ["English", "Hindi"],
-    totalPagesLabel:
-      "4 classic ebooks — verified PDF/EPUB page totals publish once clean editions lock",
-    summary:
-      "Focused starter edition uniting the remaining 4 classic public-domain books on concentration, habit wealth, and mental clarity.",
-    inclusions: [
-      "All 4 classic foundational mindset & concentration titles",
-      "English and Hindi edition preference selection",
-      "Clean DRM-free PDF & EPUB formats for mobile, Kindle, tablet, and PC",
-      "Automated email delivery ready",
-    ],
-  },
-] as const;
+export const completeLibraryOffer: OfferTier = {
+  id: "complete-33",
+  slug: "complete-33-ebooks",
+  name: "Complete 33-Ebook Library",
+  shortTitle: "All 33 Ebooks",
+  shortLabel: "All 33 Curated Ebooks",
+  tagline:
+    "All 33 self-help, deep psychology, Stoic philosophy, and mindset ebooks in English & Hindi (PDF + EPUB).",
+  bookCount: 33,
+  collectionScope: "all-33",
+  priceInr: 799,
+  discountLabel: "ALL 33 EBOOKS",
+  currency: "INR",
+  status: "provisional",
+  recommended: true,
+  imageSrc: "/images/hero-library-showcase.png",
+  imageAlt: "Complete 33-Book Ebook Library showcase",
+  languages: ["English", "Hindi"],
+  totalPagesLabel:
+    "All 33 curated ebooks — verified PDF & EPUB files unlocked after 180 Pay confirmation",
+  summary:
+    "Single all-access library unlock covering every book across habits, wealth psychology, human nature, Stoicism, and deep focus in English & Hindi.",
+  inclusions: [
+    "All 33 curated ebooks in one organized collection",
+    "English and Hindi edition preference selector at checkout",
+    "Clean DRM-free PDF & EPUB formats for mobile, Kindle, tablet, and PC",
+    "Instant Google Drive download access on payment verification",
+  ],
+};
+
+export const offerTiers: readonly OfferTier[] = [completeLibraryOffer] as const;
 
 export function getBundleBySlug(slug: string): OfferTier | undefined {
   return offerTiers.find((tier) => tier.slug === slug);
 }
 
 export function getBooksForBundle(
-  bundle: OfferTier,
+  _bundle: OfferTier,
   books: readonly BookRecord[],
 ): BookRecord[] {
-  if (bundle.collectionScope === "iconic-15") {
-    return books.filter((book) => book.collection === "iconic-15");
-  }
-  if (bundle.collectionScope === "hidden-shelf") {
-    return books.filter((book) => book.collection === "hidden-shelf");
-  }
-  if (bundle.collectionScope === "pd-candidate") {
-    return books.filter((book) => book.collection === "pd-candidate");
-  }
-  return books.filter((book) => book.collection !== "pd-candidate");
+  return [...books];
 }
 
 export const plannedCompanionAssets: readonly CompanionAsset[] = [

@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, ExternalLink, Lock, MailCheck } from "lucide-react";
-import { getBundleBySlug } from "@/data/packages";
+import { CheckCircle2, ExternalLink, Lock, ShieldAlert } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
+import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvider";
 
 interface DeliveryResponse {
   verified: boolean;
@@ -17,15 +17,15 @@ interface DeliveryResponse {
   error?: string;
 }
 
+/**
+ * Strict payment-gated Thank You & Ebook Library Download gate:
+ * - Unpaid or unverified visitors cannot access Thank You download controls or see any Drive URL.
+ * - Valid 180 Pay sessions auto-poll briefly if settling (`402`) and render the Download button ONLY when server verification returns `verified: true`.
+ */
 export function DeliveryVerificationClient() {
   const searchParams = useSearchParams();
   const sessionId = (searchParams.get("session_id") ?? "").trim();
-  const bundleSlug = (searchParams.get("bundle") ?? "").trim();
   const rawLang = (searchParams.get("lang") ?? "").trim();
-  const isPreviewConfirmed =
-    (searchParams.get("payment") ?? "").trim() === "preview_confirmed";
-
-  const chosenBundle = bundleSlug ? getBundleBySlug(bundleSlug) : undefined;
   const chosenLanguage = rawLang === "Hindi" ? "Hindi" : "English";
 
   const [state, setState] = useState<{
@@ -37,9 +37,8 @@ export function DeliveryVerificationClient() {
       ? null
       : {
           verified: false,
-          error: isPreviewConfirmed
-            ? "Sandbox 180 Pay flow completed cleanly. Live download links remain locked until production rights clearance and delivery destination are active."
-            : "No checkout session identifier was provided in this link. Digital delivery links only unlock after a verified 180 Pay purchase.",
+          error:
+            "Access restricted: only verified buyers who completed the ₹799 180 Pay payment can access the Thank You page and ebook download.",
         },
   });
 
@@ -60,7 +59,6 @@ export function DeliveryVerificationClient() {
         const json = (await res.json()) as DeliveryResponse;
         if (cancelled) return;
 
-        // If 180 Pay reports 402 (webhook/payment still settling), auto-poll instantaneously
         if (res.status === 402 && attemptCount < maxAttempts) {
           attemptCount += 1;
           setState({ loading: true, data: json });
@@ -75,7 +73,7 @@ export function DeliveryVerificationClient() {
             loading: false,
             data: {
               verified: false,
-              error: "Unable to verify order status right now.",
+              error: "Unable to verify payment status right now.",
             },
           });
         }
@@ -97,7 +95,7 @@ export function DeliveryVerificationClient() {
       <Card>
         <CardBody>
           <p className="text-sm text-[var(--color-ink-secondary)]">
-            Verifying 180 Pay payment status &amp; edition eligibility…
+            Verifying your ₹799 180 Pay payment before unlocking access…
           </p>
         </CardBody>
       </Card>
@@ -106,37 +104,35 @@ export function DeliveryVerificationClient() {
 
   if (state.data?.verified && state.data.deliveryUrl) {
     return (
-      <Card tone="subtle">
+      <Card tone="subtle" className="border-[var(--color-status-success-border)]">
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-[var(--color-status-success-fg)]">
               <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
-              <span className="text-sm font-semibold">
-                Thank You • Payment Instantly Verified
+              <span className="text-sm font-bold">
+                Thank You • Payment Verified
               </span>
             </div>
             <Badge tone="brand">{chosenLanguage} Edition</Badge>
           </div>
-          <h2 className="pt-2 font-serif text-2xl font-semibold">
-            {chosenBundle
-              ? `${chosenBundle.name} (${chosenBundle.bookCount} Books)`
-              : `Your Cleared Digital Library (${state.data.approvedCount} Titles)`}
+          <h2 className="pt-2 font-serif text-2xl font-semibold text-[var(--color-ink-primary)]">
+            Complete 33-Ebook Library Unlocked
           </h2>
         </CardHeader>
         <CardBody>
           <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-            Your payment settled via 180 Pay and automated email delivery for the{" "}
-            <strong>{chosenLanguage} edition</strong> has been queued to your
-            order inbox. You can also access your verified folder immediately below:
+            Your ₹799 payment settled via 180 Pay. Click the download button
+            below to open your All-33 Ebook Library Google Drive folder (
+            <strong>{chosenLanguage} edition</strong> • PDF &amp; EPUB).
           </p>
           <a
             href={state.data.deliveryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-6 py-3 text-base font-medium text-[var(--color-ink-inverse)] hover:bg-[var(--color-brand-primary-hover)]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-6 py-3 text-base font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:w-auto"
           >
             <ExternalLink aria-hidden="true" className="h-4 w-4" />
-            <span>Open Verified Google Drive Library Folder</span>
+            <span>Download All 33 Ebooks (Open Google Drive)</span>
           </a>
         </CardBody>
       </Card>
@@ -145,52 +141,43 @@ export function DeliveryVerificationClient() {
 
   return (
     <div className="space-y-5">
-      {isPreviewConfirmed ? (
-        <Alert tone="success" title="Thank You — Checkout Step Verified">
-          Your order details and 180 Pay sandbox bottom-sheet step completed
-          cleanly for the <strong>{chosenLanguage}</strong> edition.
-        </Alert>
-      ) : null}
-
-      {chosenBundle ? (
-        <Card tone="subtle">
-          <CardHeader>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge tone="gold" icon={<MailCheck className="h-3.5 w-3.5" />}>
-                Selected Order Context
-              </Badge>
-              <Badge tone="brand">{chosenLanguage} Edition</Badge>
-            </div>
-            <h2 className="pt-2 font-serif text-xl font-semibold">
-              {chosenBundle.name} — ₹{chosenBundle.priceInr.toLocaleString("en-IN")}
-            </h2>
-          </CardHeader>
-          <CardBody>
-            <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-              Once live payment clears via 180 Pay, automated webhook email
-              delivery for all {chosenBundle.bookCount} titles in{" "}
-              <strong>{chosenLanguage}</strong> executes directly alongside your
-              inbox delivery link.
-            </p>
-          </CardBody>
-        </Card>
-      ) : null}
-
       <Alert tone="warning" title="Delivery Access Locked">
         <div className="flex items-start gap-2">
           <Lock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-          <p>
-            {state.data?.error ??
-              "Digital fulfillment stays locked until dual-jurisdiction rights approval and verified checkout payment complete."}
-          </p>
+          <div className="space-y-1">
+            <p className="font-semibold text-[var(--color-ink-primary)]">
+              Paid 180 Pay verification required to view Thank You &amp; Download link.
+            </p>
+            <p>
+              {state.data?.error ??
+                "Access is strictly restricted to buyers with a settled ₹799 payment and cleared edition delivery."}
+            </p>
+          </div>
         </div>
       </Alert>
 
-      <div className="flex flex-wrap gap-3">
-        <ButtonLink href="/bundle">Browse 4 Bundles (₹199 – ₹1,499)</ButtonLink>
-        <ButtonLink href="/library" variant="secondary">
-          Explore Full Library
-        </ButtonLink>
+      <div className="rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-5 shadow-[var(--shadow-card)]">
+        <div className="flex items-start gap-3">
+          <ShieldAlert aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-brand-primary)]" />
+          <div className="space-y-2">
+            <h2 className="font-serif text-lg font-semibold text-[var(--color-ink-primary)]">
+              Want to unlock all 33 ebooks right now?
+            </h2>
+            <p className="text-sm text-[var(--color-ink-secondary)]">
+              Complete your ₹799 checkout via 180 Pay (English &amp; Hindi
+              editions) to unlock instant access to the Thank You &amp; Drive
+              download screen.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <BuyAllCheckoutButton preferredLanguage={chosenLanguage}>
+                Buy All 33 Ebooks — ₹799
+              </BuyAllCheckoutButton>
+              <ButtonLink href="/library" variant="secondary">
+                Browse All 33 Ebooks
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

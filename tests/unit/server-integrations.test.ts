@@ -171,7 +171,7 @@ describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () =>
 
   it("fails closed on checkout session creation and Drive delivery verification", async () => {
     const sessionRes = await createOneEightyCheckoutSession({
-      tierId: "complete-29",
+      tierId: "complete-33",
       customerName: "Priya",
       customerPhone: "+919876543210",
       customerEmail: "priya@example.com",
@@ -211,7 +211,7 @@ describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () =>
     const checkoutBlocked = await checkoutSessionPostHandler(
       new Request("http://localhost/api/checkout/session", {
         method: "POST",
-        body: JSON.stringify({ tierId: "complete-29", preferredLanguage: "Hindi" }),
+        body: JSON.stringify({ tierId: "complete-33", preferredLanguage: "Hindi" }),
       }),
     );
     expect(checkoutBlocked.status).toBe(503);

@@ -3,6 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { LibraryExplorer } from "@/components/library/LibraryExplorer";
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
     this.setAttribute("open", "");
@@ -12,17 +16,20 @@ beforeAll(() => {
   });
 });
 
-describe("LibraryExplorer 2-up visual grid and chained Book -> Bundle bottom-sheet flow", () => {
-  it("renders all 33 book cards in a 2-column mobile grid with covers", () => {
+describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checkout flow", () => {
+  it("renders all 33 ebook cards with covers and bottom ₹799 bar", () => {
     const { container } = render(<LibraryExplorer />);
 
     const grid = container.querySelector(".grid-cols-2");
     expect(grid).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(33);
     expect(screen.getByAltText(/Atomic Habits by James Clear/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Buy All 33 — ₹799/i }),
+    ).toBeInTheDocument();
   });
 
-  it("opens BookDetailSheet on click, switches language, opens 3-Bundle selector with discount links to /bundle/[slug]", async () => {
+  it("opens BookDetailSheet on click, switches language, and directly opens Order Details ₹799 Checkout Form", async () => {
     const user = userEvent.setup();
     render(<LibraryExplorer />);
 
@@ -41,29 +48,16 @@ describe("LibraryExplorer 2-up visual grid and chained Book -> Bundle bottom-she
 
     await user.click(
       within(detailDialog).getByRole("button", {
-        name: /Buy Now — Choose Bundle \(Hindi\)/i,
+        name: /Buy All 33 Ebooks — ₹799 \(Hindi\)/i,
       }),
     );
 
-    const pickerDialog = pagePicker();
-    expect(pickerDialog).toHaveAttribute("open");
-    expect(within(pickerDialog).getByText("₹499")).toBeInTheDocument();
-    expect(within(pickerDialog).getByText("₹999")).toBeInTheDocument();
-    expect(within(pickerDialog).getByText("₹1,499")).toBeInTheDocument();
-    expect(within(pickerDialog).getByText("₹199")).toBeInTheDocument();
-    expect(within(pickerDialog).getByText("35% OFF")).toBeInTheDocument();
-    expect(within(pickerDialog).getByText("55% OFF")).toBeInTheDocument();
-    expect(within(pickerDialog).getByText("30% OFF")).toBeInTheDocument();
-
-    const iconicLink = within(pickerDialog).getByRole("link", {
-      name: /The Iconic 15 \(Top Self-Help\)/i,
+    const checkoutDialog = screen.getByRole("dialog", {
+      name: /Enter details for 180 Pay checkout/i,
     });
-    expect(iconicLink).toHaveAttribute("href", "/bundle/iconic-15-pack?lang=Hindi");
+    expect(checkoutDialog).toHaveAttribute("open");
+    expect(
+      within(checkoutDialog).getByRole("button", { name: /Pay ₹799 with 180 Pay/i }),
+    ).toBeInTheDocument();
   });
 });
-
-function pagePicker() {
-  return screen.getByRole("dialog", {
-    name: /Choose a library bundle to buy/i,
-  });
-}

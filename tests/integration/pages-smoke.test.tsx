@@ -2,17 +2,15 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import AboutPage from "@/app/about/page";
-import BundlePage from "@/app/bundle/page";
 import CheckoutSuccessPage from "@/app/checkout/success/page";
 import ContactPage from "@/app/contact/page";
 import CopyrightPage from "@/app/copyright/page";
 import FaqPage from "@/app/faq/page";
 import HomePage from "@/app/page";
+import LibraryPage from "@/app/library/page";
 import TermsPage from "@/app/terms/page";
 import { BundleCheckoutIntake } from "@/components/checkout/BundleCheckoutIntake";
-import { BundleDetailClient } from "@/components/bundle/BundleDetailClient";
-import { libraryCatalog } from "@/data/books";
-import { getBooksForBundle, offerTiers } from "@/data/packages";
+import { completeLibraryOffer } from "@/data/packages";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
@@ -28,9 +26,9 @@ beforeAll(() => {
   });
 });
 
-describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout intake", () => {
-  it("renders HomePage with single h1, 3 INR bundles, and both curated collections", () => {
-    render(<HomePage />);
+describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & strict payment gate", () => {
+  it("renders HomePage with single h1, ₹799 single offer, all 33 ebooks across collections, and zero Drive URLs", () => {
+    const { container } = render(<HomePage />);
 
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
@@ -38,61 +36,26 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
 
     expect(screen.getByRole("heading", { name: "The Iconic 15" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The Hidden Shelf" })).toBeInTheDocument();
-    expect(screen.getAllByText(/₹199/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/₹499/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/₹999/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/₹1,499/i).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getByRole("heading", { name: /Classic Mind & Wealth Editions/i }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/₹799/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(container.innerHTML).not.toContain("drive.google.com");
   });
 
-  it("renders BundlePage with all 4 discount packages linking to /bundle/[slug] and zero Drive URLs", async () => {
-    const user = userEvent.setup();
-    const { container } = render(<BundlePage />);
+  it("renders LibraryPage cleanly with all 33 ebooks, ₹799 bar, and zero Drive URLs", () => {
+    const { container } = render(<LibraryPage />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByText("35% OFF")).toBeInTheDocument();
-    expect(screen.getByText("40% OFF")).toBeInTheDocument();
-    expect(screen.getByText("55% OFF")).toBeInTheDocument();
-    expect(screen.getByText("30% OFF")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(33);
     expect(
-      screen.getByRole("link", { name: /Buy Iconic 15/i }),
-    ).toHaveAttribute("href", "/bundle/iconic-15-pack");
-    expect(
-      screen.getByRole("link", {
-        name: /Buy Hidden Shelf/i,
-      }),
-    ).toHaveAttribute("href", "/bundle/hidden-shelf-pack");
-    expect(
-      screen.getByRole("link", { name: /Buy Complete 29/i }),
-    ).toHaveAttribute("href", "/bundle/complete-29-library");
-    expect(
-      screen.getByRole("link", { name: /Buy Timeless 4/i }),
-    ).toHaveAttribute("href", "/bundle/timeless-classics-pack");
-    expect(container.innerHTML).not.toContain("drive.google.com");
-
-    const bundle = offerTiers[2];
-    const books = getBooksForBundle(bundle, libraryCatalog);
-    render(<BundleDetailClient bundle={bundle} books={books} />);
-
-    expect(
-      screen.getByRole("region", { name: /Scrollable row of 29 books/i }),
+      screen.getByRole("region", { name: /Buy all 33 ebooks bar/i }),
     ).toBeInTheDocument();
-
-    const buyBar = screen.getByRole("region", {
-      name: /Quick bundle purchase bar/i,
-    });
-    const buyBtn = buyBar.querySelector("button");
-    expect(buyBtn).toBeInTheDocument();
-    if (buyBtn) {
-      await user.click(buyBtn);
-    }
-
-    expect(
-      screen.getByRole("dialog", { name: /Enter details for 180 Pay checkout/i }),
-    ).toHaveAttribute("open");
+    expect(container.innerHTML).not.toContain("drive.google.com");
   });
 
-  it("validates Name, Phone, Email & Language on BundleCheckoutIntake without faking payment", async () => {
+  it("validates Name, Phone, Email & Language on BundleCheckoutIntake for ₹799 without faking payment", async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(
@@ -112,14 +75,14 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
 
     render(
       <BundleCheckoutIntake
-        bundle={offerTiers[2]}
+        bundle={completeLibraryOffer}
         initialLanguage="English"
         liveCheckoutEnabled={false}
       />,
     );
 
     const buyButton = screen.getByRole("button", {
-      name: /Buy Now — ₹1,499 \(English\)/i,
+      name: /Buy Now — ₹799 \(English\)/i,
     });
     await user.click(buyButton);
     expect(screen.getByRole("alert")).toHaveTextContent(/Please fix 3/i);
@@ -130,7 +93,7 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     await user.click(screen.getByRole("button", { name: /Hindi/i }));
 
     await user.click(
-      screen.getByRole("button", { name: /Buy Now — ₹1,499 \(Hindi\)/i }),
+      screen.getByRole("button", { name: /Buy Now — ₹799 \(Hindi\)/i }),
     );
 
     expect(
@@ -139,7 +102,7 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     expect(screen.getByText(/Aarav Sharma/i)).toBeInTheDocument();
   });
 
-  it("renders AboutPage, FaqPage, ContactPage, and CheckoutSuccessPage cleanly with single h1 each", () => {
+  it("renders AboutPage, FaqPage, ContactPage, and strictly blocks unpaid CheckoutSuccessPage access", () => {
     const aboutView = render(<AboutPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     aboutView.unmount();
@@ -155,6 +118,9 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     const successView = render(<CheckoutSuccessPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText(/Delivery Access Locked/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /Download All 33 Ebooks/i }),
+    ).not.toBeInTheDocument();
     expect(successView.container.innerHTML).not.toContain("drive.google.com");
   });
 
@@ -168,6 +134,5 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
 
     render(<CopyrightPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByText(/How to Win Friends/i)).toBeInTheDocument();
   });
 });

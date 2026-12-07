@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/layout/Container";
-import { ButtonLink } from "@/components/ui/Button";
+import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvider";
 import { HeroDeviceShowcase } from "@/components/visuals/HeroDeviceShowcase";
 import {
-  BundlesShowcaseSection,
+  ClassicWisdomShowcaseSection,
   ComparisonSection,
   DeliveryWorkflowSection,
   FaqAndFinalCtaSections,
@@ -16,9 +16,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, buildWebSiteSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `${siteConfig.brandName} — Curated Personal-Growth Ebooks & Guides`,
+  title: `${siteConfig.brandName} — All 33 Curated Personal-Growth Ebooks`,
   description:
-    "Discover a curated personal-growth digital ebook library combining iconic foundations and overlooked classics, organized into 6 themes for PDF & EPUB reading.",
+    "Explore all 33 curated self-help, deep psychology, and classic mindset ebooks in English & Hindi PDF + EPUB editions for ₹799.",
   path: "/",
   absoluteTitle: true,
 });
@@ -44,20 +44,20 @@ export default function HomePage() {
             <HeroDeviceShowcase />
           </div>
 
-          <ButtonLink href="/bundle" variant="gold" size="lg">
-            Explore 4 Ebook Bundles (₹199 – ₹1,499)
-          </ButtonLink>
+          <BuyAllCheckoutButton variant="gold" size="lg">
+            Buy All 33 Ebooks — ₹799
+          </BuyAllCheckoutButton>
         </Container>
       </section>
 
-      {/* 2. Controllable Auto-Scrolling Ebook Bundles Row (35% OFF / 40% OFF / 55% OFF) */}
-      <BundlesShowcaseSection />
-
-      {/* 3. Collection 01: The Iconic 15 */}
+      {/* 2. Collection 01: All 15 Iconic Self-Help Ebooks */}
       <IconicShowcaseSection />
 
-      {/* 4. Collection 02: The Hidden Shelf */}
+      {/* 3. Collection 02: All 14 Hidden Shelf Ebooks */}
       <HiddenShelfShowcaseSection />
+
+      {/* 4. Classic Mind & Wealth Editions (4 Ebooks) */}
+      <ClassicWisdomShowcaseSection />
 
       {/* 5. Six Thematic Pillars */}
       <SixThemesSection />

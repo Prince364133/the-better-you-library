@@ -21,7 +21,7 @@ const rawOneEightyClientId = (process.env.NEXT_PUBLIC_180_CLIENT_ID ?? "").trim(
 export const siteConfig = {
   brandName: "The Better You Library",
   shortBrandName: "Better You Library",
-  productTitle: "The Better You Library — The Iconic 15 + The Hidden Shelf",
+  productTitle: "The Better You Library — All 33 Curated Ebooks",
   tagline: "A better life begins with a better read.",
   secondaryTagline: "15 iconic reads. 14 overlooked discoveries. One library.",
   hook: "Some books entertain you. Others change the questions you ask.",
@@ -55,30 +55,26 @@ export const siteConfig = {
   paymentProviderName: "180 Pay",
   leadCaptureProviderName: "180 Traffic Director",
 
-  primaryNav: [
-    { label: "Library", href: "/library" },
-    { label: "Bundle", href: "/bundle" },
-  ] satisfies readonly NavItem[],
+  primaryNav: [{ label: "Library", href: "/library" }] satisfies readonly NavItem[],
 
   headerCta: {
-    label: "Explore the Bundle",
-    href: "/bundle",
+    label: "Buy All 33 — ₹799",
+    href: "/library",
   },
 
   footerColumns: [
     {
       heading: "Library",
       links: [
-        { label: "Browse Full Shortlist", href: "/library" },
+        { label: "Browse All 33 Ebooks", href: "/library" },
         { label: "The Iconic 15", href: "/library?collection=iconic-15" },
         { label: "The Hidden Shelf", href: "/library?collection=hidden-shelf" },
-        { label: "Public-Domain Candidates", href: "/library?collection=pd-candidate" },
+        { label: "Classic Mind & Wealth", href: "/library?collection=pd-candidate" },
       ],
     },
     {
       heading: "Reader Guide",
       links: [
-        { label: "Formats & Offer Detail", href: "/bundle" },
         { label: "Curation Philosophy", href: "/about" },
         { label: "Frequently Asked Questions", href: "/faq" },
         { label: "Contact & Author Licensing", href: "/contact" },

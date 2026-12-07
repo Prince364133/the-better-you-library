@@ -8,8 +8,6 @@ const VIEWPORT_WIDTHS = [320, 375, 430, 768, 1024, 1280, 1440, 1920] as const;
 const CORE_ROUTES = [
   "/",
   "/library",
-  "/bundle",
-  "/bundle/iconic-15-pack",
   "/about",
   "/faq",
   "/contact",
@@ -47,7 +45,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
       await page.setViewportSize({ width, height });
 
       // Check core high-density pages at every single viewport width
-      for (const route of ["/", "/library", "/bundle", "/bundle/iconic-15-pack", "/contact"]) {
+      for (const route of ["/", "/library", "/contact"]) {
         await page.goto(route, { waitUntil: "networkidle" });
 
         const metrics = await page.evaluate(async () => {
@@ -105,15 +103,9 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
             fullPage: false,
           });
         }
-        if (route === "/bundle" && width === 1280) {
+        if (route === "/library" && width === 1280) {
           await page.screenshot({
-            path: path.join(SCREENSHOT_DIR, "bundle-1280.png"),
-            fullPage: false,
-          });
-        }
-        if (route === "/bundle/iconic-15-pack" && width === 1280) {
-          await page.screenshot({
-            path: path.join(SCREENSHOT_DIR, "bundle-detail-1280.png"),
+            path: path.join(SCREENSHOT_DIR, "library-1280.png"),
             fullPage: false,
           });
         }
@@ -153,7 +145,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     }
   });
 
-  test("supports keyboard-only navigation, SkipToContent, and visible 2-link Header + Home footer behavior", async ({
+  test("supports keyboard-only navigation, SkipToContent, Header Library + ₹799 CTA, and Home footer behavior", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
@@ -169,18 +161,16 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     const mainEl = page.locator("#main-content");
     await expect(mainEl).toBeFocused();
 
-    // Header has ONLY Library & Bundle inline links and zero hamburger sidemenu; Footer shows on Home
+    // Header has Library link & ₹799 Buy CTA without hamburger sidemenu; Footer shows on Home
     const primaryNav = page.getByRole("navigation", { name: "Primary" });
-    await expect(primaryNav.getByRole("link")).toHaveCount(2);
+    await expect(primaryNav.getByRole("link")).toHaveCount(1);
     await expect(primaryNav.getByRole("link", { name: "Library" })).toBeVisible();
-    await expect(primaryNav.getByRole("link", { name: "Bundle" })).toBeVisible();
+    await expect(
+      page.locator("header").getByRole("button", { name: /₹799/i }),
+    ).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Open navigation menu" }),
     ).toHaveCount(0);
     await expect(page.locator("footer")).toHaveCount(1);
-
-    // Controllable bundle carousel buttons work on Home
-    await expect(page.getByRole("button", { name: "Scroll bundles right" })).toBeVisible();
-    await page.getByRole("button", { name: "Scroll bundles right" }).click();
   });
 });

@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/Badge";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Order Delivery Verification",
+  title: "Order Verification & Digital Library Access",
   description:
-    "Post-purchase verification and secure access page for confirmed digital library orders.",
+    "Payment-verified Thank You and Google Drive access page exclusively unlocked for confirmed 180 Pay buyers.",
   path: "/checkout/success",
   noIndex: true,
 });
@@ -18,21 +18,21 @@ export default function CheckoutSuccessPage() {
   return (
     <SectionWrapper surface="canvas" spacing="spacious">
       <Container variant="reading" className="space-y-8">
-        <header className="space-y-4 border-b border-[var(--color-border-subtle)] pb-6">
-          <Badge tone="brand">Thank You &amp; Delivery Status</Badge>
+        <header className="space-y-3 border-b border-[var(--color-border-subtle)] pb-5">
+          <Badge tone="brand">Payment Verification</Badge>
           <h1 className="font-serif text-[length:var(--text-h1)] font-semibold leading-[var(--leading-heading)]">
-            Order Confirmation &amp; Digital Delivery
+            Order Confirmation &amp; Ebook Access
           </h1>
-          <p className="text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-secondary)]">
-            Fulfillment links unlock only after server-verified 180 Pay settlement
-            and active rights clearance verification.
+          <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+            Access to the Thank You screen and the All-33 Ebook Library download
+            is strictly restricted to verified ₹799 180 Pay buyers.
           </p>
         </header>
 
         <Suspense
           fallback={
             <p className="text-sm text-[var(--color-ink-secondary)]">
-              Checking order verification status…
+              Checking 180 Pay verification status…
             </p>
           }
         >

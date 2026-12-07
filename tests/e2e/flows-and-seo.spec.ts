@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Interactive user flows, technical SEO, Web Vitals & security boundaries", () => {
-  test("verifies Library 2-up mobile cover grid, smooth BookDetailSheet & 3-Bundle selector sheet", async ({
+test.describe("Interactive single-offer flows, strict payment gate, technical SEO & Web Vitals", () => {
+  test("verifies Library 6-up/2-up ebook grid, BookDetailSheet -> direct ₹799 Checkout -> 180 Pay sheet & strict Thank You gate", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 844 });
@@ -19,80 +19,17 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     });
     expect(twoColCheck).toBe(true);
 
-    // Ensure 2-link Header (Library & Bundle) without hamburger sidemenu and no Footer on /library
+    // Ensure Header has Library link & ₹799 button, zero sidemenu, zero Footer on /library
     await expect(
       page.getByRole("button", { name: "Open navigation menu" }),
     ).toHaveCount(0);
     await expect(page.locator("footer")).toHaveCount(0);
 
-    // Click first ebook card -> smooth BookDetailSheet opens
-    await page.locator("main article button").first().click();
-    const detailDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
-    await expect(detailDialog).toBeVisible();
-
-    // Switch to Hindi & click Buy Now -> opens 3-Bundle selector bottom sheet
-    await detailDialog.getByRole("button", { name: /Hindi/i }).click();
-    await detailDialog
-      .getByRole("button", { name: /Buy Now — Choose Bundle \(Hindi\)/i })
-      .click();
-
-    const bundlePicker = page.getByRole("dialog", {
-      name: /Choose a library bundle to buy/i,
-    });
-    await expect(bundlePicker).toBeVisible();
-    await bundlePicker
-      .getByRole("link", { name: /Complete 29-Book Library/i })
-      .click();
-
-    await expect(page).toHaveURL(/\/bundle\/complete-29-library\?lang=Hindi/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Complete 29-Book Library/i }),
-    ).toBeVisible();
-
-    // Ensure zero download URLs leak anywhere in Library DOM
-    await page.goto("/library", { waitUntil: "networkidle" });
-    const html = await page.content();
-    expect(html).not.toContain("drive.google.com");
-  });
-
-  test("verifies /bundle -> /bundle/[slug] banner, horizontal scroll row, fixed Buy Now bar -> checkout sheet -> 180 Pay sheet & /checkout/success lock", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/bundle", { waitUntil: "networkidle" });
-
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Choose Your Ebook Bundle" }),
-    ).toBeVisible();
-    await expect(page.getByText("35% OFF").first()).toBeVisible();
-    await expect(page.getByText("40% OFF").first()).toBeVisible();
-    await expect(page.getByText("55% OFF").first()).toBeVisible();
-    await expect(page.getByText("30% OFF").first()).toBeVisible();
-
-    await expect(page.locator("footer")).toHaveCount(0);
-
-    await page
-      .getByRole("link", { name: /Buy Complete 29/i })
-      .first()
-      .click();
-
-    await expect(page).toHaveURL(/\/bundle\/complete-29-library/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Complete 29-Book Library/i }),
-    ).toBeVisible();
-
-    // Horizontal Scrollable Book Row + BookDetailSheet -> Checkout Bottom Sheet
-    const scrollRegion = page.getByRole("region", {
-      name: /Scrollable row of 29 books/i,
-    });
-    await expect(scrollRegion).toBeVisible();
-
-    // Verify fixed sticky bottom Buy Now bar sits flush at viewport bottom (no bottom gap)
+    // Verify flush sticky bottom Buy All 33 — ₹799 bar sits at viewport bottom
     const stickyBar = page.getByRole("region", {
-      name: /Quick bundle purchase bar/i,
+      name: /Buy all 33 ebooks bar/i,
     });
     await expect(stickyBar).toBeVisible();
-    await expect(stickyBar.getByRole("button", { name: /Buy Now/i })).toBeVisible();
     const stickyBottomDelta = await page.evaluate(() => {
       const bar = document.querySelector("[data-sticky-buy-bar]");
       if (!bar) return 999;
@@ -100,24 +37,22 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     });
     expect(stickyBottomDelta).toBeLessThanOrEqual(2);
 
-    // Tap a book inside the horizontal row -> opens BookDetailSheet
-    await scrollRegion.getByRole("button").first().click();
-    const sheetDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
-    await expect(sheetDialog).toBeVisible();
-    await sheetDialog.getByRole("button", { name: /Hindi/i }).click();
-    await expect(
-      sheetDialog.getByText("Hindi Edition", { exact: true }),
-    ).toBeVisible();
+    // Tap first book card -> smooth BookDetailSheet opens
+    await page.locator("main article button").first().click();
+    const detailDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
+    await expect(detailDialog).toBeVisible();
 
-    // Click Buy Bundle inside BookDetailSheet -> opens Checkout Intake Bottom Sheet
-    await sheetDialog.getByRole("button", { name: /Buy Bundle \(Hindi\)/i }).click();
+    // Switch to Hindi & click Buy All 33 Ebooks — ₹799 -> DIRECTLY opens Checkout Form bottom sheet
+    await detailDialog.getByRole("button", { name: /Hindi/i }).click();
+    await detailDialog
+      .getByRole("button", { name: /Buy All 33 Ebooks — ₹799 \(Hindi\)/i })
+      .click();
 
     const checkoutDialog = page.getByRole("dialog", {
       name: /Enter details for 180 Pay checkout/i,
     });
     await expect(checkoutDialog).toBeVisible();
 
-    // Test Checkout Intake validation & mocked CRM safe submission -> opens 180 Pay Bottom Sheet
     await page.route("**/api/leads", async (route) => {
       await route.fulfill({
         status: 201,
@@ -134,21 +69,35 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await checkoutDialog.getByLabel(/Phone Number/i).fill("+91 98765 43210");
     await checkoutDialog.getByLabel(/Email Address/i).fill("priya@example.com");
     await checkoutDialog
-      .getByRole("button", { name: /Pay ₹1,499 with 180 Pay/i })
+      .getByRole("button", { name: /Pay ₹799 with 180 Pay/i })
       .click();
 
     const payModal = page.locator("#__180_core_modal_root__");
     await expect(payModal).toBeVisible({ timeout: 10_000 });
     const payFrameSrc = await payModal.locator("iframe").getAttribute("src");
     expect(payFrameSrc).toContain("pay.vaishora.com/checkout/");
-    expect(payFrameSrc).toContain("amount=1499");
+    expect(payFrameSrc).toContain("amount=799");
     expect(payFrameSrc).toContain("currency=INR");
     await payModal.getByRole("button", { name: "Close" }).click();
     await expect(payModal).toBeHidden();
 
-    // Direct API fails closed cleanly with 503
+    // Ensure zero download URLs leak anywhere in Library DOM
+    const html = await page.content();
+    expect(html).not.toContain("drive.google.com");
+
+    // /bundle routes must be removed (404)
+    const bundleRes = await page.goto("/bundle", { waitUntil: "networkidle" });
+    expect(bundleRes?.status()).toBe(404);
+  });
+
+  test("enforces strict /checkout/success payment gate (blocks unpaid visitors, unlocks Drive link only on verified PAID)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    // 1. Direct API fails closed cleanly with 503 while rights clearance is inactive
     const sessionRes = await page.request.post("/api/checkout/session", {
-      data: { tierId: "complete-29" },
+      data: { tierId: "complete-33" },
     });
     expect(sessionRes.status()).toBe(503);
 
@@ -159,20 +108,57 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     const deliveryBody = await deliveryRes.json();
     expect(deliveryBody.deliveryUrl).toBeUndefined();
 
-    // Navigate to /checkout/success with bundle + lang context and verify lock + noindex meta
+    // 2. Unpaid visitor hitting /checkout/success without session_id -> STRICTLY BLOCKED
+    await page.goto("/checkout/success", { waitUntil: "networkidle" });
+    await expect(page.getByText("Delivery Access Locked")).toBeVisible();
+    await expect(
+      page.getByText(/Paid 180 Pay verification required/i),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Download All 33 Ebooks/i }),
+    ).toHaveCount(0);
+    expect(await page.content()).not.toContain("drive.google.com");
+
+    // 3. Verified PAID session via /api/delivery -> displays Thank You & opens Google Drive Download link
+    await page.route("**/api/delivery**", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          verified: true,
+          deliveryUrl:
+            "https://drive.google.com/drive/folders/verified-qa-check",
+          approvedCount: 33,
+        }),
+      });
+    });
+
     await page.goto(
-      "/checkout/success?bundle=complete-29-library&lang=Hindi&session_id=sess_qa_check_1234",
+      "/checkout/success?session_id=sess_verified_e2e_1234&lang=Hindi",
       { waitUntil: "networkidle" },
     );
-    await expect(page.getByText(/Hindi Edition/i)).toBeVisible();
-    await expect(page.getByText("Delivery Access Locked")).toBeVisible();
+    await expect(
+      page.getByText(/Thank You • Payment Verified/i),
+    ).toBeVisible();
+    const downloadLink = page.getByRole("link", {
+      name: /Download All 33 Ebooks \(Open Google Drive\)/i,
+    });
+    await expect(downloadLink).toBeVisible();
+    await expect(downloadLink).toHaveAttribute(
+      "href",
+      "https://drive.google.com/drive/folders/verified-qa-check",
+    );
+
     const robotsMeta = await page
       .locator('meta[name="robots"]')
       .getAttribute("content");
     expect(robotsMeta).toContain("noindex");
     expect(robotsMeta).toContain("nofollow");
+  });
 
-    // Verify /contact invalid submission moves focus & announces accessible error
+  test("verifies contact form, rendered technical SEO tags, JSON-LD, sitemap.xml, robots.txt, OG image & 404", async ({
+    page,
+  }) => {
     await page.goto("/contact", { waitUntil: "networkidle" });
     await page
       .getByRole("button", {
@@ -182,13 +168,11 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await expect(page.getByLabel(/Full Name/i)).toBeFocused();
     await expect(page.getByRole("alert").first()).toContainText(/Please fix/i);
 
-    // Fill valid inquiry and verify Copy Message draft recovery when NEXT_PUBLIC_SUPPORT_EMAIL is unset
     await page.getByLabel(/Full Name/i).fill("Morgan Reader");
     await page.getByLabel(/Email Address/i).fill("morgan@example.com");
     await page
       .getByLabel(/Your Message/i)
-      .fill("Interested in knowing when clean EPUB launch titles are confirmed.");
-    // Uncheck CRM sync checkbox so QA test never mutates live owner 180 Traffic Director form submissions!
+      .fill("Interested in confirming all 33 Hindi + English ebook files.");
     await page.getByRole("checkbox").uncheck();
     await page
       .getByRole("button", { name: /Validate & Prepare Message/i })
@@ -196,21 +180,8 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await expect(
       page.getByRole("button", { name: /Copy Message to Clipboard/i }),
     ).toBeVisible();
-  });
 
-  test("verifies rendered technical SEO tags, JSON-LD, sitemap.xml, robots.txt, OG image & 404 recovery", async ({
-    page,
-  }) => {
-    for (const route of [
-      "/",
-      "/library",
-      "/bundle",
-      "/bundle/iconic-15-pack",
-      "/bundle/timeless-classics-pack",
-      "/about",
-      "/faq",
-      "/contact",
-    ]) {
+    for (const route of ["/", "/library", "/about", "/faq", "/contact"]) {
       await page.goto(route, { waitUntil: "networkidle" });
 
       const seo = await page.evaluate(() => {
@@ -262,11 +233,11 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
       expect(seo.jsonLdScripts.length).toBeGreaterThanOrEqual(1);
     }
 
-    // Check sitemap.xml, robots.txt, opengraph-image, icon.svg, and 404
     const sitemapRes = await page.request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("/library");
+    expect(sitemapXml).not.toContain("/bundle");
     expect(sitemapXml).not.toContain("/checkout");
     expect(sitemapXml).not.toContain("/api");
 
@@ -348,21 +319,16 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
         return {
           ttfbMs: nav ? Math.round(nav.responseStart - nav.requestStart) : 0,
           fcpMs: paint ? Math.round(paint.startTime) : 0,
-          lcpMs: obs?.lcp ?? 0,
-          cls: Number((obs?.cls ?? 0).toFixed(4)),
+          lcpMs: obs.lcp,
+          cls: Number(obs.cls.toFixed(4)),
         };
       });
 
+      expect(perf.cls).toBeLessThan(0.1);
+      expect(perf.lcpMs).toBeLessThan(4000);
       vitals[route] = perf;
     }
 
-    // Print deterministic JSON telemetry for Phase 5 QA_REPORT verification
     console.log("PLAYWRIGHT_WEB_VITALS:", JSON.stringify(vitals));
-
-    for (const route of ["/", "/library"] as const) {
-      const perf = vitals[route] as { cls: number; fcpMs: number };
-      expect(perf.cls, `CLS exceeded 0.1 on ${route}`).toBeLessThan(0.1);
-      expect(perf.fcpMs, `FCP exceeded 2500ms on ${route}`).toBeLessThan(2500);
-    }
   });
 });

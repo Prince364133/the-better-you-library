@@ -128,7 +128,7 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     expect(notesTextarea).toHaveAttribute("aria-describedby", "notes-error");
   });
 
-  it("renders SkipToContent, 2-link Header (Library & Bundle) without sidemenu, and HomeOnlyFooter", () => {
+  it("renders SkipToContent, Header (Library + ₹799 CTA) without sidemenu, and HomeOnlyFooter", () => {
     render(
       <div>
         <SkipToContent />
@@ -147,10 +147,13 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
 
     const primaryNav = screen.getByRole("navigation", { name: "Primary" });
     const navLinks = within(primaryNav).getAllByRole("link");
-    expect(navLinks).toHaveLength(2);
+    expect(navLinks).toHaveLength(1);
     expect(navLinks[0]).toHaveTextContent("Library");
-    expect(navLinks[1]).toHaveTextContent("Bundle");
     expect(navLinks[0]).toHaveAttribute("aria-current", "page");
+
+    expect(
+      screen.getByRole("button", { name: /₹799/i }),
+    ).toBeInTheDocument();
 
     expect(
       screen.queryByRole("button", { name: "Open navigation menu" }),

@@ -24,7 +24,7 @@ export function HomeInteractiveBookStrip({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {books.map((book) => {
           const coverSrc =
-            book.coverImageSrc ?? "/images/bundles/iconic-15-real.jpg";
+            book.coverImageSrc ?? "/images/hero-library-showcase.png";
           const coverAlt =
             book.coverImageAlt ?? `${book.title} by ${book.author} ebook cover`;
 

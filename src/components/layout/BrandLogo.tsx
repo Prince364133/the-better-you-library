@@ -15,7 +15,7 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
     <span
       translate="no"
       className={cn(
-        "inline-flex flex-col justify-center border-l-[3px] border-[var(--color-brand-primary)] pl-2.5 leading-none select-none sm:pl-3",
+        "inline-flex flex-col justify-center border-l-[3px] border-[var(--color-brand-primary)] pl-2 leading-none select-none sm:pl-3",
         className,
       )}
     >
@@ -23,7 +23,7 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
         className={cn(
           "font-serif font-bold tracking-[-0.025em] leading-[1.06] text-[var(--color-ink-primary)]",
           compact
-            ? "text-[1.12rem] sm:text-[1.28rem]"
+            ? "text-[0.98rem] sm:text-[1.28rem]"
             : "text-[1.24rem] sm:text-[1.42rem]",
         )}
       >
@@ -33,16 +33,16 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
         </span>
       </span>
 
-      <span className="mt-1 flex items-center gap-1.5 leading-none">
+      <span className="mt-1 flex items-center gap-1 leading-none sm:gap-1.5">
         <span
           aria-hidden="true"
-          className="h-[2px] w-3.5 rounded-full bg-[var(--color-brand-primary)]"
+          className="h-[2px] w-2.5 rounded-full bg-[var(--color-brand-primary)] sm:w-3.5"
         />
         <span
           aria-hidden="true"
-          className="h-[2px] w-1.5 rounded-full bg-[var(--color-accent-gold)]"
+          className="h-[2px] w-1 rounded-full bg-[var(--color-accent-gold)] sm:w-1.5"
         />
-        <span className="font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[var(--color-brand-primary)] sm:text-[10px]">
+        <span className="font-sans text-[8px] font-bold uppercase tracking-[0.14em] text-[var(--color-brand-primary)] sm:text-[10px] sm:tracking-[0.22em]">
           Ebook Library
         </span>
       </span>
