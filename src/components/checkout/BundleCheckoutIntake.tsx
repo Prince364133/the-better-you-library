@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Globe, Lock, MailCheck, ShoppingBag } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -156,6 +156,12 @@ export function BundleCheckoutIntake({
     checkoutNotice: string;
   } | null>(null);
 
+  // Pre-warm the official 180 Pay SDK immediately when the checkout form opens
+  // so clicking Pay launches the 180 Pay sheet with zero loading delay.
+  useEffect(() => {
+    void ensureOneEightySdkLauncher();
+  }, []);
+
   function updateField<K extends keyof CheckoutIntakeValues>(
     field: K,
     value: CheckoutIntakeValues[K],
@@ -194,34 +200,65 @@ export function BundleCheckoutIntake({
     }
 
     const { fullName, phone, email, preferredLanguage } = validation.normalized;
-    setIsSubmitting(true);
+    const successReturnUrl = `${window.location.origin}/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
 
-    // Log customer intent & selected bundle + language cleanly to 180 Traffic Director
-    let crmMessage = "Order intent recorded cleanly.";
-    try {
-      const leadRes = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName,
-          phone,
-          email,
-          subjectReason: "launch-updates",
-          message: `Complete library checkout request: ${bundle.name} (${bundle.bookCount} ebooks, ₹${bundle.priceInr}) in ${preferredLanguage} edition.`,
-          pageSource: "/library",
-        }),
+    // Fire CRM lead sync non-blocking with keepalive so checkout never waits on CRM latency.
+    const leadPromise = fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        fullName,
+        phone,
+        email,
+        subjectReason: "launch-updates",
+        message: `Complete library checkout request: ${bundle.name} (${bundle.bookCount} ebooks, ₹${bundle.priceInr}) in ${preferredLanguage} edition.`,
+        pageSource: "/library",
+      }),
+    })
+      .then(async (res) => {
+        const json = (await res.json().catch(() => ({}))) as {
+          message?: string;
+        };
+        return json.message ?? "Order intent recorded cleanly.";
+      })
+      .catch(() => "Support desk sync skipped due to network state.");
+
+    // Instant zero-delay launch when SDK is preloaded and live server sessions are disabled.
+    const preloadedLauncher = getOneEightyCheckoutLauncher();
+    if (!liveCheckoutEnabled && preloadedLauncher) {
+      onBeforeLaunchPayment?.();
+      const previewTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
+      void preloadedLauncher({
+        clientId: siteConfig.oneEightyClientId || undefined,
+        amount: bundle.priceInr,
+        currency: bundle.currency,
+        title: bundle.name,
+        description: `Complete 33-Ebook Library (${preferredLanguage} Edition)`,
+        customerName: fullName,
+        customerPhone: phone,
+        customerEmail: email,
+        returnUrl: successReturnUrl,
+        metadata: {
+          tierId: bundle.id,
+          bundleSlug: bundle.slug,
+          bookCount: bundle.bookCount,
+          preferredLanguage,
+        },
+        uxMode: "bottom_sheet",
+        environment: "production",
+        onSuccess: (res) => {
+          const verifiedSessionId = res?.sessionId ?? "";
+          const target = verifiedSessionId
+            ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
+            : previewTarget;
+          router.push(target);
+        },
       });
-      const leadJson = (await leadRes.json().catch(() => ({}))) as {
-        message?: string;
-      };
-      if (leadJson.message) {
-        crmMessage = leadJson.message;
-      }
-    } catch {
-      crmMessage = "Support desk sync skipped due to network state.";
+      return;
     }
 
-    const successReturnUrl = `${window.location.origin}/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}`;
+    setIsSubmitting(true);
 
     try {
       const sessionRes = await fetch("/api/checkout/session", {
@@ -243,10 +280,11 @@ export function BundleCheckoutIntake({
         error?: string;
       };
 
-      const launchBottomSheet = await ensureOneEightySdkLauncher();
+      const launchBottomSheet =
+        getOneEightyCheckoutLauncher() ?? (await ensureOneEightySdkLauncher());
 
       if (sessionRes.ok && sessionJson.sessionId) {
-        const relativeSuccessTarget = `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionJson.sessionId)}`;
+        const relativeSuccessTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionJson.sessionId)}`;
         if (launchBottomSheet) {
           onBeforeLaunchPayment?.();
           void launchBottomSheet({
@@ -271,7 +309,7 @@ export function BundleCheckoutIntake({
               const verifiedSessionId =
                 res?.sessionId ?? sessionJson.sessionId ?? "";
               const target = verifiedSessionId
-                ? `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
+                ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
                 : relativeSuccessTarget;
               router.push(target);
             },
@@ -282,6 +320,39 @@ export function BundleCheckoutIntake({
         return;
       }
 
+      if (launchBottomSheet) {
+        onBeforeLaunchPayment?.();
+        const previewTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
+        void launchBottomSheet({
+          clientId: siteConfig.oneEightyClientId || undefined,
+          amount: bundle.priceInr,
+          currency: bundle.currency,
+          title: bundle.name,
+          description: `Complete 33-Ebook Library (${preferredLanguage} Edition)`,
+          customerName: fullName,
+          customerPhone: phone,
+          customerEmail: email,
+          returnUrl: successReturnUrl,
+          metadata: {
+            tierId: bundle.id,
+            bundleSlug: bundle.slug,
+            bookCount: bundle.bookCount,
+            preferredLanguage,
+          },
+          uxMode: "bottom_sheet",
+          environment: "production",
+          onSuccess: (res) => {
+            const verifiedSessionId = res?.sessionId ?? "";
+            const target = verifiedSessionId
+              ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
+              : previewTarget;
+            router.push(target);
+          },
+        });
+        return;
+      }
+
+      const crmMessage = await leadPromise;
       setPrelaunchSubmission({
         name: fullName,
         email,
@@ -292,36 +363,6 @@ export function BundleCheckoutIntake({
           sessionJson.error ??
           "Payment remains in sandbox preview until catalog clearance & delivery destination lock.",
       });
-
-      // Launch the official 180 Pay bottom sheet in explicit Sandbox Preview mode
-      // so shoppers/testers see the real bottom-sheet payment UI without live charging.
-      if (launchBottomSheet) {
-        onBeforeLaunchPayment?.();
-        const previewTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
-        void launchBottomSheet({
-          clientId: siteConfig.oneEightyClientId || undefined,
-          amount: bundle.priceInr,
-          currency: bundle.currency,
-          title: bundle.name,
-          description: `Sandbox checkout preview — pre-launch clearance pending (${preferredLanguage} Edition)`,
-          customerName: fullName,
-          customerPhone: phone,
-          customerEmail: email,
-          returnUrl: successReturnUrl,
-          metadata: {
-            tierId: bundle.id,
-            bundleSlug: bundle.slug,
-            bookCount: bundle.bookCount,
-            preferredLanguage,
-            mode: "sandbox_preview",
-          },
-          uxMode: "bottom_sheet",
-          environment: "production",
-          onSuccess: () => {
-            router.push(previewTarget);
-          },
-        });
-      }
     } catch {
       setFormErrorBanner("Unable to reach the payment verification endpoint.");
     } finally {

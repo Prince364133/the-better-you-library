@@ -102,7 +102,7 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     expect(sessionRes.status()).toBe(503);
 
     const deliveryRes = await page.request.get(
-      "/api/delivery?session_id=sess_qa_check_1234",
+      "/api/delivery?session_id=sess_sandbox_YqPelHJk~QP59ZOf",
     );
     expect(deliveryRes.status()).toBe(503);
     const deliveryBody = await deliveryRes.json();
@@ -183,6 +183,9 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
 
     for (const route of ["/", "/library", "/about", "/faq", "/contact"]) {
       await page.goto(route, { waitUntil: "networkidle" });
+      await expect(
+        page.getByRole("region", { name: /Buy all 33 ebooks bar/i }),
+      ).toBeVisible();
 
       const seo = await page.evaluate(() => {
         const title = document.title;

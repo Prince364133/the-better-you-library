@@ -10,6 +10,7 @@ import {
   FaqAndFinalCtaSections,
   HiddenShelfShowcaseSection,
   IconicShowcaseSection,
+  ReadingPsychologySection,
   SixThemesSection,
 } from "@/components/sections/HomeShowcaseSections";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -18,7 +19,7 @@ import { buildPageMetadata, buildWebSiteSchema } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: `${siteConfig.brandName} — All 33 Curated Personal-Growth Ebooks`,
   description:
-    "Explore all 33 curated self-help, deep psychology, and classic mindset ebooks in English & Hindi PDF + EPUB editions for ₹799.",
+    "Start 2027 with 33 curated self-help, deep psychology, and classic mindset ebooks in English & Hindi PDF + EPUB editions for ₹799.",
   path: "/",
   absoluteTitle: true,
 });
@@ -34,11 +35,16 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(circle_at_center,rgba(253,226,184,0.16)_0%,transparent_70%)]"
         />
-        <Container className="relative flex flex-col items-center gap-5 text-center sm:gap-6">
+        <Container className="relative flex flex-col items-center gap-4 text-center sm:gap-5">
           <h1 className="max-w-[20ch] font-serif text-[length:var(--text-display)] font-semibold leading-[var(--leading-display)] tracking-tight text-white">
             A better life begins with{" "}
             <span className="italic text-[#FDE2B8]">a better read.</span>
           </h1>
+
+          <p className="max-w-[46ch] text-sm font-medium leading-relaxed text-[#FDE2B8]/95 sm:text-base">
+            Start your 2027 year with focused ebook reading — build better
+            habits, sharper mindset, and lasting clarity with all 33 ebooks.
+          </p>
 
           <div className="w-full max-w-[540px]">
             <HeroDeviceShowcase />
@@ -50,25 +56,28 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 2. Collection 01: All 15 Iconic Self-Help Ebooks */}
+      {/* 2. Psychological Reading Motivation Section */}
+      <ReadingPsychologySection />
+
+      {/* 3. Collection 01: All 15 Iconic Self-Help Ebooks */}
       <IconicShowcaseSection />
 
-      {/* 3. Collection 02: All 14 Hidden Shelf Ebooks */}
+      {/* 4. Collection 02: All 14 Hidden Shelf Ebooks */}
       <HiddenShelfShowcaseSection />
 
-      {/* 4. Classic Mind & Wealth Editions (4 Ebooks) */}
+      {/* 5. Classic Mind & Wealth Editions (4 Ebooks) */}
       <ClassicWisdomShowcaseSection />
 
-      {/* 5. Six Thematic Pillars */}
+      {/* 6. Six Thematic Pillars */}
       <SixThemesSection />
 
-      {/* 6. How Digital Ebook Delivery & Reading Works */}
+      {/* 7. How Digital Ebook Delivery & Reading Works */}
       <DeliveryWorkflowSection />
 
-      {/* 7. Comparison Table: Curated vs Mega-Bundles */}
+      {/* 8. Comparison Table: Curated vs Mega-Bundles */}
       <ComparisonSection />
 
-      {/* 8. Practical FAQ Preview + Final CTA */}
+      {/* 9. Practical FAQ Preview + Final CTA */}
       <FaqAndFinalCtaSections />
     </>
   );

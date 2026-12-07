@@ -2,9 +2,11 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { LibraryExplorer } from "@/components/library/LibraryExplorer";
+import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/library",
 }));
 
 beforeAll(() => {
@@ -18,7 +20,11 @@ beforeAll(() => {
 
 describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checkout flow", () => {
   it("renders all 33 ebook cards with covers and bottom ₹799 bar", () => {
-    const { container } = render(<LibraryExplorer />);
+    const { container } = render(
+      <DirectCheckoutProvider>
+        <LibraryExplorer />
+      </DirectCheckoutProvider>,
+    );
 
     const grid = container.querySelector(".grid-cols-2");
     expect(grid).toBeInTheDocument();
@@ -31,7 +37,11 @@ describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checko
 
   it("opens BookDetailSheet on click, switches language, and directly opens Order Details ₹799 Checkout Form", async () => {
     const user = userEvent.setup();
-    render(<LibraryExplorer />);
+    render(
+      <DirectCheckoutProvider>
+        <LibraryExplorer />
+      </DirectCheckoutProvider>,
+    );
 
     await user.click(
       screen.getByRole("button", { name: /Atomic Habits/i }),

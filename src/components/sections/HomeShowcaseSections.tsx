@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CheckCircle2, Globe, Laptop, XCircle } from "lucide-react";
 import { libraryCatalog } from "@/data/books";
 import { faqEntries } from "@/data/faqs";
@@ -10,6 +11,94 @@ import { Accordion } from "@/components/ui/Accordion";
 import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvider";
 import { CurriculumMatrixVisual } from "@/components/visuals/CurriculumMatrixVisual";
 import { HomeInteractiveBookStrip } from "./HomeInteractiveBookStrip";
+
+export function ReadingPsychologySection() {
+  const cards = [
+    {
+      imageSrc: "/images/motivation/one-percent-better.jpg",
+      imageAlt: "1 percent better every single day compounding habits manifesto",
+      tag: "Daily Compounding",
+      title: "1% Better Every Day in 2027",
+      copy: "Twenty focused minutes of reading each morning compounds over 365 days into lasting habit and career momentum.",
+    },
+    {
+      imageSrc: "/images/motivation/effort-over-luck.jpg",
+      imageAlt: "Success is not luck, it is hard effort sprinter mindset",
+      tag: "Deliberate Discipline",
+      title: "Replace Scrolling With Systems",
+      copy: "Move from passive social feeds to battle-tested focus, negotiation, and self-command frameworks.",
+    },
+    {
+      imageSrc: "/images/motivation/growth-habits-pillars.jpg",
+      imageAlt: "Six sticky notes reading Growth Mindset, Goal Setting, Positive Thinking, Personal Development, Good Habits, and Self Discipline",
+      tag: "Structured 6 Pillars",
+      title: "Mindset, Money & Calm Combined",
+      copy: "Cover all 6 life domains cleanly—no random 1,000-file clutter, only 33 deliberate reads.",
+    },
+    {
+      imageSrc: "/images/motivation/enjoy-the-climb.jpg",
+      imageAlt: "Success is not just about reaching the top, but about enjoying the climb",
+      tag: "Built to Finish",
+      title: "Enjoy Every Page Offline",
+      copy: "Own all 33 ebooks once in English & Hindi (PDF + EPUB) and read calmly on phone, Kindle, or tablet.",
+    },
+  ] as const;
+
+  return (
+    <SectionWrapper surface="subtle">
+      <Container className="space-y-8">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[64ch] space-y-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+              2027 Reading Mindset
+            </p>
+            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+              One quiet reading habit can reshape your entire year
+            </h2>
+            <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              Small daily mindset shifts beat fleeting inspiration—build your
+              personal 2027 reading library for less than the price of two paperbacks.
+            </p>
+          </div>
+
+          <BuyAllCheckoutButton size="md">
+            Start 2027 With All 33 Ebooks — ₹799
+          </BuyAllCheckoutButton>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card) => (
+            <div
+              key={card.title}
+              className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] shadow-[var(--shadow-card)]"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-bg-subtle)]">
+                <Image
+                  src={card.imageSrc}
+                  alt={card.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex-1 space-y-1.5 p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+                  {card.tag}
+                </p>
+                <h3 className="font-serif text-base font-semibold leading-snug text-[var(--color-ink-primary)] sm:text-lg">
+                  {card.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-sm">
+                  {card.copy}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </SectionWrapper>
+  );
+}
 
 export function IconicShowcaseSection() {
   const iconicBooks = libraryCatalog.filter(

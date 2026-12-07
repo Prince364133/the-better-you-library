@@ -223,7 +223,7 @@ export async function verifySessionAndResolveDelivery(
   | { verified: false; status: number; reason: string }
 > {
   const cleanSessionId = sessionId.trim();
-  if (!cleanSessionId || !/^[a-zA-Z0-9_-]{6,128}$/.test(cleanSessionId)) {
+  if (!cleanSessionId || !/^[a-zA-Z0-9_~.-]{6,160}$/.test(cleanSessionId)) {
     return {
       verified: false,
       status: 400,

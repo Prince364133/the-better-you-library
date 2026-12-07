@@ -183,7 +183,7 @@ describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () =>
       expect(sessionRes.status).toBe(503);
     }
 
-    const deliveryRes = await verifySessionAndResolveDelivery("sess_valid_format_123", {
+    const deliveryRes = await verifySessionAndResolveDelivery("sess_sandbox_YqPelHJk~QP59ZOf", {
       readiness: {
         checkoutFlagEnabled: true,
         hasPaymentCredentials: true,
@@ -192,7 +192,7 @@ describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () =>
       deliveryUrlOverride: "https://drive.google.com/drive/folders/test",
     });
 
-    // Zero approved titles in libraryCatalog -> must NEVER reveal Drive URL!
+    // Validates tilde session format (never 400) while strictly blocking unapproved rights (503)
     expect(deliveryRes.verified).toBe(false);
     if (!deliveryRes.verified) {
       expect(deliveryRes.status).toBe(503);

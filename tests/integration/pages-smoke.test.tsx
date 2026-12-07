@@ -10,11 +10,13 @@ import HomePage from "@/app/page";
 import LibraryPage from "@/app/library/page";
 import TermsPage from "@/app/terms/page";
 import { BundleCheckoutIntake } from "@/components/checkout/BundleCheckoutIntake";
+import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
 import { completeLibraryOffer } from "@/data/packages";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/library",
 }));
 
 beforeAll(() => {
@@ -27,13 +29,21 @@ beforeAll(() => {
 });
 
 describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & strict payment gate", () => {
-  it("renders HomePage with single h1, ₹799 single offer, all 33 ebooks across collections, and zero Drive URLs", () => {
-    const { container } = render(<HomePage />);
+  it("renders HomePage with single h1, 2027 psychology visuals, ₹799 single offer, all 33 ebooks, and zero Drive URLs", () => {
+    const { container } = render(
+      <DirectCheckoutProvider>
+        <HomePage />
+      </DirectCheckoutProvider>,
+    );
 
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
     expect(h1s[0]).toHaveTextContent(/A better life begins with a better read/i);
 
+    expect(screen.getByText(/Start your 2027 year/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /1% Better Every Day in 2027/i }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The Iconic 15" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The Hidden Shelf" })).toBeInTheDocument();
     expect(
@@ -44,8 +54,12 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     expect(container.innerHTML).not.toContain("drive.google.com");
   });
 
-  it("renders LibraryPage cleanly with all 33 ebooks, ₹799 bar, and zero Drive URLs", () => {
-    const { container } = render(<LibraryPage />);
+  it("renders LibraryPage cleanly with all 33 ebooks, universal ₹799 bar, and zero Drive URLs", () => {
+    const { container } = render(
+      <DirectCheckoutProvider>
+        <LibraryPage />
+      </DirectCheckoutProvider>,
+    );
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(33);

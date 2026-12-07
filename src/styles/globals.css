@@ -160,6 +160,10 @@
 
 /* Animations and sheets cleanly scoped below */
 
+body:has([data-sticky-buy-bar]) {
+  padding-bottom: 5rem;
+}
+
 /* ==========================================================================
    Motion & Forced Colors Accessibility
    ========================================================================== */

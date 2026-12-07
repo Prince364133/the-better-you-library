@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { ShoppingBag, X } from "lucide-react";
 import { completeLibraryOffer } from "@/data/packages";
 import { siteConfig } from "@/config/site";
@@ -27,10 +28,12 @@ export function useDirectCheckoutOptional(): DirectCheckoutContextValue | null {
 }
 
 /**
- * Provides one clean top-layer Checkout Bottom Sheet for the single All-33 Ebooks (₹799) offer.
- * Any button across Hero, Header, Library, BookDetailSheet, or Thank You access gate opens this form directly.
+ * Provides:
+ * 1. Top-layer Checkout Bottom Sheet for the single All-33 Ebooks (₹799) pass.
+ * 2. Universal fixed bottom sticky bar on all browsing routes ("All 33 Ebooks • English & Hindi • PDF + EPUB | ₹799").
  */
 export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [preferredLanguage, setPreferredLanguage] =
@@ -56,9 +59,46 @@ export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
     setIsOpen(true);
   }
 
+  const showUniversalBar = !pathname.startsWith("/checkout");
+
   return (
     <DirectCheckoutContext.Provider value={{ openCheckout }}>
       {children}
+
+      {showUniversalBar ? (
+        <div
+          role="region"
+          data-sticky-buy-bar
+          aria-label="Buy all 33 ebooks bar"
+          className="fixed inset-x-0 bottom-0 z-30 m-0 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-card)]/95 px-3 py-2.5 shadow-[0_-8px_24px_rgba(27,22,24,0.12)] backdrop-blur-md sm:px-5 sm:py-3"
+        >
+          <div className="mx-auto flex max-w-[var(--container-max)] items-center justify-between gap-2 sm:gap-4">
+            <div className="min-w-0">
+              <p className="truncate text-[11px] font-semibold text-[var(--color-ink-secondary)] sm:text-xs">
+                <span className="sm:hidden">
+                  All 33 Ebooks • EN &amp; हिंदी • PDF + EPUB
+                </span>
+                <span className="hidden sm:inline">
+                  All 33 Ebooks • English &amp; Hindi • PDF + EPUB
+                </span>
+              </p>
+              <p className="font-serif text-lg font-bold leading-tight text-[var(--color-brand-primary)] sm:text-2xl">
+                ₹799
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => openCheckout(preferredLanguage)}
+              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:min-h-[46px] sm:gap-2 sm:px-5 sm:text-sm"
+            >
+              <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <span className="sm:hidden">Buy Now — ₹799</span>
+              <span className="hidden sm:inline">Buy All 33 — ₹799</span>
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       <dialog
         ref={dialogRef}
