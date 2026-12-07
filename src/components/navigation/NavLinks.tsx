@@ -21,7 +21,7 @@ export function NavLinks({
       className={cn(
         "flex",
         orientation === "horizontal"
-          ? "flex-row flex-wrap items-center gap-1 lg:gap-2"
+          ? "flex-row items-center gap-1 sm:gap-2"
           : "flex-col gap-1",
       )}
     >

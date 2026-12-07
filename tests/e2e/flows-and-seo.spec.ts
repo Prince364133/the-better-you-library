@@ -19,8 +19,14 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     });
     expect(twoColCheck).toBe(true);
 
+    // Ensure 2-link Header (Library & Bundle) without hamburger sidemenu and no Footer on /library
+    await expect(
+      page.getByRole("button", { name: "Open navigation menu" }),
+    ).toHaveCount(0);
+    await expect(page.locator("footer")).toHaveCount(0);
+
     // Click first book card -> smooth BookDetailSheet opens
-    await page.getByRole("button", { name: /View Details/i }).first().click();
+    await page.getByRole("button", { name: /Details/i }).first().click();
     const detailDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
     await expect(detailDialog).toBeVisible();
 
@@ -62,8 +68,11 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     await expect(page.getByText("40% OFF").first()).toBeVisible();
     await expect(page.getByText("55% OFF").first()).toBeVisible();
 
+    await expect(page.locator("footer")).toHaveCount(0);
+
     await page
-      .getByRole("link", { name: /Inspect 29 Books & Buy \(₹1,499\)/i })
+      .getByRole("link", { name: /Buy Complete 29-Book Library/i })
+      .first()
       .click();
 
     await expect(page).toHaveURL(/\/bundle\/complete-29-library/);
@@ -77,12 +86,18 @@ test.describe("Interactive user flows, technical SEO, Web Vitals & security boun
     });
     await expect(scrollRegion).toBeVisible();
 
-    // Verify fixed sticky bottom Buy Now bar is visible at viewport bottom
+    // Verify fixed sticky bottom Buy Now bar sits flush at viewport bottom (no bottom gap)
     const stickyBar = page.getByRole("region", {
       name: /Quick bundle purchase bar/i,
     });
     await expect(stickyBar).toBeVisible();
     await expect(stickyBar.getByRole("button", { name: /Buy Now/i })).toBeVisible();
+    const stickyBottomDelta = await page.evaluate(() => {
+      const bar = document.querySelector("[data-sticky-buy-bar]");
+      if (!bar) return 999;
+      return Math.abs(window.innerHeight - bar.getBoundingClientRect().bottom);
+    });
+    expect(stickyBottomDelta).toBeLessThanOrEqual(2);
 
     // Tap a book inside the horizontal row -> opens BookDetailSheet
     await scrollRegion.getByRole("button").first().click();

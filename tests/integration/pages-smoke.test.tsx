@@ -53,13 +53,15 @@ describe("App Router pages single-h1, 3-bundle INR showcase, honesty & checkout 
     expect(screen.getByText("40% OFF")).toBeInTheDocument();
     expect(screen.getByText("55% OFF")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Inspect 15 Books & Buy \(₹499\)/i }),
+      screen.getByRole("link", { name: /Buy The Iconic 15 \(Top Self-Help\)/i }),
     ).toHaveAttribute("href", "/bundle/iconic-15-pack");
     expect(
-      screen.getByRole("link", { name: /Inspect 14 Books & Buy \(₹999\)/i }),
+      screen.getByRole("link", {
+        name: /Buy The Hidden Shelf \(Deep Psychology\)/i,
+      }),
     ).toHaveAttribute("href", "/bundle/hidden-shelf-pack");
     expect(
-      screen.getByRole("link", { name: /Inspect 29 Books & Buy \(₹1,499\)/i }),
+      screen.getByRole("link", { name: /Buy Complete 29-Book Library/i }),
     ).toHaveAttribute("href", "/bundle/complete-29-library");
     expect(container.innerHTML).not.toContain("drive.google.com");
 

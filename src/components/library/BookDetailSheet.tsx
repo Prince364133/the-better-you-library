@@ -7,7 +7,6 @@ import { ArrowRight, BookOpen, Globe, Layers, ShoppingBag, X } from "lucide-reac
 import { getCategoryById } from "@/data/categories";
 import { offerTiers } from "@/data/packages";
 import { Badge } from "@/components/ui/Badge";
-import { CuratedBookSpecimen } from "@/components/visuals/CuratedBookSpecimen";
 import { RightsBadge } from "./RightsBadge";
 import type { BookLanguage, BookRecord } from "@/types/library";
 
@@ -115,17 +114,18 @@ export function BookDetailSheet({
             {/* Scrollable Body */}
             <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain p-5 sm:p-6">
               <div className="grid gap-5 sm:grid-cols-12 sm:items-start">
-                <div className="sm:col-span-5">
-                  <CuratedBookSpecimen
-                    order={book.order}
-                    title={book.title}
-                    author={book.author}
-                    collection={book.collection}
-                    categoryLabel={category?.shortName ?? book.categoryId}
-                    year={book.publicationYear}
-                    coverImageSrc={book.coverImageSrc}
-                    coverImageAlt={book.coverImageAlt}
-                    compact
+                <div className="flex items-center justify-center sm:col-span-5">
+                  <Image
+                    src={
+                      book.coverImageSrc ?? "/images/bundles/iconic-15-real.jpg"
+                    }
+                    alt={
+                      book.coverImageAlt ??
+                      `${book.title} by ${book.author} book cover`
+                    }
+                    width={420}
+                    height={620}
+                    className="h-[260px] w-full rounded-[var(--radius-md)] object-contain drop-shadow-[0_14px_24px_rgba(27,22,24,0.24)] sm:h-[320px]"
                   />
                 </div>
 

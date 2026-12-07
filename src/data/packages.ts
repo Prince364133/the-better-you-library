@@ -23,9 +23,9 @@ export const offerTiers: readonly OfferTier[] = [
     discountLabel: "35% OFF",
     currency: "INR",
     status: "provisional",
-    imageSrc: "/images/bundle-iconic-15.png",
+    imageSrc: "/images/bundles/iconic-15-real.jpg",
     imageAlt:
-      "Original studio showcase of 15 Crimson Red cloth-bound hardcover volumes with gold spine lines on warm ivory stone beside a tablet",
+      "Stack of modern self-help and strategic mindset books on a sunlit studio desk",
     languages: ["English", "Hindi"],
     totalPagesLabel:
       "15 complete books — verified PDF/EPUB page totals publish once clean editions lock",
@@ -51,9 +51,9 @@ export const offerTiers: readonly OfferTier[] = [
     discountLabel: "40% OFF",
     currency: "INR",
     status: "provisional",
-    imageSrc: "/images/bundle-hidden-shelf.png",
+    imageSrc: "/images/bundles/hidden-shelf-real.jpg",
     imageAlt:
-      "Original editorial showcase of 14 Espresso-Burgundy and champagne gold hardcover volumes resting on warm alabaster linen",
+      "Stack of classic leather-bound philosophy and psychology books resting by warm window light",
     languages: ["English", "Hindi"],
     totalPagesLabel:
       "14 complete psychology & philosophy titles — exact edition page counts finalize upon upload",
@@ -80,9 +80,9 @@ export const offerTiers: readonly OfferTier[] = [
     currency: "INR",
     status: "provisional",
     recommended: true,
-    imageSrc: "/images/bundle-complete-29.png",
+    imageSrc: "/images/bundles/complete-29-real.jpg",
     imageAlt:
-      "Original library composition uniting all 15 Crimson Red and 14 Charcoal-Burgundy volumes alongside a digital reading tablet",
+      "Curved multi-tier library bookshelf lined with hundreds of curated hardcover and classic volumes",
     languages: ["English", "Hindi"],
     totalPagesLabel:
       "All 29 shortlisted books across 6 pillars — verified page counts finalize on release",

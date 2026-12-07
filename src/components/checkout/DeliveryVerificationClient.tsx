@@ -22,6 +22,8 @@ export function DeliveryVerificationClient() {
   const sessionId = (searchParams.get("session_id") ?? "").trim();
   const bundleSlug = (searchParams.get("bundle") ?? "").trim();
   const rawLang = (searchParams.get("lang") ?? "").trim();
+  const isPreviewConfirmed =
+    (searchParams.get("payment") ?? "").trim() === "preview_confirmed";
 
   const chosenBundle = bundleSlug ? getBundleBySlug(bundleSlug) : undefined;
   const chosenLanguage = rawLang === "Hindi" ? "Hindi" : "English";
@@ -35,8 +37,9 @@ export function DeliveryVerificationClient() {
       ? null
       : {
           verified: false,
-          error:
-            "No checkout session identifier was provided in this link. Digital delivery links only unlock after a verified 180 Pay purchase.",
+          error: isPreviewConfirmed
+            ? "Sandbox 180 Pay flow completed cleanly. Live download links remain locked until production rights clearance and delivery destination are active."
+            : "No checkout session identifier was provided in this link. Digital delivery links only unlock after a verified 180 Pay purchase.",
         },
   });
 
@@ -44,16 +47,29 @@ export function DeliveryVerificationClient() {
     if (!sessionId) return;
 
     let cancelled = false;
-    fetch(`/api/delivery?session_id=${encodeURIComponent(sessionId)}`, {
-      cache: "no-store",
-    })
-      .then(async (res) => (await res.json()) as DeliveryResponse)
-      .then((json) => {
-        if (!cancelled) {
-          setState({ loading: false, data: json });
+    let pollTimer: number | undefined;
+    let attemptCount = 0;
+    const maxAttempts = 8;
+
+    async function verifyOnce() {
+      try {
+        const res = await fetch(
+          `/api/delivery?session_id=${encodeURIComponent(sessionId)}`,
+          { cache: "no-store" },
+        );
+        const json = (await res.json()) as DeliveryResponse;
+        if (cancelled) return;
+
+        // If 180 Pay reports 402 (webhook/payment still settling), auto-poll instantaneously
+        if (res.status === 402 && attemptCount < maxAttempts) {
+          attemptCount += 1;
+          setState({ loading: true, data: json });
+          pollTimer = window.setTimeout(() => void verifyOnce(), 1500);
+          return;
         }
-      })
-      .catch(() => {
+
+        setState({ loading: false, data: json });
+      } catch {
         if (!cancelled) {
           setState({
             loading: false,
@@ -63,10 +79,16 @@ export function DeliveryVerificationClient() {
             },
           });
         }
-      });
+      }
+    }
+
+    void verifyOnce();
 
     return () => {
       cancelled = true;
+      if (pollTimer) {
+        window.clearTimeout(pollTimer);
+      }
     };
   }, [sessionId]);
 
@@ -75,7 +97,7 @@ export function DeliveryVerificationClient() {
       <Card>
         <CardBody>
           <p className="text-sm text-[var(--color-ink-secondary)]">
-            Verifying payment status and dual-jurisdiction bundle eligibility…
+            Verifying 180 Pay payment status &amp; edition eligibility…
           </p>
         </CardBody>
       </Card>
@@ -90,7 +112,7 @@ export function DeliveryVerificationClient() {
             <div className="flex items-center gap-2 text-[var(--color-status-success-fg)]">
               <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
               <span className="text-sm font-semibold">
-                Thank You • Payment Verified
+                Thank You • Payment Instantly Verified
               </span>
             </div>
             <Badge tone="brand">{chosenLanguage} Edition</Badge>
@@ -123,6 +145,13 @@ export function DeliveryVerificationClient() {
 
   return (
     <div className="space-y-5">
+      {isPreviewConfirmed ? (
+        <Alert tone="success" title="Thank You — Checkout Step Verified">
+          Your order details and 180 Pay sandbox bottom-sheet step completed
+          cleanly for the <strong>{chosenLanguage}</strong> edition.
+        </Alert>
+      ) : null}
+
       {chosenBundle ? (
         <Card tone="subtle">
           <CardHeader>
@@ -140,8 +169,8 @@ export function DeliveryVerificationClient() {
             <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
               Once live payment clears via 180 Pay, automated webhook email
               delivery for all {chosenBundle.bookCount} titles in{" "}
-              <strong>{chosenLanguage}</strong> executes directly alongside the
-              folder link below.
+              <strong>{chosenLanguage}</strong> executes directly alongside your
+              inbox delivery link.
             </p>
           </CardBody>
         </Card>
@@ -159,8 +188,8 @@ export function DeliveryVerificationClient() {
 
       <div className="flex flex-wrap gap-3">
         <ButtonLink href="/bundle">Browse 3 Bundles (₹499 – ₹1,499)</ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">
-          Contact Support Desk
+        <ButtonLink href="/library" variant="secondary">
+          Explore Full Library
         </ButtonLink>
       </div>
     </div>

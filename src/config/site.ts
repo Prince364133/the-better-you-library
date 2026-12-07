@@ -57,10 +57,7 @@ export const siteConfig = {
 
   primaryNav: [
     { label: "Library", href: "/library" },
-    { label: "Bundle & Formats", href: "/bundle" },
-    { label: "About", href: "/about" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Contact", href: "/contact" },
+    { label: "Bundle", href: "/bundle" },
   ] satisfies readonly NavItem[],
 
   headerCta: {

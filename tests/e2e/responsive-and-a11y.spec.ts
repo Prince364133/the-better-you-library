@@ -58,6 +58,9 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
             await new Promise((resolve) => setTimeout(resolve, 60));
           }
           window.scrollTo({ top: 0, behavior: "instant" });
+          for (const scroller of Array.from(document.querySelectorAll('[role="region"]'))) {
+            (scroller as HTMLElement).scrollLeft = 0;
+          }
 
           const doc = document.documentElement;
           const bodyRect = document.body.getBoundingClientRect();
@@ -150,7 +153,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     }
   });
 
-  test("supports keyboard-only navigation, SkipToContent, and accessible mobile <dialog> drawer", async ({
+  test("supports keyboard-only navigation, SkipToContent, and visible 2-link Header + Home footer behavior", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
@@ -166,14 +169,18 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     const mainEl = page.locator("#main-content");
     await expect(mainEl).toBeFocused();
 
-    // Open mobile <dialog> drawer & close cleanly with Escape
-    const openMenuBtn = page.getByRole("button", { name: "Open navigation menu" });
-    await openMenuBtn.click();
+    // Header has ONLY Library & Bundle inline links and zero hamburger sidemenu; Footer shows on Home
+    const primaryNav = page.getByRole("navigation", { name: "Primary" });
+    await expect(primaryNav.getByRole("link")).toHaveCount(2);
+    await expect(primaryNav.getByRole("link", { name: "Library" })).toBeVisible();
+    await expect(primaryNav.getByRole("link", { name: "Bundle" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Open navigation menu" }),
+    ).toHaveCount(0);
+    await expect(page.locator("footer")).toHaveCount(1);
 
-    const drawer = page.getByRole("dialog", { name: "Mobile navigation" });
-    await expect(drawer).toBeVisible();
-
-    await page.keyboard.press("Escape");
-    await expect(drawer).not.toBeVisible();
+    // Controllable bundle carousel buttons work on Home
+    await expect(page.getByRole("button", { name: "Scroll bundles right" })).toBeVisible();
+    await page.getByRole("button", { name: "Scroll bundles right" }).click();
   });
 });

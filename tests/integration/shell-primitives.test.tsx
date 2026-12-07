@@ -1,8 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { Accordion } from "@/components/ui/Accordion";
 import { Alert } from "@/components/ui/Alert";
@@ -128,9 +128,7 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     expect(notesTextarea).toHaveAttribute("aria-describedby", "notes-error");
   });
 
-  it("renders SkipToContent, Header active nav state, MobileDrawer dialog toggle, and Footer", async () => {
-    const user = userEvent.setup();
-
+  it("renders SkipToContent, 2-link Header (Library & Bundle) without sidemenu, and HomeOnlyFooter", () => {
     render(
       <div>
         <SkipToContent />
@@ -138,7 +136,9 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
         <main id="main-content" tabIndex={-1}>
           Content area
         </main>
-        <Footer />
+        <HomeOnlyFooter>
+          <Footer />
+        </HomeOnlyFooter>
       </div>,
     );
 
@@ -146,25 +146,24 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     expect(skipLink).toHaveAttribute("href", "#main-content");
 
     const primaryNav = screen.getByRole("navigation", { name: "Primary" });
-    const activeLink = within(primaryNav).getByRole("link", { name: "Library" });
-    expect(activeLink).toHaveAttribute("aria-current", "page");
+    const navLinks = within(primaryNav).getAllByRole("link");
+    expect(navLinks).toHaveLength(2);
+    expect(navLinks[0]).toHaveTextContent("Library");
+    expect(navLinks[1]).toHaveTextContent("Bundle");
+    expect(navLinks[0]).toHaveAttribute("aria-current", "page");
 
-    const openMenuButton = screen.getByRole("button", {
-      name: "Open navigation menu",
-    });
-    expect(openMenuButton).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByRole("button", { name: "Open navigation menu" }),
+    ).not.toBeInTheDocument();
 
-    await user.click(openMenuButton);
-    expect(openMenuButton).toHaveAttribute("aria-expanded", "true");
-    expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalled();
+    // HomeOnlyFooter hides Footer when pathname is /library
+    expect(screen.queryByRole("contentinfo")).not.toBeInTheDocument();
 
-    const closeMenuButton = screen.getByRole("button", {
-      name: "Close navigation menu",
-    });
-    await user.click(closeMenuButton);
-    expect(HTMLDialogElement.prototype.close).toHaveBeenCalled();
-
+    // Direct Footer renders cleanly for Home route
+    render(<Footer />);
     const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByText(/Pending owner confirmation via \/contact/i)).toBeInTheDocument();
+    expect(
+      within(footer).getByText(/Pending owner confirmation via \/contact/i),
+    ).toBeInTheDocument();
   });
 });

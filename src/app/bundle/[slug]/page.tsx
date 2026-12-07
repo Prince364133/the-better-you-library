@@ -58,7 +58,7 @@ export default async function BundleDetailPage({
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Bundles & Formats", href: "/bundle" },
+    { label: "Bundle", href: "/bundle" },
     { label: bundle.name },
   ] as const;
 
@@ -77,12 +77,12 @@ export default async function BundleDetailPage({
   });
 
   return (
-    <SectionWrapper surface="canvas" spacing="spacious">
+    <SectionWrapper surface="canvas" spacing="compact">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbItems)} />
       {productSchema ? <JsonLd data={productSchema} /> : null}
 
-      <Container className="space-y-6 pb-8">
-        <Breadcrumbs items={breadcrumbItems} />
+      <Container className="space-y-4">
+        <Breadcrumbs items={breadcrumbItems} className="mb-1" />
 
         <BundleDetailClient bundle={bundle} books={books} />
       </Container>

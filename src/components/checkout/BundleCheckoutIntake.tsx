@@ -267,8 +267,13 @@ export function BundleCheckoutIntake({
               preferredLanguage,
             },
             uxMode: "bottom_sheet",
-            onSuccess: () => {
-              router.push(relativeSuccessTarget);
+            onSuccess: (res) => {
+              const verifiedSessionId =
+                res?.sessionId ?? sessionJson.sessionId ?? "";
+              const target = verifiedSessionId
+                ? `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
+                : relativeSuccessTarget;
+              router.push(target);
             },
           });
         } else {
@@ -292,7 +297,7 @@ export function BundleCheckoutIntake({
       // so shoppers/testers see the real bottom-sheet payment UI without live charging.
       if (launchBottomSheet) {
         onBeforeLaunchPayment?.();
-        const previewTarget = `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}`;
+        const previewTarget = `/checkout/success?bundle=${encodeURIComponent(bundle.slug)}&lang=${encodeURIComponent(preferredLanguage)}&payment=preview_confirmed`;
         void launchBottomSheet({
           clientId: siteConfig.oneEightyClientId || undefined,
           amount: bundle.priceInr,

@@ -180,14 +180,8 @@
 }
 
 .marquee-track:hover,
-.marquee-track:focus-within,
-.marquee-track-slow:hover,
-.marquee-track-slow:focus-within {
+.marquee-track:focus-within {
   animation-play-state: paused;
-}
-
-body:has([data-sticky-buy-bar]) footer {
-  padding-bottom: 5.5rem;
 }
 
 /* ==========================================================================

@@ -27,7 +27,7 @@ describe("LibraryExplorer 2-up visual grid and chained Book -> Bundle bottom-she
     render(<LibraryExplorer />);
 
     const viewButtons = screen.getAllByRole("button", {
-      name: /View Details/i,
+      name: /Details/i,
     });
     await user.click(viewButtons[0]);
 
