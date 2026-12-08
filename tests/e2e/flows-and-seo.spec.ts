@@ -68,6 +68,14 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     await checkoutDialog.getByLabel(/Full Name/i).fill("Priya Nair");
     await checkoutDialog.getByLabel(/Phone Number/i).fill("+91 98765 43210");
     await checkoutDialog.getByLabel(/Email Address/i).fill("priya@example.com");
+    const failedPayApiResponses: Array<{ url: string; status: number }> = [];
+    const onPayResponse = (res: { url: () => string; status: () => number }) => {
+      if (res.url().includes("api.180core.cloud") && res.status() >= 400) {
+        failedPayApiResponses.push({ url: res.url(), status: res.status() });
+      }
+    };
+    page.on("response", onPayResponse);
+
     await checkoutDialog
       .getByRole("button", { name: /Pay ₹799 with 180 Pay/i })
       .click();
@@ -76,8 +84,20 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     await expect(payModal).toBeVisible({ timeout: 10_000 });
     const payFrameSrc = await payModal.locator("iframe").getAttribute("src");
     expect(payFrameSrc).toContain("pay.vaishora.com/checkout/");
+    expect(payFrameSrc).not.toContain("/checkout/cs_");
     expect(payFrameSrc).toContain("amount=799");
     expect(payFrameSrc).toContain("currency=INR");
+
+    const payFrame = payModal.frameLocator("iframe");
+    await expect(payFrame.getByText("ebook self help")).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(
+      payFrame.getByRole("button", { name: /Pay ₹799\.00/i }),
+    ).toBeVisible({ timeout: 10_000 });
+    expect(failedPayApiResponses).toEqual([]);
+    page.off("response", onPayResponse);
+
     await payModal.getByRole("button", { name: "Close" }).click();
     await expect(payModal).toBeHidden();
 
@@ -95,18 +115,33 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
 
-    // 1. Direct API fails closed cleanly with 503 while rights clearance is inactive
+    // 1. Live session API creates a real 180 Pay session, while unpaid /api/delivery fails closed (402 / 404)
     const sessionRes = await page.request.post("/api/checkout/session", {
-      data: { tierId: "complete-33" },
+      data: { tierId: "complete-33", preferredLanguage: "Hindi" },
     });
-    expect(sessionRes.status()).toBe(503);
+    expect(sessionRes.status()).toBe(201);
+    const sessionData = (await sessionRes.json()) as {
+      ok: boolean;
+      sessionId: string;
+    };
+    expect(sessionData.ok).toBe(true);
+    expect(sessionData.sessionId).toBeTruthy();
+    expect(sessionData.sessionId.startsWith("cs_")).toBe(false);
 
-    const deliveryRes = await page.request.get(
-      "/api/delivery?session_id=sess_sandbox_YqPelHJk~QP59ZOf",
+    const pendingDeliveryRes = await page.request.get(
+      `/api/delivery?session_id=${encodeURIComponent(sessionData.sessionId)}`,
     );
-    expect(deliveryRes.status()).toBe(503);
-    const deliveryBody = await deliveryRes.json();
-    expect(deliveryBody.deliveryUrl).toBeUndefined();
+    expect(pendingDeliveryRes.status()).toBe(402);
+    const pendingBody = await pendingDeliveryRes.json();
+    expect(pendingBody.verified).toBe(false);
+    expect(pendingBody.deliveryUrl).toBeUndefined();
+
+    const missingDeliveryRes = await page.request.get(
+      "/api/delivery?session_id=cs_fake_unregistered_1234",
+    );
+    expect(missingDeliveryRes.status()).toBe(404);
+    const missingBody = await missingDeliveryRes.json();
+    expect(missingBody.deliveryUrl).toBeUndefined();
 
     // 2. Unpaid visitor hitting /checkout/success without session_id -> STRICTLY BLOCKED
     await page.goto("/checkout/success", { waitUntil: "networkidle" });

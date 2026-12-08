@@ -212,7 +212,7 @@ export function BundleCheckoutIntake({
 
     function openPaySheet(
       launcher: NonNullable<ReturnType<typeof getOneEightyCheckoutLauncher>>,
-      sessionId?: string,
+      sessionId: string,
     ) {
       trackMetaEvent("AddPaymentInfo", {
         content_name: bundle.name,
@@ -222,45 +222,53 @@ export function BundleCheckoutIntake({
         currency: bundle.currency,
       });
       onBeforeLaunchPayment?.();
-      const fallbackTarget = sessionId
-        ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionId)}`
-        : `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}`;
-      void launcher({
-        ...(sessionId ? { sessionId } : {}),
-        clientId: siteConfig.oneEightyClientId || undefined,
-        amount: bundle.priceInr,
-        currency: bundle.currency,
-        title: bundle.name,
-        description: `${bundle.bookCount} Digital Books (${preferredLanguage} Edition)`,
-        customerName: fullName,
-        customerPhone: phone,
-        customerEmail: email,
-        returnUrl: successReturnUrl,
-        metadata: {
-          tierId: bundle.id,
-          bundleSlug: bundle.slug,
-          bookCount: bundle.bookCount,
-          preferredLanguage,
-        },
-        uxMode: "bottom_sheet",
-        ...(sessionId ? {} : { environment: "production" as const }),
-        onSuccess: (res) => {
-          const rec = res as Record<string, unknown> | undefined;
-          const nested = rec?.data as Record<string, unknown> | undefined;
-          const rawSessionId =
-            rec?.sessionId ??
-            rec?.session_id ??
-            nested?.sessionId ??
-            nested?.id ??
-            sessionId ??
-            "";
-          const verifiedSessionId =
-            typeof rawSessionId === "string" ? rawSessionId.trim() : "";
-          const target = verifiedSessionId
-            ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
-            : fallbackTarget;
-          router.push(target);
-        },
+      const fallbackTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionId)}`;
+      void Promise.resolve(
+        launcher({
+          sessionId,
+          clientId: siteConfig.oneEightyClientId || undefined,
+          amount: bundle.priceInr,
+          currency: bundle.currency,
+          title: bundle.name,
+          description: `${bundle.bookCount} Digital Books (${preferredLanguage} Edition)`,
+          customerName: fullName,
+          customerPhone: phone,
+          customerEmail: email,
+          returnUrl: successReturnUrl,
+          metadata: {
+            tierId: bundle.id,
+            bundleSlug: bundle.slug,
+            bookCount: bundle.bookCount,
+            preferredLanguage,
+          },
+          uxMode: "bottom_sheet",
+          environment: "production",
+          onSuccess: (res) => {
+            const rec = res as Record<string, unknown> | undefined;
+            const nested = rec?.data as Record<string, unknown> | undefined;
+            const rawSessionId =
+              rec?.sessionId ??
+              rec?.session_id ??
+              nested?.sessionId ??
+              nested?.id ??
+              sessionId;
+            const verifiedSessionId =
+              typeof rawSessionId === "string" ? rawSessionId.trim() : "";
+            const target = verifiedSessionId
+              ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
+              : fallbackTarget;
+            router.push(target);
+          },
+          onError: () => {
+            setFormErrorBanner(
+              "Payment could not be completed. Please try again.",
+            );
+          },
+        }),
+      ).catch(() => {
+        setFormErrorBanner(
+          "Payment window closed unexpectedly. Please try again.",
+        );
       });
     }
 
@@ -286,13 +294,6 @@ export function BundleCheckoutIntake({
       })
       .catch(() => "Support desk sync skipped due to network state.");
 
-    // Instant zero-delay launch when SDK is preloaded and live server sessions are disabled.
-    const preloadedLauncher = getOneEightyCheckoutLauncher();
-    if (!liveCheckoutEnabled && preloadedLauncher) {
-      openPaySheet(preloadedLauncher);
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
@@ -312,38 +313,46 @@ export function BundleCheckoutIntake({
       const sessionJson = (await sessionRes.json().catch(() => ({}))) as {
         ok?: boolean;
         sessionId?: string;
+        checkoutUrl?: string;
         error?: string;
       };
 
-      const launchBottomSheet =
-        getOneEightyCheckoutLauncher() ?? (await ensureOneEightySdkLauncher());
-
       if (sessionRes.ok && sessionJson.sessionId) {
-        const relativeSuccessTarget = `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(sessionJson.sessionId)}`;
+        const launchBottomSheet =
+          getOneEightyCheckoutLauncher() ?? (await ensureOneEightySdkLauncher());
+
         if (launchBottomSheet) {
           openPaySheet(launchBottomSheet, sessionJson.sessionId);
-        } else {
-          router.push(relativeSuccessTarget);
+          return;
         }
+
+        const hostedCheckoutUrl =
+          sessionJson.checkoutUrl ??
+          `https://pay.vaishora.com/checkout/${encodeURIComponent(sessionJson.sessionId)}?returnUrl=${encodeURIComponent(successReturnUrl)}`;
+        onBeforeLaunchPayment?.();
+        window.location.assign(hostedCheckoutUrl);
         return;
       }
 
-      if (launchBottomSheet) {
-        openPaySheet(launchBottomSheet);
+      if (sessionRes.status === 503 || !liveCheckoutEnabled) {
+        const crmMessage = await leadPromise;
+        setPrelaunchSubmission({
+          name: fullName,
+          email,
+          phone,
+          language: preferredLanguage,
+          crmMessage,
+          checkoutNotice:
+            sessionJson.error ??
+            "Payment remains in sandbox preview until catalog clearance & delivery destination lock.",
+        });
         return;
       }
 
-      const crmMessage = await leadPromise;
-      setPrelaunchSubmission({
-        name: fullName,
-        email,
-        phone,
-        language: preferredLanguage,
-        crmMessage,
-        checkoutNotice:
-          sessionJson.error ??
-          "Payment remains in sandbox preview until catalog clearance & delivery destination lock.",
-      });
+      setFormErrorBanner(
+        sessionJson.error ??
+          "Unable to initialize 180 Pay checkout session. Please try again.",
+      );
     } catch {
       setFormErrorBanner("Unable to reach the payment verification endpoint.");
     } finally {

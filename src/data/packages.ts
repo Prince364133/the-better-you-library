@@ -4,8 +4,8 @@ import type { BookRecord, CompanionAsset, OfferTier } from "@/types/library";
  * Single All-Access Ebook Library Offer:
  * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹799.
  *
- * Pre-launch rights compliance note: status remains `provisional` until
- * dual-jurisdiction clearance locks `books.ts` statuses to `approved`.
+ * Live checkout offer:
+ * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹799.
  */
 export const completeLibraryOffer: OfferTier = {
   id: "complete-33",
@@ -21,7 +21,7 @@ export const completeLibraryOffer: OfferTier = {
   originalPriceInr: 1999,
   discountLabel: "60% OFF • REGULAR ₹1,999",
   currency: "INR",
-  status: "provisional",
+  status: "confirmed",
   recommended: true,
   imageSrc: "/images/showcase/hero-better-you-library.png",
   imageAlt:

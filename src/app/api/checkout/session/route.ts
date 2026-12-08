@@ -1,7 +1,30 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/config/site";
 import { createOneEightyCheckoutSession } from "@/lib/one-eighty-pay";
 
 export const dynamic = "force-dynamic";
+
+function resolveSafeReturnUrl(rawUrl: unknown, requestUrl: string): string {
+  const reqOrigin = new URL(requestUrl).origin;
+  const fallback = `${reqOrigin}/checkout/success`;
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) {
+    return fallback;
+  }
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith("/")) {
+    return new URL(trimmed, reqOrigin).toString();
+  }
+  try {
+    const parsed = new URL(trimmed);
+    const allowedOrigins = new Set([reqOrigin, siteConfig.siteUrl]);
+    if (allowedOrigins.has(parsed.origin)) {
+      return parsed.toString();
+    }
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
 
 export async function POST(request: Request) {
   let body: {
@@ -33,7 +56,7 @@ export async function POST(request: Request) {
       typeof body?.preferredLanguage === "string"
         ? body.preferredLanguage
         : "English",
-    returnUrl: String(body?.returnUrl ?? "/checkout/success"),
+    returnUrl: resolveSafeReturnUrl(body?.returnUrl, request.url),
   });
 
   if (!result.ok) {
@@ -44,7 +67,11 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json(
-    { ok: true, sessionId: result.sessionId },
+    {
+      ok: true,
+      sessionId: result.sessionId,
+      checkoutUrl: result.checkoutUrl,
+    },
     { status: 201 },
   );
 }

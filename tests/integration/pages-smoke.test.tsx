@@ -204,4 +204,77 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     },
     15_000,
   );
+
+  it("requires a server-created sessionId before launching 180 Pay and never opens client-only cs_ fallback on session error", async () => {
+    const user = userEvent.setup();
+    const checkoutSpy = vi.fn();
+    window.OneEighty = { pay: { checkout: checkoutSpy } };
+
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      // 1st attempt: /api/leads + /api/checkout/session (502 failure)
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ ok: true, message: "Lead saved" }), {
+          status: 201,
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ ok: false, error: "180 Pay API error" }),
+          { status: 502 },
+        ),
+      )
+      // 2nd attempt: /api/leads + /api/checkout/session (201 success with real UUID)
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ ok: true, message: "Lead saved" }), {
+          status: 201,
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            sessionId: "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+            checkoutUrl:
+              "https://pay.vaishora.com/checkout/a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+          }),
+          { status: 201 },
+        ),
+      );
+
+    render(
+      <BundleCheckoutIntake
+        bundle={completeLibraryOffer}
+        initialLanguage="English"
+        liveCheckoutEnabled={true}
+      />,
+    );
+
+    await user.type(screen.getByLabelText(/Full Name/i), "Rohan Mehta");
+    await user.type(screen.getByLabelText(/Phone Number/i), "+91 98765 43210");
+    await user.type(screen.getByLabelText(/Email Address/i), "rohan@example.com");
+
+    const submitBtn = screen.getByRole("button", {
+      name: /Buy Now — ₹799 \(English\)/i,
+    });
+    await user.click(submitBtn);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /180 Pay API error/i,
+    );
+    expect(checkoutSpy).not.toHaveBeenCalled();
+
+    await user.click(submitBtn);
+    expect(checkoutSpy).toHaveBeenCalledTimes(1);
+    expect(checkoutSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sessionId: "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+        amount: 799,
+        currency: "INR",
+      }),
+    );
+
+    delete window.OneEighty;
+    fetchSpy.mockRestore();
+  });
 });

@@ -50,7 +50,8 @@ export async function POST(request: Request) {
     sessionId &&
     (status.includes("PAID") ||
       status.includes("SUCCEEDED") ||
-      status.includes("COMPLETED"))
+      status.includes("COMPLETED") ||
+      status.includes("CAPTURED"))
   ) {
     recordVerifiedWebhookSession(sessionId, "PAID");
   }

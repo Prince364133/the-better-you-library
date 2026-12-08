@@ -60,6 +60,8 @@ const sampleTrafficDirectorFields: TrafficDirectorField[] = [
 describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () => {
   beforeEach(() => {
     clearVerifiedWebhookLedgerForTests();
+    vi.stubEnv("NEXT_PUBLIC_CHECKOUT_ENABLED", "");
+    vi.stubEnv("OWNER_CONFIRMED_BUNDLE_CLEARED", "");
     vi.stubEnv("ONE_EIGHTY_CLIENT_ID", "");
     vi.stubEnv("ONE_EIGHTY_CLIENT_SECRET", "");
     vi.stubEnv("ONE_EIGHTY_WEBHOOK_SECRET", "");
@@ -237,5 +239,94 @@ describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () =>
       deliveryUrl?: string;
     };
     expect(deliveryJson.deliveryUrl).toBeUndefined();
+  });
+
+  it("creates real 180 Pay sessions and verifies isPaid/CAPTURED delivery responses when live checkout is confirmed", async () => {
+    vi.stubEnv("NEXT_PUBLIC_CHECKOUT_ENABLED", "true");
+    vi.stubEnv("OWNER_CONFIRMED_BUNDLE_CLEARED", "true");
+    vi.stubEnv("ONE_EIGHTY_CLIENT_ID", "180_client_test");
+    vi.stubEnv("ONE_EIGHTY_CLIENT_SECRET", "180_secret_test");
+    vi.stubEnv(
+      "APPROVED_LIBRARY_DELIVERY_URL",
+      "https://drive.google.com/drive/folders/verified-test",
+    );
+
+    const mockCreateFetch = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          success: true,
+          sessionId: "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+          checkoutUrl:
+            "https://pay.vaishora.com/checkout/a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+        }),
+        { status: 200 },
+      ),
+    );
+
+    const created = await createOneEightyCheckoutSession(
+      {
+        tierId: "complete-33",
+        customerName: "Priya Nair",
+        customerPhone: "+919876543210",
+        customerEmail: "priya@example.com",
+        preferredLanguage: "Hindi",
+        returnUrl: "https://the-better-you-library.vercel.app/checkout/success",
+      },
+      { fetchImpl: mockCreateFetch as unknown as typeof fetch },
+    );
+
+    expect(created.ok).toBe(true);
+    if (created.ok) {
+      expect(created.sessionId).toBe("a825cb33-2f4b-4b5f-8ecc-fc9499bef322");
+      expect(created.checkoutUrl).toContain("pay.vaishora.com/checkout/");
+    }
+
+    const mockPendingFetch = vi.fn(async () =>
+      new Response(
+        JSON.stringify({ success: true, status: "PENDING", isPaid: false }),
+        { status: 200 },
+      ),
+    );
+    const pendingDelivery = await verifySessionAndResolveDelivery(
+      "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+      { fetchImpl: mockPendingFetch as unknown as typeof fetch },
+    );
+    expect(pendingDelivery.verified).toBe(false);
+    if (!pendingDelivery.verified) {
+      expect(pendingDelivery.status).toBe(402);
+    }
+
+    const mockNotFoundFetch = vi.fn(async () =>
+      new Response(
+        JSON.stringify({ success: false, error: "Checkout session not found" }),
+        { status: 404 },
+      ),
+    );
+    const missingDelivery = await verifySessionAndResolveDelivery(
+      "cs_fake_12345678",
+      { fetchImpl: mockNotFoundFetch as unknown as typeof fetch },
+    );
+    expect(missingDelivery.verified).toBe(false);
+    if (!missingDelivery.verified) {
+      expect(missingDelivery.status).toBe(404);
+    }
+
+    const mockCapturedFetch = vi.fn(async () =>
+      new Response(
+        JSON.stringify({ success: true, status: "CAPTURED", isPaid: true }),
+        { status: 200 },
+      ),
+    );
+    const paidDelivery = await verifySessionAndResolveDelivery(
+      "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+      { fetchImpl: mockCapturedFetch as unknown as typeof fetch },
+    );
+    expect(paidDelivery.verified).toBe(true);
+    if (paidDelivery.verified) {
+      expect(paidDelivery.deliveryUrl).toBe(
+        "https://drive.google.com/drive/folders/verified-test",
+      );
+      expect(paidDelivery.approvedCount).toBe(33);
+    }
   });
 });

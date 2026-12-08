@@ -94,14 +94,14 @@ export async function submitToTrafficDirector(
   },
 ): Promise<LeadSyncResult> {
   const fetchFn = deps?.fetchImpl ?? fetch;
+  const cleanEnv = (v: string | undefined) =>
+    (v ?? "").replace(/^\uFEFF/, "").trim();
   const baseUrl = (
-    deps?.baseUrl ??
-    process.env.TD_FORM_API_BASE_URL ??
+    cleanEnv(deps?.baseUrl) ||
+    cleanEnv(process.env.TD_FORM_API_BASE_URL) ||
     "https://api.180trafficdirector.pro"
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const slug = (deps?.slug ?? process.env.TD_FORM_SLUG ?? "").trim();
+  ).replace(/\/+$/, "");
+  const slug = cleanEnv(deps?.slug) || cleanEnv(process.env.TD_FORM_SLUG);
 
   if (!slug) {
     return {

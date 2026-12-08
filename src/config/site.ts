@@ -13,10 +13,14 @@ export interface FooterColumn {
   links: readonly NavItem[];
 }
 
-const rawSupportEmail = (process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "").trim();
-const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").trim();
-const rawCheckoutFlag = (process.env.NEXT_PUBLIC_CHECKOUT_ENABLED ?? "false").trim();
-const rawOneEightyClientId = (process.env.NEXT_PUBLIC_180_CLIENT_ID ?? "").trim();
+function cleanEnv(value: string | undefined): string {
+  return (value ?? "").replace(/^\uFEFF/, "").trim();
+}
+
+const rawSupportEmail = cleanEnv(process.env.NEXT_PUBLIC_SUPPORT_EMAIL);
+const rawSiteUrl = cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000";
+const rawCheckoutFlag = cleanEnv(process.env.NEXT_PUBLIC_CHECKOUT_ENABLED) || "false";
+const rawOneEightyClientId = cleanEnv(process.env.NEXT_PUBLIC_180_CLIENT_ID);
 
 export const siteConfig = {
   brandName: "The Better You Library",

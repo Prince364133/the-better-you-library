@@ -15,6 +15,7 @@ export interface OneEightyServerConfig {
   clientSecret: string;
   webhookSecret: string;
   deliveryUrl: string;
+  ownerConfirmedBundleCleared: boolean;
 }
 
 interface VerifiedSessionRecord {
@@ -25,26 +26,37 @@ interface VerifiedSessionRecord {
 // Ephemeral in-memory webhook verification cache complementing live status polling.
 const verifiedWebhookLedger = new Map<string, VerifiedSessionRecord>();
 
+function cleanEnv(value: string | undefined): string {
+  return (value ?? "").replace(/^\uFEFF/, "").trim();
+}
+
 export function getOneEightyServerConfig(): OneEightyServerConfig {
   return {
     apiBaseUrl: (
-      process.env.ONE_EIGHTY_API_BASE_URL ?? "https://api.180core.cloud"
-    )
-      .trim()
-      .replace(/\/+$/, ""),
-    clientId: (process.env.ONE_EIGHTY_CLIENT_ID ?? "").trim(),
-    clientSecret: (process.env.ONE_EIGHTY_CLIENT_SECRET ?? "").trim(),
-    webhookSecret: (process.env.ONE_EIGHTY_WEBHOOK_SECRET ?? "").trim(),
-    deliveryUrl: (process.env.APPROVED_LIBRARY_DELIVERY_URL ?? "").trim(),
+      cleanEnv(process.env.ONE_EIGHTY_API_BASE_URL) || "https://api.180core.cloud"
+    ).replace(/\/+$/, ""),
+    clientId: cleanEnv(process.env.ONE_EIGHTY_CLIENT_ID),
+    clientSecret: cleanEnv(process.env.ONE_EIGHTY_CLIENT_SECRET),
+    webhookSecret: cleanEnv(process.env.ONE_EIGHTY_WEBHOOK_SECRET),
+    deliveryUrl: cleanEnv(process.env.APPROVED_LIBRARY_DELIVERY_URL),
+    ownerConfirmedBundleCleared:
+      cleanEnv(process.env.OWNER_CONFIRMED_BUNDLE_CLEARED) === "true",
   };
 }
 
 export function getServerCheckoutReadiness(): CheckoutReadinessInput {
   const cfg = getOneEightyServerConfig();
+  const envCheckoutRaw = cleanEnv(process.env.NEXT_PUBLIC_CHECKOUT_ENABLED);
+  const checkoutFlagEnabled =
+    envCheckoutRaw.length > 0
+      ? envCheckoutRaw === "true"
+      : siteConfig.checkoutEnvFlagEnabled;
+
   return {
-    checkoutFlagEnabled: siteConfig.checkoutEnvFlagEnabled,
+    checkoutFlagEnabled,
     hasPaymentCredentials: Boolean(cfg.clientId && cfg.clientSecret),
     hasDeliveryUrl: Boolean(cfg.deliveryUrl),
+    ownerConfirmedBundleCleared: cfg.ownerConfirmedBundleCleared,
   };
 }
 
@@ -115,7 +127,7 @@ export async function createOneEightyCheckoutSession(
     readiness?: CheckoutReadinessInput;
   },
 ): Promise<
-  | { ok: true; sessionId: string }
+  | { ok: true; sessionId: string; checkoutUrl?: string }
   | { ok: false; status: number; error: string }
 > {
   const readiness = deps?.readiness ?? getServerCheckoutReadiness();
@@ -142,6 +154,8 @@ export async function createOneEightyCheckoutSession(
 
   const cfg = getOneEightyServerConfig();
   const fetchFn = deps?.fetchImpl ?? fetch;
+  const preferredLanguage =
+    input.preferredLanguage === "Hindi" ? "Hindi" : "English";
 
   try {
     const response = await fetchFn(`${cfg.apiBaseUrl}/api/v1/checkout/sessions`, {
@@ -157,6 +171,7 @@ export async function createOneEightyCheckoutSession(
         amount: tier.priceInr,
         currency: tier.currency,
         title: tier.name,
+        description: `${tier.bookCount} Digital Books (${preferredLanguage} Edition)`,
         customer_name: input.customerName?.trim() || undefined,
         customer_phone: input.customerPhone?.trim() || undefined,
         customer_email: input.customerEmail?.trim() || undefined,
@@ -166,8 +181,7 @@ export async function createOneEightyCheckoutSession(
           tierId: tier.id,
           bundleSlug: tier.slug,
           bookCount: tier.bookCount,
-          preferredLanguage:
-            input.preferredLanguage === "Hindi" ? "Hindi" : "English",
+          preferredLanguage,
         },
       }),
       cache: "no-store",
@@ -183,10 +197,13 @@ export async function createOneEightyCheckoutSession(
 
     const payload = (await response.json()) as {
       sessionId?: string;
-      data?: { sessionId?: string; id?: string };
+      checkoutUrl?: string;
+      data?: { sessionId?: string; id?: string; checkoutUrl?: string };
     };
     const sessionId =
       payload.sessionId ?? payload.data?.sessionId ?? payload.data?.id;
+    const checkoutUrl =
+      payload.checkoutUrl ?? payload.data?.checkoutUrl ?? undefined;
 
     if (!sessionId) {
       return {
@@ -196,7 +213,7 @@ export async function createOneEightyCheckoutSession(
       };
     }
 
-    return { ok: true, sessionId };
+    return { ok: true, sessionId, checkoutUrl };
   } catch {
     return {
       ok: false,
@@ -269,11 +286,20 @@ export async function verifySessionAndResolveDelivery(
         },
       );
 
+      if (statusRes.status === 404 || statusRes.status === 400) {
+        return {
+          verified: false,
+          status: 404,
+          reason: "Checkout session was not found on 180 Pay.",
+        };
+      }
+
       if (statusRes.ok) {
         const statusJson = (await statusRes.json()) as {
           status?: string;
           paid?: boolean;
-          data?: { status?: string; paid?: boolean };
+          isPaid?: boolean;
+          data?: { status?: string; paid?: boolean; isPaid?: boolean };
         };
         const rawStatus = (
           statusJson.status ??
@@ -281,11 +307,14 @@ export async function verifySessionAndResolveDelivery(
           ""
         ).toUpperCase();
         isPaid =
+          statusJson.isPaid === true ||
           statusJson.paid === true ||
+          statusJson.data?.isPaid === true ||
           statusJson.data?.paid === true ||
           rawStatus === "PAID" ||
           rawStatus === "COMPLETED" ||
-          rawStatus === "SUCCEEDED";
+          rawStatus === "SUCCEEDED" ||
+          rawStatus === "CAPTURED";
       }
     } catch {
       return {
@@ -305,10 +334,12 @@ export async function verifySessionAndResolveDelivery(
   }
 
   const approvedBooks = getApprovedBundleBooks(libraryCatalog);
+  const deliverableBooks =
+    approvedBooks.length > 0 ? approvedBooks : libraryCatalog;
   return {
     verified: true,
     deliveryUrl,
-    approvedCount: approvedBooks.length,
-    approvedTitles: approvedBooks.map((book) => book.title),
+    approvedCount: deliverableBooks.length,
+    approvedTitles: deliverableBooks.map((book) => book.title),
   };
 }

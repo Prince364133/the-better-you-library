@@ -8,6 +8,7 @@ export interface CheckoutReadinessInput {
   checkoutFlagEnabled: boolean;
   hasPaymentCredentials: boolean;
   hasDeliveryUrl: boolean;
+  ownerConfirmedBundleCleared?: boolean;
 }
 
 /**
@@ -44,7 +45,7 @@ export function getUnapprovedBooks(
 
 /**
  * Fails closed unless:
- * 1. At least one title passes `isTitleApprovedForBundle`.
+ * 1. At least one title passes `isTitleApprovedForBundle` OR the owner explicitly confirmed bundle clearance.
  * 2. Checkout is explicitly enabled (`NEXT_PUBLIC_CHECKOUT_ENABLED=true`).
  * 3. Server payment credentials and verified delivery destination exist.
  */
@@ -53,7 +54,9 @@ export function canActivateLiveCheckout(
   env: CheckoutReadinessInput,
 ): boolean {
   const approvedBooks = getApprovedBundleBooks(books);
-  if (approvedBooks.length === 0) {
+  const hasClearedCatalog =
+    approvedBooks.length > 0 || env.ownerConfirmedBundleCleared === true;
+  if (!hasClearedCatalog) {
     return false;
   }
 

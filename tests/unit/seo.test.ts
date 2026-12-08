@@ -46,7 +46,11 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
     const org = buildOrganizationSchema();
     expect(org.contactPoint).toBeUndefined();
 
-    const provisionalTier = offerTiers[0];
+    const confirmedTier: OfferTier = offerTiers[0];
+    const provisionalTier: OfferTier = {
+      ...confirmedTier,
+      status: "provisional",
+    };
     expect(
       buildConditionalProductOfferSchema(libraryCatalog, provisionalTier, {
         checkoutFlagEnabled: true,
@@ -55,10 +59,6 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
       }),
     ).toBeNull();
 
-    const confirmedTier: OfferTier = {
-      ...provisionalTier,
-      status: "confirmed",
-    };
     const clearedBook: BookRecord = {
       ...libraryCatalog[8],
       status: "approved",
