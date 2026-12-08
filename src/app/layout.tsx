@@ -9,7 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
 import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
-import { META_PIXEL_ID, META_PIXEL_INIT_SNIPPET } from "@/lib/meta-pixel";
+import { META_PIXEL_IDS, META_PIXEL_INIT_SNIPPET } from "@/lib/meta-pixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationSchema } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -107,14 +107,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <MetaPixel />
         <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            height={1}
-            width={1}
-            alt=""
-            style={{ display: "none" }}
-            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-          />
+          {META_PIXEL_IDS.map((pixelId) => (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={pixelId}
+              height={1}
+              width={1}
+              alt=""
+              style={{ display: "none" }}
+              src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+            />
+          ))}
         </noscript>
       </body>
     </html>

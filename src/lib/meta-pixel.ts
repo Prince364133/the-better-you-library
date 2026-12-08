@@ -1,4 +1,13 @@
-export const META_PIXEL_ID = "1171585855738015";
+export const META_PIXEL_IDS = [
+  "1171585855738015",
+  "1134798476127191",
+] as const;
+
+export const META_PIXEL_ID = META_PIXEL_IDS[0];
+
+const META_PIXEL_INIT_CALLS = META_PIXEL_IDS.map(
+  (id) => `fbq('init', '${id}');`,
+).join("\n");
 
 export const META_PIXEL_INIT_SNIPPET = `!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -8,7 +17,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '${META_PIXEL_ID}');
+${META_PIXEL_INIT_CALLS}
 fbq('track', 'PageView');`;
 
 export type MetaPixelEvent =
