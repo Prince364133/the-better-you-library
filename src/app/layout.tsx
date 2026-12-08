@@ -84,6 +84,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${newsreader.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          id="meta-pixel-code"
+          dangerouslySetInnerHTML={{ __html: META_PIXEL_INIT_SNIPPET }}
+        />
+      </head>
       <body className="flex min-h-[100dvh] flex-col bg-[var(--color-bg-canvas)] text-[var(--color-ink-primary)] antialiased">
         <JsonLd data={buildOrganizationSchema()} />
         <DirectCheckoutProvider>
@@ -96,11 +102,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer />
           </HomeOnlyFooter>
         </DirectCheckoutProvider>
-        <Script
-          id="meta-pixel-code"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: META_PIXEL_INIT_SNIPPET }}
-        />
         <Script
           src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js"
           strategy="afterInteractive"
