@@ -323,6 +323,9 @@ describe("Server integrations: 180 Traffic Director & 180 Pay boundaries", () =>
     );
     expect(paidDelivery.verified).toBe(true);
     if (paidDelivery.verified) {
+      expect(paidDelivery.orderId).toBe(
+        "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
+      );
       expect(paidDelivery.deliveryUrl).toBe(
         "https://drive.google.com/drive/folders/verified-test",
       );

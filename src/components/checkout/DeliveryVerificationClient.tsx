@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ExternalLink, Lock, ShieldAlert } from "lucide-react";
 import { completeLibraryOffer } from "@/data/packages";
-import { trackMetaEvent } from "@/lib/meta-pixel";
+import { trackMetaEvent, trackPurchaseOnce } from "@/lib/meta-pixel";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -13,6 +13,7 @@ import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvid
 
 interface DeliveryResponse {
   verified: boolean;
+  orderId?: string;
   deliveryUrl?: string;
   approvedCount?: number;
   approvedTitles?: string[];
@@ -99,8 +100,10 @@ export function DeliveryVerificationClient() {
       state.data.deliveryUrl &&
       !purchaseTrackedRef.current
     ) {
+      const orderId = (state.data.orderId ?? sessionId).trim();
+      if (!orderId) return;
       purchaseTrackedRef.current = true;
-      trackMetaEvent("Purchase", {
+      trackPurchaseOnce(orderId, {
         content_name: completeLibraryOffer.name,
         content_ids: [completeLibraryOffer.id],
         content_type: "product",
@@ -110,7 +113,7 @@ export function DeliveryVerificationClient() {
         language: chosenLanguage,
       });
     }
-  }, [state.data, chosenLanguage]);
+  }, [state.data, chosenLanguage, sessionId]);
 
   if (state.loading) {
     return (

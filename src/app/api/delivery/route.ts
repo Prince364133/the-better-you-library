@@ -18,6 +18,7 @@ export async function GET(request: Request) {
   return NextResponse.json(
     {
       verified: true,
+      orderId: resolution.orderId,
       deliveryUrl: resolution.deliveryUrl,
       approvedCount: resolution.approvedCount,
       approvedTitles: resolution.approvedTitles,

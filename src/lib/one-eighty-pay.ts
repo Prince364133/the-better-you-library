@@ -233,6 +233,7 @@ export async function verifySessionAndResolveDelivery(
 ): Promise<
   | {
       verified: true;
+      orderId: string;
       deliveryUrl: string;
       approvedCount: number;
       approvedTitles: string[];
@@ -338,6 +339,7 @@ export async function verifySessionAndResolveDelivery(
     approvedBooks.length > 0 ? approvedBooks : libraryCatalog;
   return {
     verified: true,
+    orderId: cleanSessionId,
     deliveryUrl,
     approvedCount: deliverableBooks.length,
     approvedTitles: deliverableBooks.map((book) => book.title),

@@ -185,10 +185,46 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
         contentType: "application/json",
         body: JSON.stringify({
           verified: true,
+          orderId: "sess_verified_e2e_1234",
           deliveryUrl:
             "https://drive.google.com/drive/folders/verified-qa-check",
           approvedCount: 33,
         }),
+      });
+    });
+
+    const purchaseLogs: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.text().includes("Purchase fired")) {
+        purchaseLogs.push(msg.text());
+      }
+    });
+
+    await page.addInitScript(() => {
+      const w = window as unknown as {
+        __e2ePurchaseCalls?: unknown[][];
+      };
+      w.__e2ePurchaseCalls = w.__e2ePurchaseCalls ?? [];
+      let currentFbq: unknown;
+      Object.defineProperty(window, "fbq", {
+        configurable: true,
+        get() {
+          return currentFbq;
+        },
+        set(fn) {
+          if (typeof fn === "function") {
+            currentFbq = new Proxy(fn as (...a: unknown[]) => unknown, {
+              apply(target, thisArg, args) {
+                if (args[0] === "track" && args[1] === "Purchase") {
+                  w.__e2ePurchaseCalls?.push(args);
+                }
+                return Reflect.apply(target, thisArg, args);
+              },
+            });
+          } else {
+            currentFbq = fn;
+          }
+        },
       });
     });
 
@@ -202,6 +238,42 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     const thankYouHtml = await page.content();
     expect(thankYouHtml).toContain("1134798476127191");
     expect(thankYouHtml).not.toContain("1171585855738015");
+
+    // Verify Purchase fired exactly once with eventID & storage flags, and stays 1 across 3 reloads
+    const firstVisitCalls = await page.evaluate(() => {
+      const w = window as unknown as { __e2ePurchaseCalls?: unknown[][] };
+      return {
+        calls: w.__e2ePurchaseCalls ?? [],
+        localFlag: window.localStorage.getItem("purchase_fired_sess_verified_e2e_1234"),
+        sessionFlag: window.sessionStorage.getItem("purchase_fired_sess_verified_e2e_1234"),
+      };
+    });
+    expect(firstVisitCalls.calls).toHaveLength(1);
+    expect(firstVisitCalls.calls[0]?.[2]).toMatchObject({
+      value: 199,
+      currency: "INR",
+    });
+    expect(firstVisitCalls.calls[0]?.[3]).toEqual({
+      eventID: "purchase_sess_verified_e2e_1234",
+    });
+    expect(firstVisitCalls.localFlag).toBe("true");
+    expect(firstVisitCalls.sessionFlag).toBe("true");
+    expect(purchaseLogs).toEqual([
+      "Purchase fired purchase_sess_verified_e2e_1234",
+    ]);
+
+    for (let i = 0; i < 3; i++) {
+      await page.reload({ waitUntil: "networkidle" });
+      await expect(
+        page.getByText(/Thank You • Payment Verified/i),
+      ).toBeVisible();
+      const reloadCalls = await page.evaluate(() => {
+        const w = window as unknown as { __e2ePurchaseCalls?: unknown[][] };
+        return w.__e2ePurchaseCalls ?? [];
+      });
+      expect(reloadCalls).toHaveLength(0);
+    }
+    expect(purchaseLogs).toHaveLength(1);
     const downloadLink = page.getByRole("link", {
       name: /Download All 33 Ebooks \(Open Google Drive\)/i,
     });
