@@ -157,9 +157,27 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     // 3. Verified PAID session via /api/delivery -> displays Thank You & opens Google Drive Download link
     const homeRawRes = await page.request.get("/");
     const homeRawHtml = await homeRawRes.text();
-    expect(homeRawHtml).toContain("fbq('init', '1171585855738015')");
-    expect(homeRawHtml).toContain("fbq('init', '1134798476127191')");
-    expect(homeRawHtml).toContain("https://connect.facebook.net/en_US/fbevents.js");
+    const homeHeadHtml = homeRawHtml.slice(0, homeRawHtml.indexOf("</head>"));
+    expect(homeHeadHtml).toContain("fbq('init', '1134798476127191');");
+    expect(homeHeadHtml).toContain("fbq('track', 'PageView');");
+    expect(homeHeadHtml).toContain("https://connect.facebook.net/en_US/fbevents.js");
+    expect(homeHeadHtml).toContain(
+      "https://www.facebook.com/tr?id=1134798476127191&ev=PageView&noscript=1",
+    );
+    expect(homeRawHtml).not.toContain("1171585855738015");
+
+    const thankYouRawRes = await page.request.get("/checkout/success");
+    const thankYouRawHtml = await thankYouRawRes.text();
+    const thankYouHeadHtml = thankYouRawHtml.slice(
+      0,
+      thankYouRawHtml.indexOf("</head>"),
+    );
+    expect(thankYouHeadHtml).toContain("fbq('init', '1134798476127191');");
+    expect(thankYouHeadHtml).toContain("fbq('track', 'PageView');");
+    expect(thankYouHeadHtml).toContain(
+      "https://www.facebook.com/tr?id=1134798476127191&ev=PageView&noscript=1",
+    );
+    expect(thankYouRawHtml).not.toContain("1171585855738015");
 
     await page.route("**/api/delivery**", async (route) => {
       await route.fulfill({
@@ -182,8 +200,8 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
       page.getByText(/Thank You • Payment Verified/i),
     ).toBeVisible();
     const thankYouHtml = await page.content();
-    expect(thankYouHtml).toContain("1171585855738015");
     expect(thankYouHtml).toContain("1134798476127191");
+    expect(thankYouHtml).not.toContain("1171585855738015");
     const downloadLink = page.getByRole("link", {
       name: /Download All 33 Ebooks \(Open Google Drive\)/i,
     });
@@ -292,7 +310,7 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     expect(robotsRes.status()).toBe(200);
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt).toContain("Disallow: /api/");
-    expect(robotsTxt).toContain("Disallow: /checkout/");
+    expect(robotsTxt).not.toContain("Disallow: /checkout/");
 
     const ogRes = await page.request.get("/opengraph-image");
     expect(ogRes.status()).toBe(200);

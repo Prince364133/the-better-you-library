@@ -98,7 +98,7 @@ describe("Phase 3 SEO metadata, JSON-LD safety, sitemap & robots", () => {
       ? robotsRules.rules[0]
       : robotsRules.rules;
     expect(rule.disallow).toContain("/api/");
-    expect(rule.disallow).toContain("/checkout/");
+    expect(rule.disallow).not.toContain("/checkout/");
   });
 });
 
