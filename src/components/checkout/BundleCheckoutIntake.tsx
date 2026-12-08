@@ -245,7 +245,17 @@ export function BundleCheckoutIntake({
         uxMode: "bottom_sheet",
         ...(sessionId ? {} : { environment: "production" as const }),
         onSuccess: (res) => {
-          const verifiedSessionId = res?.sessionId ?? sessionId ?? "";
+          const rec = res as Record<string, unknown> | undefined;
+          const nested = rec?.data as Record<string, unknown> | undefined;
+          const rawSessionId =
+            rec?.sessionId ??
+            rec?.session_id ??
+            nested?.sessionId ??
+            nested?.id ??
+            sessionId ??
+            "";
+          const verifiedSessionId =
+            typeof rawSessionId === "string" ? rawSessionId.trim() : "";
           const target = verifiedSessionId
             ? `/checkout/success?lang=${encodeURIComponent(preferredLanguage)}&session_id=${encodeURIComponent(verifiedSessionId)}`
             : fallbackTarget;

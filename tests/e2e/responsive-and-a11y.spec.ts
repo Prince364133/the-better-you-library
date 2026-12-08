@@ -50,10 +50,17 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
 
         const metrics = await page.evaluate(async () => {
           await document.fonts.ready;
-          // Scroll all <img> tags (including below-the-fold lazy <Image>) into view so we verify real decoded pixels
-          for (const img of Array.from(document.querySelectorAll("img"))) {
+          const imgs = Array.from(document.querySelectorAll("img"));
+          for (const img of imgs) {
             img.scrollIntoView({ behavior: "instant", block: "center" });
-            await new Promise((resolve) => setTimeout(resolve, 60));
+            if (!img.complete) {
+              await new Promise<void>((resolve) => {
+                const done = () => resolve();
+                img.addEventListener("load", done, { once: true });
+                img.addEventListener("error", done, { once: true });
+                setTimeout(done, 1500);
+              });
+            }
           }
           window.scrollTo({ top: 0, behavior: "instant" });
           for (const scroller of Array.from(document.querySelectorAll('[role="region"]'))) {
@@ -63,15 +70,16 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
           const doc = document.documentElement;
           const bodyRect = document.body.getBoundingClientRect();
           const h1Count = document.querySelectorAll("h1").length;
-          const brokenImages = Array.from(document.querySelectorAll("img")).filter(
-            (img) => !img.complete || img.naturalWidth === 0,
-          ).length;
+          const brokenImgList = imgs
+            .filter((img) => !img.complete || img.naturalWidth === 0)
+            .map((img) => img.getAttribute("src") || img.alt);
           return {
             scrollWidth: doc.scrollWidth,
             clientWidth: doc.clientWidth,
             bodyWidth: Math.round(bodyRect.width),
             h1Count,
-            brokenImages,
+            brokenImages: brokenImgList.length,
+            brokenImgList,
             fontsStatus: document.fonts.status,
           };
         });
@@ -81,7 +89,10 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
           `Horizontal overflow on ${route} at ${width}px`,
         ).toBeLessThanOrEqual(metrics.clientWidth);
         expect(metrics.h1Count, `Single h1 on ${route}`).toBe(1);
-        expect(metrics.brokenImages, `Broken images on ${route}`).toBe(0);
+        expect(
+          metrics.brokenImages,
+          `Broken images on ${route}: ${metrics.brokenImgList.join(", ")}`,
+        ).toBe(0);
         expect(metrics.fontsStatus).toBe("loaded");
 
         // Capture visual verification screenshots at representative breakpoints

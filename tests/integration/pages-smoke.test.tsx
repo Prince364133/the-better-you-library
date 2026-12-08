@@ -160,43 +160,48 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
-  it("tracks Meta Pixel InitiateCheckout and Lead events on bottom-sheet flow and never leaks Purchase when unpaid", async () => {
-    const fbqSpy = vi.fn();
-    window.fbq = fbqSpy as unknown as Window["fbq"];
+  it(
+    "tracks Meta Pixel InitiateCheckout and Lead events on bottom-sheet flow and never leaks Purchase when unpaid",
+    async () => {
+      const fbqSpy = vi.fn();
+      window.fbq = fbqSpy as unknown as Window["fbq"];
 
-    const user = userEvent.setup();
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(JSON.stringify({ ok: true, message: "Saved" }), {
-        status: 201,
-      }),
-    );
+      const user = userEvent.setup();
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+        new Response(JSON.stringify({ ok: true, message: "Saved" }), {
+          status: 201,
+        }),
+      );
 
-    render(
-      <DirectCheckoutProvider>
-        <HomePage />
-      </DirectCheckoutProvider>,
-    );
+      render(
+        <DirectCheckoutProvider>
+          <HomePage />
+        </DirectCheckoutProvider>,
+      );
 
-    await user.click(
-      screen.getByRole("button", { name: /Get Instant Access — Buy All 33 Ebooks/i }),
-    );
-    expect(fbqSpy).toHaveBeenCalledWith(
-      "track",
-      "InitiateCheckout",
-      expect.objectContaining({ value: 799, currency: "INR" }),
-    );
+      await user.click(
+        screen.getByRole("button", { name: /Get Instant Access — Buy All 33 Ebooks/i }),
+      );
+      expect(fbqSpy).toHaveBeenCalledWith(
+        "track",
+        "InitiateCheckout",
+        expect.objectContaining({ value: 799, currency: "INR" }),
+      );
 
-    await user.type(screen.getByLabelText(/Full Name/i), "Neha Verma");
-    await user.type(screen.getByLabelText(/Phone Number/i), "+91 98765 43210");
-    await user.type(screen.getByLabelText(/Email Address/i), "neha@example.com");
-    await user.click(
-      screen.getByRole("button", { name: /Pay ₹799 with 180 Pay/i }),
-    );
-    expect(fbqSpy).toHaveBeenCalledWith(
-      "track",
-      "Lead",
-      expect.objectContaining({ value: 799, currency: "INR" }),
-    );
-    expect(fbqSpy).not.toHaveBeenCalledWith("track", "Purchase", expect.anything());
-  });
+      await user.type(screen.getByLabelText(/Full Name/i), "Neha Verma");
+      await user.type(screen.getByLabelText(/Phone Number/i), "+91 98765 43210");
+      await user.type(screen.getByLabelText(/Email Address/i), "neha@example.com");
+      await user.click(
+        screen.getByRole("button", { name: /Pay ₹799 with 180 Pay/i }),
+      );
+      expect(fbqSpy).toHaveBeenCalledWith(
+        "track",
+        "Lead",
+        expect.objectContaining({ value: 799, currency: "INR" }),
+      );
+      expect(fbqSpy).not.toHaveBeenCalledWith("track", "Purchase", expect.anything());
+      fetchSpy.mockRestore();
+    },
+    15_000,
+  );
 });

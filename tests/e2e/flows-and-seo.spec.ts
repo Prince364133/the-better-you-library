@@ -120,6 +120,11 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     expect(await page.content()).not.toContain("drive.google.com");
 
     // 3. Verified PAID session via /api/delivery -> displays Thank You & opens Google Drive Download link
+    const homeRawRes = await page.request.get("/");
+    const homeRawHtml = await homeRawRes.text();
+    expect(homeRawHtml).toContain("fbq('init', '1171585855738015')");
+    expect(homeRawHtml).toContain("https://connect.facebook.net/en_US/fbevents.js");
+
     await page.route("**/api/delivery**", async (route) => {
       await route.fulfill({
         status: 200,

@@ -9,7 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { HomeOnlyFooter } from "@/components/layout/HomeOnlyFooter";
 import { DirectCheckoutProvider } from "@/components/checkout/DirectCheckoutProvider";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
-import { META_PIXEL_ID } from "@/lib/meta-pixel";
+import { META_PIXEL_ID, META_PIXEL_INIT_SNIPPET } from "@/lib/meta-pixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationSchema } from "@/lib/seo";
 import "@/styles/globals.css";
@@ -96,6 +96,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer />
           </HomeOnlyFooter>
         </DirectCheckoutProvider>
+        <Script
+          id="meta-pixel-code"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: META_PIXEL_INIT_SNIPPET }}
+        />
         <Script
           src="https://pay.vaishora.com/sdk/v1/180-core-sdk.min.js"
           strategy="afterInteractive"
