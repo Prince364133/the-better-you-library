@@ -30,8 +30,8 @@ export function useDirectCheckoutOptional(): DirectCheckoutContextValue | null {
 
 /**
  * Provides:
- * 1. Top-layer Checkout Bottom Sheet for the single All-33 Ebooks (₹799) pass.
- * 2. Universal fixed bottom sticky bar on all browsing routes ("All 33 Ebooks • English & Hindi • PDF + EPUB | ₹799").
+ * 1. Top-layer Checkout Bottom Sheet for the single All-33 Ebooks (₹199) pass.
+ * 2. Universal fixed bottom sticky bar on all browsing routes ("All 33 Ebooks • English & Hindi • PDF + EPUB | ₹199").
  */
 export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -110,8 +110,8 @@ export function DirectCheckoutProvider({ children }: { children: ReactNode }) {
               className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] px-3 py-2 text-xs font-semibold text-[var(--color-ink-inverse)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--color-brand-primary-hover)] sm:min-h-[46px] sm:gap-2 sm:px-5 sm:text-sm"
             >
               <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span className="sm:hidden">Buy Now — ₹799</span>
-              <span className="hidden sm:inline">Buy All 33 — ₹799</span>
+              <span className="sm:hidden">Buy Now — ₹{completeLibraryOffer.priceInr}</span>
+              <span className="hidden sm:inline">Buy All 33 — ₹{completeLibraryOffer.priceInr}</span>
             </button>
           </div>
         </div>
@@ -230,7 +230,7 @@ export function BuyAllCheckoutButton({
         )}
       >
         <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0" />
-        <span>{children ?? "Buy All 33 Ebooks — ₹799"}</span>
+        <span>{children ?? `Buy All 33 Ebooks — ₹${completeLibraryOffer.priceInr}`}</span>
       </button>
 
       {!ctx && fallbackOpen ? (

@@ -62,7 +62,7 @@ export const siteConfig = {
   primaryNav: [{ label: "Library", href: "/library" }] satisfies readonly NavItem[],
 
   headerCta: {
-    label: "Buy All 33 — ₹799",
+    label: "Buy All 33 — ₹199",
     href: "/library",
   },
 

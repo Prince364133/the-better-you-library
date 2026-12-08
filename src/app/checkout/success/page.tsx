@@ -25,7 +25,7 @@ export default function CheckoutSuccessPage() {
           </h1>
           <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
             Access to the Thank You screen and the All-33 Ebook Library download
-            is strictly restricted to verified ₹799 180 Pay buyers.
+            is strictly restricted to verified ₹199 180 Pay buyers.
           </p>
         </header>
 

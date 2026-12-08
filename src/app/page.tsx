@@ -18,7 +18,7 @@ import { buildPageMetadata, buildWebSiteSchema } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: `${siteConfig.brandName} — All 33 Curated Personal-Growth Ebooks`,
   description:
-    "Start 2027 with 33 curated self-help, deep psychology, and classic mindset ebooks in English & Hindi PDF + EPUB editions for ₹799.",
+    "Start 2027 with 33 curated self-help, deep psychology, and classic mindset ebooks in English & Hindi PDF + EPUB editions for ₹199.",
   path: "/",
   absoluteTitle: true,
 });

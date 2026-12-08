@@ -28,8 +28,8 @@ beforeAll(() => {
   });
 });
 
-describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & strict payment gate", () => {
-  it("renders HomePage with single h1, 2027 psychology visuals, ₹799 single offer, all 33 ebooks, and zero Drive URLs", () => {
+describe("App Router pages single-h1, ₹199 single-offer showcase, honesty & strict payment gate", () => {
+  it("renders HomePage with single h1, 2027 psychology visuals, ₹199 single offer, all 33 ebooks, and zero Drive URLs", () => {
     const { container } = render(
       <DirectCheckoutProvider>
         <HomePage />
@@ -49,7 +49,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     expect(
       screen.getByRole("heading", { name: /Classic Mind & Wealth Editions/i }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText(/₹799/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(/₹199/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText(/₹1,999/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(container.innerHTML).toContain("hero-better-you-library.png");
@@ -60,7 +60,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     expect(container.innerHTML).not.toContain("drive.google.com");
   });
 
-  it("renders LibraryPage cleanly with all 33 ebooks, universal ₹799 bar, and zero Drive URLs", () => {
+  it("renders LibraryPage cleanly with all 33 ebooks, universal ₹199 bar, and zero Drive URLs", () => {
     const { container } = render(
       <DirectCheckoutProvider>
         <LibraryPage />
@@ -76,7 +76,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     expect(container.innerHTML).not.toContain("drive.google.com");
   });
 
-  it("validates Name, Phone, Email & Language on BundleCheckoutIntake for ₹799 without faking payment", async () => {
+  it("validates Name, Phone, Email & Language on BundleCheckoutIntake for ₹199 without faking payment", async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(
@@ -103,7 +103,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     );
 
     const buyButton = screen.getByRole("button", {
-      name: /Buy Now — ₹799 \(English\)/i,
+      name: /Buy Now — ₹199 \(English\)/i,
     });
     await user.click(buyButton);
     expect(screen.getByRole("alert")).toHaveTextContent(/Please fix 3/i);
@@ -114,7 +114,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     await user.click(screen.getByRole("button", { name: /Hindi/i }));
 
     await user.click(
-      screen.getByRole("button", { name: /Buy Now — ₹799 \(Hindi\)/i }),
+      screen.getByRole("button", { name: /Buy Now — ₹199 \(Hindi\)/i }),
     );
 
     expect(
@@ -185,19 +185,19 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
       expect(fbqSpy).toHaveBeenCalledWith(
         "track",
         "InitiateCheckout",
-        expect.objectContaining({ value: 799, currency: "INR" }),
+        expect.objectContaining({ value: 199, currency: "INR" }),
       );
 
       await user.type(screen.getByLabelText(/Full Name/i), "Neha Verma");
       await user.type(screen.getByLabelText(/Phone Number/i), "+91 98765 43210");
       await user.type(screen.getByLabelText(/Email Address/i), "neha@example.com");
       await user.click(
-        screen.getByRole("button", { name: /Pay ₹799 with 180 Pay/i }),
+        screen.getByRole("button", { name: /Pay ₹199 with 180 Pay/i }),
       );
       expect(fbqSpy).toHaveBeenCalledWith(
         "track",
         "Lead",
-        expect.objectContaining({ value: 799, currency: "INR" }),
+        expect.objectContaining({ value: 199, currency: "INR" }),
       );
       expect(fbqSpy).not.toHaveBeenCalledWith("track", "Purchase", expect.anything());
       fetchSpy.mockRestore();
@@ -255,7 +255,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     await user.type(screen.getByLabelText(/Email Address/i), "rohan@example.com");
 
     const submitBtn = screen.getByRole("button", {
-      name: /Buy Now — ₹799 \(English\)/i,
+      name: /Buy Now — ₹199 \(English\)/i,
     });
     await user.click(submitBtn);
 
@@ -269,7 +269,7 @@ describe("App Router pages single-h1, ₹799 single-offer showcase, honesty & st
     expect(checkoutSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         sessionId: "a825cb33-2f4b-4b5f-8ecc-fc9499bef322",
-        amount: 799,
+        amount: 199,
         currency: "INR",
       }),
     );

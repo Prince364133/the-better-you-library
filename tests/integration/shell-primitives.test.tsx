@@ -128,7 +128,7 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     expect(notesTextarea).toHaveAttribute("aria-describedby", "notes-error");
   });
 
-  it("renders SkipToContent, Header (Library + ₹799 CTA) without sidemenu, and HomeOnlyFooter", () => {
+  it("renders SkipToContent, Header (Library + ₹199 CTA) without sidemenu, and HomeOnlyFooter", () => {
     render(
       <div>
         <SkipToContent />
@@ -152,7 +152,7 @@ describe("Phase 2 UI primitives and core responsive shell", () => {
     expect(navLinks[0]).toHaveAttribute("aria-current", "page");
 
     expect(
-      screen.getByRole("button", { name: /₹799/i }),
+      screen.getByRole("button", { name: /₹199/i }),
     ).toBeInTheDocument();
 
     expect(

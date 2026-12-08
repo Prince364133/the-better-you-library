@@ -2,10 +2,10 @@ import type { BookRecord, CompanionAsset, OfferTier } from "@/types/library";
 
 /**
  * Single All-Access Ebook Library Offer:
- * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹799.
+ * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹199.
  *
  * Live checkout offer:
- * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹799.
+ * All 33 curated ebooks in English & Hindi (PDF + EPUB) for ₹199.
  */
 export const completeLibraryOffer: OfferTier = {
   id: "complete-33",
@@ -17,15 +17,15 @@ export const completeLibraryOffer: OfferTier = {
     "All 33 self-help, deep psychology, Stoic philosophy, and mindset ebooks in English & Hindi (PDF + EPUB).",
   bookCount: 33,
   collectionScope: "all-33",
-  priceInr: 799,
+  priceInr: 199,
   originalPriceInr: 1999,
-  discountLabel: "60% OFF • REGULAR ₹1,999",
+  discountLabel: "90% OFF • REGULAR ₹1,999",
   currency: "INR",
   status: "confirmed",
   recommended: true,
   imageSrc: "/images/showcase/hero-better-you-library.png",
   imageAlt:
-    "The Better You Library — All 33+ personal growth and mindset ebooks for ₹799 (regular ₹1,999)",
+    "The Better You Library — All 33+ personal growth and mindset ebooks for ₹199 (regular ₹1,999)",
   languages: ["English", "Hindi"],
   totalPagesLabel:
     "All 33 curated ebooks — verified PDF & EPUB files unlocked after 180 Pay confirmation",

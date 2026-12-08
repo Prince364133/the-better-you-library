@@ -86,7 +86,7 @@ describe("catalog, categories, packages, and siteConfig integrity", () => {
   });
 
   it("keeps INR bundle pricing, book counts, languages, companion assets, FAQs, and owner guards intact", () => {
-    expect(offerTiers.map((t) => t.priceInr)).toEqual([799]);
+    expect(offerTiers.map((t) => t.priceInr)).toEqual([199]);
     expect(offerTiers.map((t) => t.bookCount)).toEqual([33]);
     expect(offerTiers.every((t) => t.currency === "INR")).toBe(true);
     expect(offerTiers.every((t) => t.status === "confirmed")).toBe(true);

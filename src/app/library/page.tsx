@@ -43,7 +43,7 @@ export default function LibraryPage() {
           <div className="space-y-3 lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
               33+ Ebooks Collection • Was{" "}
-              <span className="line-through">₹1,999</span> Now ₹799 (60% OFF)
+              <span className="line-through">₹1,999</span> Now ₹199 (90% OFF)
             </p>
             <h1 className="font-serif text-[length:var(--text-h1)] font-semibold leading-[var(--leading-heading)]">
               Explore Our Ebook Library
@@ -52,7 +52,7 @@ export default function LibraryPage() {
               Tap any book cover below to preview key themes, choose English or
               Hindi, and unlock all 33 ebooks together at{" "}
               <strong className="font-bold text-[var(--color-brand-primary)]">
-                ₹799
+                ₹199
               </strong>{" "}
               <span className="text-xs font-semibold line-through text-[var(--color-ink-secondary)]">
                 ₹1,999
@@ -61,7 +61,7 @@ export default function LibraryPage() {
             </p>
             <div className="pt-1">
               <BuyAllCheckoutButton size="md">
-                Buy All 33 Ebooks — ₹799
+                Buy All 33 Ebooks — ₹199
               </BuyAllCheckoutButton>
             </div>
           </div>

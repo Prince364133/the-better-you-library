@@ -251,12 +251,12 @@ export function BookDetailSheet({ book, onClose }: BookDetailSheetProps) {
               >
                 <ShoppingBag aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span>
-                  Buy All 33 Ebooks — ₹799 ({selectedLanguage})
+                  Buy All 33 Ebooks — ₹{completeLibraryOffer.priceInr} ({selectedLanguage})
                 </span>
               </button>
               <p className="text-center text-[11px] font-medium text-[var(--color-ink-secondary)]">
-                Limited offer: today ₹799 instead of{" "}
-                <span className="line-through">₹1,999</span> (60% OFF)
+                Limited offer: today ₹{completeLibraryOffer.priceInr} instead of{" "}
+                <span className="line-through">₹1,999</span> (90% OFF)
               </p>
             </div>
           </div>

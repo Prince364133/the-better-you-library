@@ -48,7 +48,7 @@ export default function ContactPage() {
             <div className="-mx-4 overflow-hidden bg-[#0F172A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/your-next-level-quote.png"
-                alt="Your Next Level Is Just One Book Away — Build Wealth, Master Habits, Command Success with 33+ Bestsellers at ₹799"
+                alt="Your Next Level Is Just One Book Away — Build Wealth, Master Habits, Command Success with 33+ Bestsellers at ₹199"
                 width={1024}
                 height={1024}
                 sizes="(max-width: 1024px) 100vw, 480px"

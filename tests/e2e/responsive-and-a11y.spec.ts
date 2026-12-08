@@ -168,7 +168,7 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     }
   });
 
-  test("supports keyboard-only navigation, SkipToContent, Header Library + ₹799 CTA, and Home footer behavior", async ({
+  test("supports keyboard-only navigation, SkipToContent, Header Library + ₹199 CTA, and Home footer behavior", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
@@ -184,12 +184,12 @@ test.describe("Multi-device responsive layout, console health & WCAG 2.2 AA audi
     const mainEl = page.locator("#main-content");
     await expect(mainEl).toBeFocused();
 
-    // Header has Library link & ₹799 Buy CTA without hamburger sidemenu; Footer shows on Home
+    // Header has Library link & ₹199 Buy CTA without hamburger sidemenu; Footer shows on Home
     const primaryNav = page.getByRole("navigation", { name: "Primary" });
     await expect(primaryNav.getByRole("link")).toHaveCount(1);
     await expect(primaryNav.getByRole("link", { name: "Library" })).toBeVisible();
     await expect(
-      page.locator("header").getByRole("button", { name: /₹799/i }),
+      page.locator("header").getByRole("button", { name: /₹199/i }),
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Open navigation menu" }),

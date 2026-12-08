@@ -18,8 +18,8 @@ beforeAll(() => {
   });
 });
 
-describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checkout flow", () => {
-  it("renders all 33 ebook cards with covers and bottom ₹799 bar", () => {
+describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹199 Checkout flow", () => {
+  it("renders all 33 ebook cards with covers and bottom ₹199 bar", () => {
     const { container } = render(
       <DirectCheckoutProvider>
         <LibraryExplorer />
@@ -31,11 +31,11 @@ describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checko
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(33);
     expect(screen.getByAltText(/Atomic Habits by James Clear/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Buy All 33 — ₹799/i }),
+      screen.getByRole("button", { name: /Buy All 33 — ₹199/i }),
     ).toBeInTheDocument();
   });
 
-  it("opens BookDetailSheet on click, switches language, and directly opens Order Details ₹799 Checkout Form", async () => {
+  it("opens BookDetailSheet on click, switches language, and directly opens Order Details ₹199 Checkout Form", async () => {
     const user = userEvent.setup();
     render(
       <DirectCheckoutProvider>
@@ -58,7 +58,7 @@ describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checko
 
     await user.click(
       within(detailDialog).getByRole("button", {
-        name: /Buy All 33 Ebooks — ₹799 \(Hindi\)/i,
+        name: /Buy All 33 Ebooks — ₹199 \(Hindi\)/i,
       }),
     );
 
@@ -67,7 +67,7 @@ describe("LibraryExplorer 6-up/2-up visual grid and direct Book -> ₹799 Checko
     });
     expect(checkoutDialog).toHaveAttribute("open");
     expect(
-      within(checkoutDialog).getByRole("button", { name: /Pay ₹799 with 180 Pay/i }),
+      within(checkoutDialog).getByRole("button", { name: /Pay ₹199 with 180 Pay/i }),
     ).toBeInTheDocument();
   });
 });

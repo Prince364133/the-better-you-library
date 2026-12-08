@@ -78,7 +78,7 @@ export default function FaqPage() {
             <div className="-mx-4 overflow-hidden bg-[#0E1A2B] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/stop-scrolling-mobile-story.png"
-                alt="Stop Scrolling, Start Growing — The Ultimate 33+ Ebook Collection for Only ₹799, Read on Phone, Tablet, Laptop & Kindle in Instant PDF and EPUB formats"
+                alt="Stop Scrolling, Start Growing — The Ultimate 33+ Ebook Collection for Only ₹199, Read on Phone, Tablet, Laptop & Kindle in Instant PDF and EPUB formats"
                 width={756}
                 height={1344}
                 sizes="(max-width: 1024px) 100vw, 360px"
@@ -88,11 +88,11 @@ export default function FaqPage() {
 
             <div className="rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-card)] p-4 text-center shadow-[var(--shadow-card)]">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-                Offer: <span className="line-through">₹1,999</span> → ₹799
+                Offer: <span className="line-through">₹1,999</span> → ₹199
               </p>
               <div className="mt-2">
                 <BuyAllCheckoutButton size="md" fullWidth>
-                  Buy All 33 Ebooks — ₹799
+                  Buy All 33 Ebooks — ₹199
                 </BuyAllCheckoutButton>
               </div>
             </div>

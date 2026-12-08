@@ -41,7 +41,7 @@ export function DeliveryVerificationClient() {
       : {
           verified: false,
           error:
-            "Access restricted: only verified buyers who completed the ₹799 180 Pay payment can access the Thank You page and ebook download.",
+            "Access restricted: only verified buyers who completed the ₹199 180 Pay payment can access the Thank You page and ebook download.",
         },
   });
 
@@ -117,7 +117,7 @@ export function DeliveryVerificationClient() {
       <Card>
         <CardBody>
           <p className="text-sm text-[var(--color-ink-secondary)]">
-            Verifying your ₹799 180 Pay payment before unlocking access…
+            Verifying your ₹{completeLibraryOffer.priceInr} 180 Pay payment before unlocking access…
           </p>
         </CardBody>
       </Card>
@@ -143,7 +143,7 @@ export function DeliveryVerificationClient() {
         </CardHeader>
         <CardBody>
           <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-            Your ₹799 payment settled via 180 Pay. Click the download button
+            Your ₹{completeLibraryOffer.priceInr} payment settled via 180 Pay. Click the download button
             below to open your All-33 Ebook Library Google Drive folder (
             <strong>{chosenLanguage} edition</strong> • PDF &amp; EPUB).
           </p>
@@ -178,7 +178,7 @@ export function DeliveryVerificationClient() {
             </p>
             <p>
               {state.data?.error ??
-                "Access is strictly restricted to buyers with a settled ₹799 payment and cleared edition delivery."}
+                "Access is strictly restricted to buyers with a settled ₹199 payment and cleared edition delivery."}
             </p>
           </div>
         </div>
@@ -192,13 +192,13 @@ export function DeliveryVerificationClient() {
               Want to unlock all 33 ebooks right now?
             </h2>
             <p className="text-sm text-[var(--color-ink-secondary)]">
-              Complete your ₹799 checkout via 180 Pay (English &amp; Hindi
+              Complete your ₹{completeLibraryOffer.priceInr} checkout via 180 Pay (English &amp; Hindi
               editions) to unlock instant access to the Thank You &amp; Drive
               download screen.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <BuyAllCheckoutButton preferredLanguage={chosenLanguage}>
-                Buy All 33 Ebooks — ₹799
+                Buy All 33 Ebooks — ₹{completeLibraryOffer.priceInr}
               </BuyAllCheckoutButton>
               <ButtonLink href="/library" variant="secondary">
                 Browse All 33 Ebooks

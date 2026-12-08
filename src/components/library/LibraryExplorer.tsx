@@ -8,7 +8,7 @@ import type { BookRecord } from "@/types/library";
 
 /**
  * Clean 2-column (mobile), 3-column (tablet), 6-column (desktop) ebook catalog grid.
- * Tapping any ebook opens BookDetailSheet -> clicking Buy directly opens ₹799 Checkout Bottom Sheet.
+ * Tapping any ebook opens BookDetailSheet -> clicking Buy directly opens ₹199 Checkout Bottom Sheet.
  */
 export function LibraryExplorer() {
   const [activeBook, setActiveBook] = useState<BookRecord | null>(null);

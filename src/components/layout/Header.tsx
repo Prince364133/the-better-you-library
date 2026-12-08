@@ -20,8 +20,8 @@ export function Header() {
             <NavLinks orientation="horizontal" />
           </nav>
           <BuyAllCheckoutButton size="sm">
-            <span className="sm:hidden">Buy ₹799</span>
-            <span className="hidden sm:inline">Buy All 33 — ₹799</span>
+            <span className="sm:hidden">Buy ₹199</span>
+            <span className="hidden sm:inline">Buy All 33 — ₹199</span>
           </BuyAllCheckoutButton>
         </div>
       </Container>

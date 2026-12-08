@@ -6,7 +6,7 @@ import { useDirectCheckoutOptional } from "@/components/checkout/DirectCheckoutP
 /**
  * Responsive Hero visual showcasing The Better You Library mosaic.
  * Full-bleed edge-to-edge on mobile, cleanly proportioned panel on tablet/desktop.
- * Tapping anywhere on the artwork opens the ₹799 All-33 Checkout Bottom Sheet.
+ * Tapping anywhere on the artwork opens the ₹199 All-33 Checkout Bottom Sheet.
  */
 export function HeroDeviceShowcase() {
   const directCheckout = useDirectCheckoutOptional();
@@ -14,7 +14,7 @@ export function HeroDeviceShowcase() {
   const imageNode = (
     <Image
       src="/images/showcase/hero-better-you-library.png"
-      alt="The Better You Library — 33+ Ebooks for Personal Growth and Success featuring The Psychology of Money, Think and Grow Rich, Atomic Habits, Deep Work, and Mindset — Only ₹799 instead of ₹1,999"
+      alt="The Better You Library — 33+ Ebooks for Personal Growth and Success featuring The Psychology of Money, Think and Grow Rich, Atomic Habits, Deep Work, and Mindset — Only ₹199 instead of ₹1,999"
       width={1254}
       height={1254}
       priority
@@ -31,7 +31,7 @@ export function HeroDeviceShowcase() {
       <button
         type="button"
         onClick={() => directCheckout.openCheckout("English")}
-        aria-label="Get Instant Access — Buy All 33 Ebooks for ₹799 (Regular ₹1,999)"
+        aria-label="Get Instant Access — Buy All 33 Ebooks for ₹199 (Regular ₹1,999)"
         className={`block w-[calc(100%+2rem)] cursor-pointer p-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FDE2B8] md:w-full ${frameClass}`}
       >
         {imageNode}

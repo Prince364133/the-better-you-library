@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Interactive single-offer flows, strict payment gate, technical SEO & Web Vitals", () => {
-  test("verifies Library 6-up/2-up ebook grid, BookDetailSheet -> direct ₹799 Checkout -> 180 Pay sheet & strict Thank You gate", async ({
+  test("verifies Library 6-up/2-up ebook grid, BookDetailSheet -> direct ₹199 Checkout -> 180 Pay sheet & strict Thank You gate", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 844 });
@@ -19,13 +19,13 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     });
     expect(twoColCheck).toBe(true);
 
-    // Ensure Header has Library link & ₹799 button, zero sidemenu, zero Footer on /library
+    // Ensure Header has Library link & ₹199 button, zero sidemenu, zero Footer on /library
     await expect(
       page.getByRole("button", { name: "Open navigation menu" }),
     ).toHaveCount(0);
     await expect(page.locator("footer")).toHaveCount(0);
 
-    // Verify flush sticky bottom Buy All 33 — ₹799 bar sits at viewport bottom
+    // Verify flush sticky bottom Buy All 33 — ₹199 bar sits at viewport bottom
     const stickyBar = page.getByRole("region", {
       name: /Buy all 33 ebooks bar/i,
     });
@@ -42,10 +42,10 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     const detailDialog = page.getByRole("dialog", { name: /Atomic Habits details/i });
     await expect(detailDialog).toBeVisible();
 
-    // Switch to Hindi & click Buy All 33 Ebooks — ₹799 -> DIRECTLY opens Checkout Form bottom sheet
+    // Switch to Hindi & click Buy All 33 Ebooks — ₹199 -> DIRECTLY opens Checkout Form bottom sheet
     await detailDialog.getByRole("button", { name: /Hindi/i }).click();
     await detailDialog
-      .getByRole("button", { name: /Buy All 33 Ebooks — ₹799 \(Hindi\)/i })
+      .getByRole("button", { name: /Buy All 33 Ebooks — ₹199 \(Hindi\)/i })
       .click();
 
     const checkoutDialog = page.getByRole("dialog", {
@@ -77,7 +77,7 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     page.on("response", onPayResponse);
 
     await checkoutDialog
-      .getByRole("button", { name: /Pay ₹799 with 180 Pay/i })
+      .getByRole("button", { name: /Pay ₹199 with 180 Pay/i })
       .click();
 
     const payModal = page.locator("#__180_core_modal_root__");
@@ -85,7 +85,7 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
     const payFrameSrc = await payModal.locator("iframe").getAttribute("src");
     expect(payFrameSrc).toContain("pay.vaishora.com/checkout/");
     expect(payFrameSrc).not.toContain("/checkout/cs_");
-    expect(payFrameSrc).toContain("amount=799");
+    expect(payFrameSrc).toContain("amount=199");
     expect(payFrameSrc).toContain("currency=INR");
 
     const payFrame = payModal.frameLocator("iframe");
@@ -93,7 +93,7 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
       timeout: 15_000,
     });
     await expect(
-      payFrame.getByRole("button", { name: /Pay ₹799\.00/i }),
+      payFrame.getByRole("button", { name: /Pay ₹199\.00/i }),
     ).toBeVisible({ timeout: 10_000 });
     expect(failedPayApiResponses).toEqual([]);
     page.off("response", onPayResponse);

@@ -73,7 +73,7 @@ export function ReadingPsychologySection() {
       <Container className="mb-5 space-y-2 text-center">
         <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
           2027 Reading Mindset • Regular{" "}
-          <span className="line-through">₹1,999</span> Now ₹799
+          <span className="line-through">₹1,999</span> Now ₹199
         </p>
         <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
           One quiet reading habit can reshape your entire year
@@ -147,7 +147,7 @@ export function IconicShowcaseSection() {
         <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
           <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Collection 01 • Included in ₹799 All-33 Pass (Regular{" "}
+              Collection 01 • Included in ₹199 All-33 Pass (Regular{" "}
               <span className="line-through">₹1,999</span>)
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
@@ -155,12 +155,12 @@ export function IconicShowcaseSection() {
             </h2>
             <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
               The ebooks that shaped modern personal development—tap any cover to
-              inspect details, switch English / Hindi, and unlock all 33 at ₹799
-              (60% off ₹1,999).
+              inspect details, switch English / Hindi, and unlock all 33 at ₹199
+              (90% off ₹1,999).
             </p>
             <div className="pt-1">
               <BuyAllCheckoutButton variant="secondary">
-                Buy All 33 Ebooks — ₹799
+                Buy All 33 Ebooks — ₹199
               </BuyAllCheckoutButton>
             </div>
           </div>
@@ -169,7 +169,7 @@ export function IconicShowcaseSection() {
             <div className="-mx-4 overflow-hidden bg-[#0B1733] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/upgrade-your-mind-shelf.png"
-                alt="The Better You Library — Upgrade Your Mind, Change Your Life: 33+ Personal Development Ebooks for Lifetime Access at ₹799 instead of ₹1,999"
+                alt="The Better You Library — Upgrade Your Mind, Change Your Life: 33+ Personal Development Ebooks for Lifetime Access at ₹199 instead of ₹1,999"
                 width={1214}
                 height={1295}
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -196,7 +196,7 @@ export function HiddenShelfShowcaseSection() {
         <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
           <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-light)]">
-              Collection 02 • Included in ₹799 All-33 Pass (Was{" "}
+              Collection 02 • Included in ₹199 All-33 Pass (Was{" "}
               <span className="line-through">₹1,999</span>)
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
@@ -208,7 +208,7 @@ export function HiddenShelfShowcaseSection() {
             </p>
             <div className="pt-1">
               <BuyAllCheckoutButton variant="gold">
-                Buy All 33 Ebooks — ₹799
+                Buy All 33 Ebooks — ₹199
               </BuyAllCheckoutButton>
             </div>
           </div>
@@ -217,7 +217,7 @@ export function HiddenShelfShowcaseSection() {
             <div className="-mx-4 overflow-hidden bg-[#36090D] shadow-[0_20px_48px_rgba(0,0,0,0.4)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[#FDE2B8]/35">
               <Image
                 src="/images/showcase/millionaire-reading-shelf.png"
-                alt="Read the Books That Build Millionaires — 33+ Bestselling Ebooks with Lifetime Access in PDF and EPUB for Only ₹799"
+                alt="Read the Books That Build Millionaires — 33+ Bestselling Ebooks with Lifetime Access in PDF and EPUB for Only ₹199"
                 width={1024}
                 height={1024}
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -244,18 +244,18 @@ export function ClassicWisdomShowcaseSection() {
         <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
           <div className="space-y-3 md:col-span-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Collection 03 • Included in ₹799 All-33 Pass
+              Collection 03 • Included in ₹199 All-33 Pass
             </p>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
               Classic Mind &amp; Wealth Editions
             </h2>
             <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
               4 foundational classics on wealth creation, mental concentration,
-              and constructive clarity—all included with your ₹799 pass (regular{" "}
+              and constructive clarity—all included with your ₹199 pass (regular{" "}
               <span className="line-through">₹1,999</span>).
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <BuyAllCheckoutButton>Buy All 33 Ebooks — ₹799</BuyAllCheckoutButton>
+              <BuyAllCheckoutButton>Buy All 33 Ebooks — ₹199</BuyAllCheckoutButton>
               <ButtonLink href="/library" variant="secondary">
                 View Full Library Grid
               </ButtonLink>
@@ -266,7 +266,7 @@ export function ClassicWisdomShowcaseSection() {
             <div className="-mx-4 overflow-hidden bg-[#0B1733] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/premium-ebook-bundle.png"
-                alt="A Better You Starts Here — 33+ Premium Ebooks For Lifetime Access, Learn Grow Succeed, Special Offer ₹799 instead of ₹1,999"
+                alt="A Better You Starts Here — 33+ Premium Ebooks For Lifetime Access, Learn Grow Succeed, Special Offer ₹199 instead of ₹1,999"
                 width={1254}
                 height={1254}
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -306,7 +306,7 @@ export function SixThemesSection() {
             <div className="-mx-4 overflow-hidden bg-[#FAF6F5] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/invest-in-yourself-wide.png"
-                alt="Invest in Yourself — Because a Better You Builds a Better Life: Build a Stronger Mindset, Boost Productivity, Improve Your Finances, Strengthen Relationships, Live Healthier & Happier for Just ₹799"
+                alt="Invest in Yourself — Because a Better You Builds a Better Life: Build a Stronger Mindset, Boost Productivity, Improve Your Finances, Strengthen Relationships, Live Healthier & Happier for Just ₹199"
                 width={1536}
                 height={1024}
                 sizes="(max-width: 1024px) 100vw, 560px"
@@ -435,7 +435,7 @@ export function ComparisonSection() {
     {
       criterion: "Single All-Access Pass",
       megabundle: "Confusing tiers and bloated random dumps with inconsistent formats.",
-      betterYou: "Single ₹799 pass unlocking all 33 ebooks with English & Hindi options.",
+      betterYou: "Single ₹199 pass unlocking all 33 ebooks with English & Hindi options.",
     },
     {
       criterion: "Rights & Verification",
@@ -457,7 +457,7 @@ export function ComparisonSection() {
             </h2>
             <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
               Instead of 1,000+ mismatched scans you will never open, get one
-              organized shelf of 33 high-impact ebooks in English &amp; Hindi at ₹799
+              organized shelf of 33 high-impact ebooks in English &amp; Hindi at ₹199
               (regular price <span className="line-through">₹1,999</span>).
             </p>
           </div>
@@ -466,7 +466,7 @@ export function ComparisonSection() {
             <div className="-mx-4 overflow-hidden bg-[#0F172A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
                 src="/images/showcase/ultimate-growth-bundle-fan.png"
-                alt="Ultimate Self-Growth Library — All 33+ Bestselling Ebooks with Lifetime Access for ₹799"
+                alt="Ultimate Self-Growth Library — All 33+ Bestselling Ebooks with Lifetime Access for ₹199"
                 width={1024}
                 height={1024}
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -572,14 +572,14 @@ export function FaqAndFinalCtaSections() {
           <div className="space-y-4 lg:col-span-6">
             <Badge tone="gold">
               <Globe className="h-3 w-3" />
-              <span>English &amp; Hindi • PDF + EPUB • Was ₹1,999 → ₹799</span>
+              <span>English &amp; Hindi • PDF + EPUB • Was ₹1,999 → ₹199</span>
             </Badge>
             <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
               Ready to inspect every title and format specification?
             </h2>
             <p className="text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/95">
               Unlock all 33 curated ebooks today at{" "}
-              <strong className="font-bold text-white">₹799</strong> instead of{" "}
+              <strong className="font-bold text-white">₹199</strong> instead of{" "}
               <span className="line-through text-[#FDE2B8]">₹1,999</span> —
               evaluate device compatibility, or explore every title inside the
               full catalog.
@@ -587,7 +587,7 @@ export function FaqAndFinalCtaSections() {
 
             <div className="flex flex-wrap gap-3 pt-1">
               <BuyAllCheckoutButton variant="gold" size="lg">
-                Buy All 33 Ebooks — ₹799
+                Buy All 33 Ebooks — ₹199
               </BuyAllCheckoutButton>
               <ButtonLink href="/library" variant="secondary" size="lg">
                 Browse Full Catalog
