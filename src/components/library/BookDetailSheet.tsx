@@ -114,7 +114,7 @@ export function BookDetailSheet({ book, onClose }: BookDetailSheetProps) {
                 <div className="flex items-center justify-center sm:col-span-5">
                   <Image
                     src={
-                      book.coverImageSrc ?? "/images/showcase/hero-better-you-library.png"
+                      book.coverImageSrc ?? "/images/showcase/hero-better-you-library-199.jpg"
                     }
                     alt={
                       book.coverImageAlt ??

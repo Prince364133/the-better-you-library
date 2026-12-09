@@ -52,11 +52,15 @@ describe("App Router pages single-h1, ₹199 single-offer showcase, honesty & st
     expect(screen.getAllByText(/₹199/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText(/₹1,999/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole("table")).toBeInTheDocument();
-    expect(container.innerHTML).toContain("hero-better-you-library.png");
-    expect(container.innerHTML).toContain("invest-in-yourself-wide.png");
-    expect(container.innerHTML).toContain("upgrade-your-mind-shelf.png");
-    expect(container.innerHTML).toContain("premium-ebook-bundle.png");
+    expect(container.innerHTML).toContain("hero-better-you-library-199.jpg");
+    expect(container.innerHTML).toContain("blue-33-ebooks-199.jpg");
+    expect(container.innerHTML).toContain("dont-repeat-2026-habits-portrait-199.jpg");
+    expect(container.innerHTML).toContain("your-next-level-stairs-199.jpg");
+    expect(container.innerHTML).toContain("stop-scrolling-start-growing-wide-199.jpg");
+    expect(container.innerHTML).toContain("reader-ipad-devices.png");
+    expect(container.innerHTML).toContain("which-version-2027-199.jpg");
     expect(container.innerHTML).toContain("your-next-chapter-signpost.png");
+    expect(container.innerHTML).not.toContain("hero-better-you-library.png");
     expect(container.innerHTML).not.toContain("drive.google.com");
   });
 
@@ -69,7 +73,7 @@ describe("App Router pages single-h1, ₹199 single-offer showcase, honesty & st
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(33);
-    expect(container.innerHTML).toContain("whats-inside-collection.png");
+    expect(container.innerHTML).toContain("stop-scrolling-start-growing-wide-199.jpg");
     expect(
       screen.getByRole("region", { name: /Buy all 33 ebooks bar/i }),
     ).toBeInTheDocument();
@@ -126,17 +130,17 @@ describe("App Router pages single-h1, ₹199 single-offer showcase, honesty & st
   it("renders AboutPage, FaqPage, ContactPage, and strictly blocks unpaid CheckoutSuccessPage access", () => {
     const aboutView = render(<AboutPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(aboutView.container.innerHTML).toContain("sunrise-reader-better-you.png");
+    expect(aboutView.container.innerHTML).toContain("dont-repeat-2026-crossroads-wide-199.jpg");
     aboutView.unmount();
 
     const faqView = render(<FaqPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(faqView.container.innerHTML).toContain("stop-scrolling-mobile-story.png");
+    expect(faqView.container.innerHTML).toContain("dont-repeat-2026-library-portrait-199.jpg");
     faqView.unmount();
 
     const contactView = render(<ContactPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(contactView.container.innerHTML).toContain("your-next-level-quote.png");
+    expect(contactView.container.innerHTML).toContain("your-next-level-stairs-199.jpg");
     contactView.unmount();
 
     const successView = render(<CheckoutSuccessPage />);

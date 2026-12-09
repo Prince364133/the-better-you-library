@@ -23,7 +23,7 @@ export const completeLibraryOffer: OfferTier = {
   currency: "INR",
   status: "confirmed",
   recommended: true,
-  imageSrc: "/images/showcase/hero-better-you-library.png",
+  imageSrc: "/images/showcase/hero-better-you-library-199.jpg",
   imageAlt:
     "The Better You Library — All 33+ personal growth and mindset ebooks for ₹199 (regular ₹1,999)",
   languages: ["English", "Hindi"],

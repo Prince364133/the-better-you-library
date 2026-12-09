@@ -42,15 +42,15 @@ export default function AboutPage() {
           </p>
         </header>
 
-        <div className="-mx-4 overflow-hidden bg-[#140A0D] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+        <div className="-mx-4 overflow-hidden bg-[#1D0B0A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
           <Image
-            src="/images/showcase/sunrise-reader-better-you.png"
-            alt="Calm morning reading session with A Better You edition, Dream Plan Achieve cup, and curated personal-growth books for ₹199"
-            width={1672}
-            height={941}
+            src="/images/showcase/dont-repeat-2026-crossroads-wide-199.jpg"
+            alt="Don't Repeat Your 2026 — Make 2027 the year you finally invest in yourself with 33+ Personal Development Ebooks across Knowledge, Productivity, Confidence, Money Management, and Personal Growth at Just ₹199"
+            width={1024}
+            height={682}
             priority
             sizes="(max-width: 768px) 100vw, 720px"
-            className="aspect-[1672/941] h-auto w-full object-cover"
+            className="aspect-[1024/682] h-auto w-full object-cover"
           />
         </div>
 

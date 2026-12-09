@@ -67,15 +67,15 @@ export default function LibraryPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="-mx-4 -mb-4 overflow-hidden bg-[#0F172A] sm:mx-0 sm:mb-0 sm:rounded-[var(--radius-lg)] sm:border sm:border-[var(--color-border-subtle)]">
+            <div className="-mx-4 -mb-4 overflow-hidden bg-[#160A0B] sm:mx-0 sm:mb-0 sm:rounded-[var(--radius-lg)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
-                src="/images/showcase/whats-inside-collection.png"
-                alt="What's Inside — Explore the 33+ Ebooks Collection organized across Finance & Wealth, Habits & Productivity, Mindset & Power in PDF & EPUB"
-                width={1344}
-                height={756}
+                src="/images/showcase/stop-scrolling-start-growing-wide-199.jpg"
+                alt="Stop Scrolling, Start Growing — 33+ Ebooks Collection across Mindset, Productivity, Habits, Confidence, Career Growth, and Money Management for ₹199 Only"
+                width={1024}
+                height={576}
                 priority
                 sizes="(max-width: 1024px) 100vw, 560px"
-                className="aspect-[1344/756] h-auto w-full object-cover"
+                className="aspect-[1024/576] h-auto w-full object-cover"
               />
             </div>
           </div>

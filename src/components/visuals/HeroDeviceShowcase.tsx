@@ -13,10 +13,10 @@ export function HeroDeviceShowcase() {
 
   const imageNode = (
     <Image
-      src="/images/showcase/hero-better-you-library.png"
-      alt="The Better You Library — 33+ Ebooks for Personal Growth and Success featuring The Psychology of Money, Think and Grow Rich, Atomic Habits, Deep Work, and Mindset — Only ₹199 instead of ₹1,999"
-      width={1254}
-      height={1254}
+      src="/images/showcase/hero-better-you-library-199.jpg"
+      alt="The Better You Library — Read. Learn. Grow. 33+ Personal Development Ebooks for Lifetime Access, Upgrade Your Mind, Change Your Life — Just At ₹199 (Regular ₹1,999)"
+      width={1024}
+      height={1024}
       priority
       sizes="(max-width: 767px) 100vw, 560px"
       className="block aspect-square h-auto w-full object-cover"

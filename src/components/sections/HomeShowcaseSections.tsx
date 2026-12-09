@@ -166,14 +166,14 @@ export function IconicShowcaseSection() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="-mx-4 overflow-hidden bg-[#0B1733] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+            <div className="-mx-4 overflow-hidden bg-[#001D6E] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
-                src="/images/showcase/upgrade-your-mind-shelf.png"
-                alt="The Better You Library — Upgrade Your Mind, Change Your Life: 33+ Personal Development Ebooks for Lifetime Access at ₹199 instead of ₹1,999"
-                width={1214}
-                height={1295}
+                src="/images/showcase/blue-33-ebooks-199.jpg"
+                alt="The Better You Library — Read. Learn. Grow. 33 Personal Development Ebooks for Lifetime Access featuring How to Win Friends, Think and Grow Rich, The Psychology of Money, The Power of Now, and Deep Work — Just At ₹199"
+                width={1024}
+                height={1024}
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="aspect-[1214/1295] h-auto w-full object-cover"
+                className="aspect-square h-auto w-full object-cover"
               />
             </div>
           </div>
@@ -214,14 +214,14 @@ export function HiddenShelfShowcaseSection() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="-mx-4 overflow-hidden bg-[#36090D] shadow-[0_20px_48px_rgba(0,0,0,0.4)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[#FDE2B8]/35">
+            <div className="-mx-4 overflow-hidden bg-[#1D0709] shadow-[0_20px_48px_rgba(0,0,0,0.4)] sm:mx-auto sm:max-w-[320px] sm:rounded-[var(--radius-xl)] sm:border sm:border-[#FDE2B8]/35">
               <Image
-                src="/images/showcase/millionaire-reading-shelf.png"
-                alt="Read the Books That Build Millionaires — 33+ Bestselling Ebooks with Lifetime Access in PDF and EPUB for Only ₹199"
-                width={1024}
+                src="/images/showcase/dont-repeat-2026-habits-portrait-199.jpg"
+                alt="The Better You Library — Don't Repeat 2026: Stop making empty resolutions, build real habits with 33+ Personal Development Ebooks for Lifetime Access at Just ₹199"
+                width={576}
                 height={1024}
-                sizes="(max-width: 1024px) 100vw, 480px"
-                className="aspect-square h-auto w-full object-cover"
+                sizes="(max-width: 767px) 100vw, 320px"
+                className="aspect-[576/1024] h-auto w-full object-cover"
               />
             </div>
           </div>
@@ -263,12 +263,12 @@ export function ClassicWisdomShowcaseSection() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="-mx-4 overflow-hidden bg-[#0B1733] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+            <div className="-mx-4 overflow-hidden bg-[#2B080A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
-                src="/images/showcase/premium-ebook-bundle.png"
-                alt="A Better You Starts Here — 33+ Premium Ebooks For Lifetime Access, Learn Grow Succeed, Special Offer ₹199 instead of ₹1,999"
-                width={1254}
-                height={1254}
+                src="/images/showcase/your-next-level-stairs-199.jpg"
+                alt="The Better You Library — Your Next Level Starts With What You Learn: 33+ ebooks across Mindset, Discipline, Productivity, Financial Knowledge, and Personal Growth — All For Just ₹199"
+                width={1024}
+                height={1024}
                 sizes="(max-width: 1024px) 100vw, 480px"
                 className="aspect-square h-auto w-full object-cover"
               />
@@ -303,14 +303,14 @@ export function SixThemesSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="-mx-4 overflow-hidden bg-[#FAF6F5] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+            <div className="-mx-4 overflow-hidden bg-[#160A0B] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
-                src="/images/showcase/invest-in-yourself-wide.png"
-                alt="Invest in Yourself — Because a Better You Builds a Better Life: Build a Stronger Mindset, Boost Productivity, Improve Your Finances, Strengthen Relationships, Live Healthier & Happier for Just ₹199"
-                width={1536}
-                height={1024}
+                src="/images/showcase/stop-scrolling-start-growing-wide-199.jpg"
+                alt="Stop Scrolling, Start Growing — 33+ Ebooks Collection covering Productivity, Money Management, Confidence, Personal Development, Knowledge, Habits, Mindset, and Career Growth for ₹199 Only"
+                width={1024}
+                height={576}
                 sizes="(max-width: 1024px) 100vw, 560px"
-                className="aspect-[1536/1024] h-auto w-full object-cover"
+                className="aspect-[1024/576] h-auto w-full object-cover"
               />
             </div>
           </div>
@@ -463,10 +463,10 @@ export function ComparisonSection() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="-mx-4 overflow-hidden bg-[#0F172A] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
+            <div className="-mx-4 overflow-hidden bg-[#1B0708] shadow-[var(--shadow-card)] sm:mx-0 sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border-subtle)]">
               <Image
-                src="/images/showcase/ultimate-growth-bundle-fan.png"
-                alt="Ultimate Self-Growth Library — All 33+ Bestselling Ebooks with Lifetime Access for ₹199"
+                src="/images/showcase/which-version-2027-199.jpg"
+                alt="Which Version of You Will Enter 2027? Your daily choices comparison — scrolling distraction vs focused reading in Mindset, Productivity, Success Habits, Financial Freedom, and Self Love for Just ₹199"
                 width={1024}
                 height={1024}
                 sizes="(max-width: 1024px) 100vw, 480px"
