@@ -468,4 +468,56 @@ test.describe("Interactive single-offer flows, strict payment gate, technical SE
 
     console.log("PLAYWRIGHT_WEB_VITALS:", JSON.stringify(vitals));
   });
+
+  test("renders all 3 Cloudflare R2 HLS autoplay videos with posters, attributes, and accessible controls", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const containers = page.locator("[data-hls-video]");
+    await expect(containers).toHaveCount(3);
+
+    const ids = await containers.evaluateAll((els) =>
+      els.map((el) => ({
+        id: el.getAttribute("data-hls-video"),
+        src: el.getAttribute("data-hls-src"),
+      })),
+    );
+    expect(ids.map((x) => x.id)).toEqual([
+      "mindset-shift",
+      "next-chapter-doors",
+      "mirror-transformation",
+    ]);
+    for (const item of ids) {
+      expect(item.src).toContain(".r2.dev/reels/");
+      expect(item.src).toMatch(/\/master\.m3u8$/);
+    }
+
+    const videoProps = await page.locator("video").evaluateAll((elements) =>
+      (elements as HTMLVideoElement[]).map((v) => ({
+        poster: v.getAttribute("poster") || "",
+        muted: v.muted,
+        playsInline: v.playsInline,
+        loop: v.loop,
+        autoplay: v.autoplay,
+      })),
+    );
+    expect(videoProps).toHaveLength(3);
+    for (const vp of videoProps) {
+      expect(vp.poster).toContain("/poster.jpg");
+      expect(vp.muted).toBe(true);
+      expect(vp.playsInline).toBe(true);
+      expect(vp.loop).toBe(true);
+      expect(vp.autoplay).toBe(true);
+    }
+
+    const firstVideo = containers.first();
+    await firstVideo.scrollIntoViewIfNeeded();
+    const unmuteBtn = firstVideo.getByRole("button", { name: /Unmute /i });
+    await unmuteBtn.click();
+    await expect(
+      firstVideo.getByRole("button", { name: /^Mute /i }),
+    ).toBeVisible();
+  });
 });

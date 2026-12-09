@@ -9,6 +9,7 @@ import {
   FaqAndFinalCtaSections,
   HiddenShelfShowcaseSection,
   IconicShowcaseSection,
+  NextChapterVideoSection,
   ReadingPsychologySection,
   SixThemesSection,
 } from "@/components/sections/HomeShowcaseSections";
@@ -71,10 +72,13 @@ export default function HomePage() {
       {/* 7. How Digital Ebook Delivery & Reading Works */}
       <DeliveryWorkflowSection />
 
-      {/* 8. Comparison Table: Curated vs Mega-Bundles */}
+      {/* 8. Step Into 2027 — HLS Video Story */}
+      <NextChapterVideoSection />
+
+      {/* 9. Comparison Table: Curated vs Mega-Bundles */}
       <ComparisonSection />
 
-      {/* 9. Practical FAQ Preview + Final CTA */}
+      {/* 10. Practical FAQ Preview + Video + Final CTA */}
       <FaqAndFinalCtaSections />
     </>
   );

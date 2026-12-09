@@ -13,12 +13,14 @@ import {
 import { libraryCatalog } from "@/data/books";
 import { faqEntries } from "@/data/faqs";
 import { supportedReadingDevices } from "@/data/packages";
+import { libraryHlsReels } from "@/data/videos";
 import { Container } from "@/components/layout/Container";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
 import { BuyAllCheckoutButton } from "@/components/checkout/DirectCheckoutProvider";
+import { HlsAutoplayVideo } from "@/components/media/HlsAutoplayVideo";
 import { CurriculumMatrixVisual } from "@/components/visuals/CurriculumMatrixVisual";
 import { HomeInteractiveBookStrip } from "./HomeInteractiveBookStrip";
 
@@ -132,6 +134,34 @@ export function ReadingPsychologySection() {
           </div>
         </div>
       </div>
+
+      <Container className="mt-8 grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:mt-10 lg:gap-10">
+        <div className="space-y-3 md:col-span-7">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+            Hindi Mindset Reel • HLS Autoplay Preview
+          </p>
+          <h3 className="font-serif text-[length:var(--text-h3)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-primary)]">
+            Comfort keeps another year waiting — growth is a daily choice
+          </h3>
+          <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
+            “Aaram aasan hai, vikas ek chunav hai.” Trade endless scrolling for
+            structured learning across all 33+ personal development ebooks in
+            English &amp; Hindi — lifetime access at ₹199 (regular{" "}
+            <span className="line-through">₹1,999</span>).
+          </p>
+          <div className="pt-1">
+            <BuyAllCheckoutButton size="md">
+              Buy All 33 Ebooks — ₹199
+            </BuyAllCheckoutButton>
+          </div>
+        </div>
+
+        <div className="md:col-span-5">
+          <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#140A0D] shadow-[var(--shadow-card)] sm:max-w-[320px]">
+            <HlsAutoplayVideo video={libraryHlsReels.mindsetShift} />
+          </div>
+        </div>
+      </Container>
     </SectionWrapper>
   );
 }
@@ -420,6 +450,43 @@ export function DeliveryWorkflowSection() {
   );
 }
 
+export function NextChapterVideoSection() {
+  return (
+    <SectionWrapper surface="forest">
+      <Container className="grid items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
+        <div className="md:col-span-5">
+          <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[var(--radius-xl)] border border-[#FDE2B8]/35 bg-[#140A0D] shadow-[0_20px_48px_rgba(0,0,0,0.4)] sm:max-w-[320px]">
+            <HlsAutoplayVideo video={libraryHlsReels.nextChapterDoors} />
+          </div>
+        </div>
+
+        <div className="space-y-3 md:col-span-7">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-light)]">
+            Step Into 2027 • Hindi Story Preview
+          </p>
+          <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)] text-[var(--color-ink-inverse)]">
+            Stop repeating 2026 excuses — open your next chapter
+          </h2>
+          <p className="max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-inverse-warm)]/95">
+            Same excuses create the same results. Unlock all 33+ high-signal
+            mindset, productivity, financial wisdom, and classic self-growth
+            ebooks in one lifetime library at ₹199 instead of{" "}
+            <span className="line-through text-[#FDE2B8]">₹1,999</span>.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <BuyAllCheckoutButton variant="gold">
+              Buy All 33 Ebooks — ₹199
+            </BuyAllCheckoutButton>
+            <ButtonLink href="/library" variant="secondary">
+              Explore All 33 Titles
+            </ButtonLink>
+          </div>
+        </div>
+      </Container>
+    </SectionWrapper>
+  );
+}
+
 export function ComparisonSection() {
   const rows = [
     {
@@ -547,23 +614,31 @@ export function FaqAndFinalCtaSections() {
   return (
     <>
       <SectionWrapper surface="canvas">
-        <Container variant="reading" className="space-y-8">
-          <div className="space-y-2 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
-              Common Questions
-            </p>
-            <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
-              Clarity before you explore the shelf
-            </h2>
+        <Container className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-6 lg:col-span-8">
+            <div className="space-y-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-gold-ink)]">
+                Common Questions
+              </p>
+              <h2 className="font-serif text-[length:var(--text-h2)] font-semibold leading-[var(--leading-heading)]">
+                Clarity before you explore the shelf
+              </h2>
+            </div>
+
+            <Accordion items={previewFaqs} defaultOpenFirst />
+
+            <div>
+              <ButtonLink href="/faq" variant="secondary">
+                Read All FAQs &amp; Device Notes
+              </ButtonLink>
+            </div>
           </div>
 
-          <Accordion items={previewFaqs} defaultOpenFirst />
-
-          <div className="text-center">
-            <ButtonLink href="/faq" variant="secondary">
-              Read All FAQs &amp; Device Notes
-            </ButtonLink>
-          </div>
+          <aside className="lg:sticky lg:top-24 lg:col-span-4">
+            <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[#140A0D] shadow-[var(--shadow-card)] sm:max-w-[320px]">
+              <HlsAutoplayVideo video={libraryHlsReels.mirrorTransformation} />
+            </div>
+          </aside>
         </Container>
       </SectionWrapper>
 

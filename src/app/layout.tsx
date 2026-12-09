@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { siteConfig } from "@/config/site";
+import { MEDIA_CDN_BASE_URL } from "@/data/videos";
 import { SkipToContent } from "@/components/navigation/SkipToContent";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -94,6 +95,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <noscript
           dangerouslySetInnerHTML={{ __html: META_PIXEL_NOSCRIPT_HTML }}
         />
+        <link rel="preconnect" href={MEDIA_CDN_BASE_URL} crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href={MEDIA_CDN_BASE_URL} />
       </head>
       <body className="flex min-h-[100dvh] flex-col bg-[var(--color-bg-canvas)] text-[var(--color-ink-primary)] antialiased">
         <JsonLd data={buildOrganizationSchema()} />

@@ -60,6 +60,9 @@ describe("App Router pages single-h1, ₹199 single-offer showcase, honesty & st
     expect(container.innerHTML).toContain("reader-ipad-devices.png");
     expect(container.innerHTML).toContain("which-version-2027-199.jpg");
     expect(container.innerHTML).toContain("your-next-chapter-signpost.png");
+    expect(container.innerHTML).toContain("reels/mindset-shift/master.m3u8");
+    expect(container.innerHTML).toContain("reels/mirror-transformation/master.m3u8");
+    expect(container.innerHTML).toContain("reels/next-chapter-doors/master.m3u8");
     expect(container.innerHTML).not.toContain("hero-better-you-library.png");
     expect(container.innerHTML).not.toContain("drive.google.com");
   });
